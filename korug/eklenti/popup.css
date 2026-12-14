@@ -1,0 +1,8 @@
+html{min-width:380px}
+.w{padding-top:14px}
+.durum{border-radius:14px;padding:12px 14px;margin-bottom:12px;border:1px solid var(--line);background:var(--card)}
+.durum.yuksek{background:var(--hib);border-color:#6b2a2d}.durum.orta{background:var(--mdb);border-color:#6b4f1f}.durum.dusuk{background:var(--lob);border-color:#1f5a39}
+.durum b{display:block}.durum small{color:var(--mu);display:block;margin-top:2px}
+.durum ul{margin:6px 0 0;padding-left:18px}
+.anahtar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;font-size:14px;color:var(--mu)}
+.anahtar input{width:20px;height:20px}

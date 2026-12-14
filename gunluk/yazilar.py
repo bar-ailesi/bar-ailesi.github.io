@@ -7,6 +7,23 @@ BURA = os.path.dirname(os.path.abspath(__file__))
 
 YAZILAR = [
   {
+    "ad": "korug-yayinda",
+    "tarih": "2026-12-14", "tarih_yazi": "14 Aralık 2026",
+    "baslik": "Körüg yayında: bu mesaj sahte mi?",
+    "ozet": "Bar Ailesi'nin yeni aracı Körüg, Türkçe dolandırıcılık mesajlarını ve sahte sayfaları yakalamaya çalışır. Mesajın hiçbir yere gönderilmez, internetsiz çalışır.",
+    "govde": """
+<p>Bugün Bar Ailesi'ne yeni bir araç katıldı: <a href="/korug/">Körüg</a>. Adı Eski Türkçede <b>gözcü</b> demek. İşi de bu: sana gelen mesajın sahte olup olmadığına bakmak.</p>
+<p>"Gönderiniz teslim edilemedi", "vergi iadeniz var", "anne numaram değişti, acil para lazım", "yanlışlıkla sana kod gitti"… Bu mesajları hepimiz alıyoruz. Körüg'e mesajı yapıştırıyorsun; risk seviyesini, neden şüpheli olduğunu, içindeki linklerin gerçekte nereye gittiğini ve ne yapman gerektiğini söylüyor.</p>
+<h2>Mesajın sende kalır</h2>
+<p>Körüg hiçbir sunucuya bağlanmaz. Kontrol tamamen telefonunda ya da bilgisayarında yapılır, internet olmadan da çalışır. Android'de açıp <b>Yükle</b> dersen uygulama gibi kurulur; sonra herhangi bir mesajı <b>Paylaş → Körüg</b> ile kontrol edebilirsin.</p>
+<h2>Bilgisayarda kendiliğinden</h2>
+<p>Körüg'ün bir de Chrome eklentisi var. Sen gezerken banka taklidi giriş sayfalarını, "telefonunuz enfekte" diyen sahte uyarıları ve sahte "PDF indir" reklamlarını kendiliğinden işaretler; şüpheli bir linke tıklarsan önce uyarır. <a href="/korug/Korug-Chrome-Eklentisi.zip">Eklentiyi buradan indirebilirsin</a>, kurulumu <a href="https://github.com/bar-ailesi/bar-ailesi.github.io/tree/main/korug">GitHub sayfasında</a> anlattık.</p>
+<h2>Bir uyarı</h2>
+<p>Körüg kesin hüküm vermez, her tuzağı yakalayamaz. Emin değilsen göndereni kendi bildiğin resmi numaradan ara. Bankalar, devlet kurumları ve kargo firmaları şifreni ya da telefonuna gelen kodu asla istemez.</p>
+<p>Körüg'ün kaçırdığı bir dolandırıcılık mesajı gördüysen <a href="https://github.com/bar-ailesi/bar-ailesi.github.io/issues/new?title=K%C3%B6r%C3%BCg%3A%20">buradan yaz</a>. Bar okuyacak, Körüg öğrenecek.</p>
+"""
+  },
+  {
     "ad": "bar-foto-yayinda",
     "tarih": "2026-12-14", "tarih_yazi": "14 Aralık 2026",
     "baslik": "Bar Foto yayında: ücretsiz Türkçe fotoğraf düzenleyici",

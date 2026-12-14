@@ -1,0 +1,38 @@
+{
+  "manifest_version": 3,
+  "name": "Körüg — Sahte sayfa ve mesaj gözcüsü",
+  "short_name": "Körüg",
+  "version": "1.0.0",
+  "description": "Sahte virüs uyarılarını, sahte PDF/indirme reklamlarını, kurum taklidi sayfaları ve şüpheli linkleri kendiliğinden işaretler. Hiçbir veri dışarı gönderilmez.",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "action": {
+    "default_popup": "check.html",
+    "default_title": "Körüg — bu sayfa güvenli mi?"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "permissions": [
+    "contextMenus",
+    "storage"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": [
+        "engine.js",
+        "content.js"
+      ],
+      "all_frames": true,
+      "run_at": "document_idle"
+    }
+  ]
+}

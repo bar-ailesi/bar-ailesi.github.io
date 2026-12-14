@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0e1116">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-32.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="canonical" href="https://bar-ailesi.github.io/korug/">
+<meta name="description" content="Körüg — Gelen mesaj sahte mi? Türkçe dolandırıcılık mesajı kontrolü. Tamamen telefonunda çalışır, mesajın hiçbir yere gönderilmez.">
+<title>Körüg — Bu mesaj sahte mi?</title>
+<meta name="claude:search" content="Türkçe dolandırıcılık mesajı kontrol aracı. Şüpheli SMS, WhatsApp veya e-posta mesajı yapıştırılır, sayfa risk seviyesini, şüpheli işaretleri, linkleri ve ne yapılması gerektiğini gösterir. Koyu temalı, telefona uygun, tamamen cihazda çalışan bir oltalama (phishing) dedektörü.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="w">
+  <header>
+    <div class="eye" aria-hidden="true"></div>
+    <div>
+      <h1>Körüg</h1>
+      <p class="sub">Bu mesaj sahte mi? — Bar ailesinin gözcüsü</p>
+    </div>
+  </header>
+
+  <div class="priv">🔒 <span>Mesajın <b>hiçbir yere gönderilmez</b>. Kontrol tamamen bu cihazda yapılır, internet olmadan da çalışır.</span></div>
+
+  <label for="msg" class="sub" style="display:block;margin-bottom:6px">Şüphelendiğin SMS, WhatsApp veya e-posta mesajını buraya yapıştır:</label>
+  <textarea id="msg" placeholder="Örnek: PTT: Gönderiniz adres eksik olduğu için teslim edilemedi…"></textarea>
+  <div class="row">
+    <button class="go" id="go">Kontrol et</button>
+    <button class="ghost" id="paste">Yapıştır</button>
+    <button class="ghost" id="clear">Temizle</button>
+    <button class="ghost" id="install" hidden>📲 Telefona kur</button>
+  </div>
+
+  <div class="ex">
+    <p>Denemek için bir örneğe dokun:</p>
+    <div class="chips" id="chips"></div>
+  </div>
+
+  <div id="res" aria-live="polite"></div>
+
+  <p class="note">Körüg bir yardımcıdır, kesin hüküm vermez. "Düşük" çıksa bile emin değilsen göndereni <b>kendi bildiğin resmi numaradan</b> ara. Bankalar, devlet kurumları ve kargo firmaları şifreni ya da telefonuna gelen kodu asla istemez.</p>
+  <p class="note"><b>Bilgisayarda otomatik koruma:</b> Körüg Chrome eklentisi sahte sayfaları, sahte "PDF indir" reklamlarını ve şüpheli linkleri sen gezerken kendiliğinden işaretler. <a href="Korug-Chrome-Eklentisi.zip" style="color:var(--acc)">Eklentiyi indir</a> · <a href="https://github.com/bar-ailesi/bar-ailesi.github.io/tree/main/korug" style="color:var(--acc)">Kaynak kod</a></p>
+  <footer>Körüg · Bar ailesi · açık kaynak · "körüg" Eski Türkçede gözcü demektir</footer>
+</div>
+
+<script src="engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
