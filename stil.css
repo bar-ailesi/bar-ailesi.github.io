@@ -75,3 +75,14 @@ footer .kap{display:flex;gap:18px;flex-wrap:wrap;justify-content:space-between}
 footer a{color:var(--soluk)}
 
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+/* günlük */
+.yazi{max-width:720px;margin:0 auto;padding:56px 22px 72px}
+.yazi h1{font-size:clamp(2rem,5vw,2.8rem);line-height:1.15;margin:6px 0 10px}
+.yazi .tarih{color:var(--altin);font-weight:600;font-size:.95rem}
+.yazi p,.yazi li{color:#cfd5f2;font-size:1.06rem}
+.yazi h2{font-size:1.35rem;margin:34px 0 8px}
+.yazi .geri{display:inline-block;margin-top:34px;text-decoration:none;font-weight:600}
+.gunluk-liste{display:grid;gap:16px}
+.gunluk-liste a.kart{text-decoration:none;color:var(--yazi)}
+.gunluk-liste .tarih{color:var(--altin);font-weight:600;font-size:.88rem;margin-bottom:4px}

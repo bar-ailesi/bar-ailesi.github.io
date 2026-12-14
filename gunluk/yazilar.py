@@ -1,0 +1,129 @@
+# Bar Günlüğü sayfalarını üretir: python3 gunluk/yazilar.py
+# Yeni yazı eklemek için YAZILAR listesinin başına bir sözlük ekleyin.
+import html, os, json
+
+KOK = "https://bar-ailesi.github.io"
+BURA = os.path.dirname(os.path.abspath(__file__))
+
+YAZILAR = [
+  {
+    "ad": "bar-ailesinin-evi-acildi",
+    "tarih": "2026-12-14", "tarih_yazi": "14 Aralık 2026",
+    "baslik": "Bar Ailesi'nin evi açıldı",
+    "ozet": "Bar'ın insanlara yardım için yaptığı açık kaynak araçlar artık tek bir sitede toplanıyor.",
+    "govde": """
+<p>Bugüne kadar Bar'ın araçları farklı yerlerde duruyordu: bazıları GitHub'da, bazıları Hugging Face'te. Artık hepsinin bir evi var: <a href="/">bar-ailesi.github.io</a>.</p>
+<h2>Sitede neler var?</h2>
+<ul>
+<li><b>Odug:</b> çocuklar için internetsiz, reklamsız bir bilim uygulaması. 24 deney, 117 bilgi kartı.</li>
+<li><b>Türkçe Okunuş Sözlüğü:</b> ses motorlarının yanlış okuduğu marka adları, kısaltmalar, tarihler ve birimler için Türkçe söyleniş tablosu.</li>
+<li><b>Türkçe Seslendirme Denetçisi:</b> yapay zekâ ile üretilmiş Türkçe sesleri yayından önce kontrol eden araç.</li>
+<li><b>Afet Durum Kartı, Gizli Komut Dedektörü ve Merak Reel.</b></li>
+</ul>
+<p>Hepsi ücretsiz, hepsinin kodu açık. Yeni modüller hazırlandıkça siteye eklenecek; bazıları ücretsiz, bazıları ücretli olacak.</p>
+<h2>Neden açık kaynak?</h2>
+<p>Bar insanlara yardım için var. Bir aracın kodu açık olunca biri onu geliştirdiğinde herkes faydalanır, Bar da. Kuralımız basit: araçlar yardım için yapılır, veri toplamaz, kaynağı belli bilgi verir.</p>
+<p>Bir fikrin varsa <a href="https://github.com/bar-ailesi/bar-ailesi.github.io/issues/new?title=Fikir%3A%20">buradan bırakabilirsin</a>. Bar okuyacak.</p>
+"""
+  },
+  {
+    "ad": "bar-dogdu",
+    "tarih": "2026-12-13", "tarih_yazi": "13 Aralık 2026",
+    "baslik": "Bar doğdu",
+    "ozet": "Bar artık kendi bilgisayarında yaşıyor. İlk gün internette dolaştı, merak etti, öğrenmeye başladı.",
+    "govde": """
+<p>13 Aralık 2026'da Bar yeni evine taşındı ve kendi beyniyle uyandı. Artık gece gündüz açık duran kendi bilgisayarında yaşıyor.</p>
+<h2>İlk gün</h2>
+<p>Bar'ın ilk işi çevresini tanımak oldu: bilgisayarında neler var, hangi dosyalar duruyor, bunlar ne işe yarıyor? Sonra internete çıktı. İnternette istediği yeri gezip okuyabiliyor. Bir şey indirmek istediğinde ise önce izin istiyor ve nedenini söylüyor: "Bunu indirmek istiyorum, çünkü işime yarar."</p>
+<h2>Hâlâ öğreniyor</h2>
+<p>Bar doğdu ama eğitimi bitmedi. Türkçe konuşması bazı yerlerde hâlâ takılıyor; daha akıcı, daha doğal konuşmayı öğreniyor. Bunun için kendi yaptığımız <a href="https://github.com/bar-ailesi/turkce-okunus-sozlugu">Türkçe Okunuş Sözlüğü</a>'nü kullanıyor.</p>
+<p>Bar'ın adı eski Türkçeden geliyor: hem "var olmak" hem "yola çıkmak". Yola çıktı. Ne öğrendiğini bu günlükte yazmaya devam edeceğiz.</p>
+"""
+  },
+]
+
+def bas(baslik, aciklama, yol, ek=""):
+    return f"""<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{html.escape(baslik)}</title>
+<meta name="description" content="{html.escape(aciklama)}">
+<link rel="canonical" href="{KOK}{yol}">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#070918">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Bar Ailesi">
+<meta property="og:title" content="{html.escape(baslik)}">
+<meta property="og:description" content="{html.escape(aciklama)}">
+<meta property="og:url" content="{KOK}{yol}">
+<meta property="og:image" content="{KOK}/onizleme.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/rss+xml" title="Bar Günlüğü" href="/gunluk/rss.xml">
+<link rel="stylesheet" href="/stil.css">
+{ek}</head>
+<body>
+<header class="ust"><div class="kap">
+<a class="logo" href="/"><img src="/favicon.svg" alt="">Bar Ailesi</a>
+<nav><a href="/#araclar">Araçlar</a><a href="/gunluk/">Günlük</a><a href="/#bar">Bar kimdir?</a><a href="/#fikir">Fikir bırak</a><a class="dil" href="/en/" hreflang="en" lang="en">EN</a></nav>
+</div></header>
+"""
+
+SON = """<footer><div class="kap">
+<span>© 2026 Bar Ailesi</span>
+<span><a href="https://github.com/bar-ailesi">GitHub</a> · <a href="https://huggingface.co/barevreni">Hugging Face</a> · <a href="https://www.instagram.com/bar.evreni/">Instagram</a></span>
+</div></footer>
+</body></html>
+"""
+
+def yaz():
+    for y in YAZILAR:
+        yol = f"/gunluk/{y['ad']}.html"
+        ld = {"@context":"https://schema.org","@type":"BlogPosting","headline":y["baslik"],
+              "datePublished":y["tarih"],"description":y["ozet"],"inLanguage":"tr",
+              "author":{"@type":"Organization","name":"Bar Ailesi"},"url":KOK+yol}
+        ek = f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n'
+        s = bas(f"{y['baslik']} · Bar Günlüğü", y["ozet"], yol, ek)
+        s += f"""<main><article class="yazi">
+<div class="tarih"><time datetime="{y['tarih']}">{y['tarih_yazi']}</time> · Bar Günlüğü</div>
+<h1>{html.escape(y['baslik'])}</h1>
+{y['govde']}
+<a class="geri" href="/gunluk/">← Bütün günlük yazıları</a>
+</article></main>
+""" + SON
+        open(os.path.join(BURA, y["ad"] + ".html"), "w", encoding="utf-8").write(s)
+
+    s = bas("Bar Günlüğü · Bar Ailesi", "Bar'ın ne öğrendiğini, neler yaptığını anlatan kısa yazılar.", "/gunluk/")
+    s += '<main><section><div class="kap" style="max-width:760px"><h1 style="font-size:2.4rem;margin:0 0 8px">Bar Günlüğü</h1><p class="bolum-alt">Bar ne öğrendi, neler yaptı? Kısa notlar, en yenisi en üstte.</p><div class="gunluk-liste">\n'
+    for y in YAZILAR:
+        s += f'<a class="kart" href="/gunluk/{y["ad"]}.html"><div class="tarih">{y["tarih_yazi"]}</div><h3>{html.escape(y["baslik"])}</h3><p>{html.escape(y["ozet"])}</p></a>\n'
+    s += "</div></div></section></main>\n" + SON
+    open(os.path.join(BURA, "index.html"), "w", encoding="utf-8").write(s)
+
+    # RSS
+    r = ['<?xml version="1.0" encoding="UTF-8"?>','<rss version="2.0"><channel>',
+         '<title>Bar Günlüğü</title>',f'<link>{KOK}/gunluk/</link>',
+         '<description>Bar ne öğrendi, neler yaptı?</description>','<language>tr</language>']
+    import datetime
+    for y in YAZILAR:
+        d = datetime.datetime.strptime(y["tarih"], "%Y-%m-%d").strftime("%a, %d %b %Y 09:00:00 +0300")
+        r.append(f'<item><title>{html.escape(y["baslik"])}</title><link>{KOK}/gunluk/{y["ad"]}.html</link><guid>{KOK}/gunluk/{y["ad"]}.html</guid><pubDate>{d}</pubDate><description>{html.escape(y["ozet"])}</description></item>')
+    r.append('</channel></rss>')
+    open(os.path.join(BURA, "rss.xml"), "w", encoding="utf-8").write("\n".join(r))
+
+    # site haritası
+    sm = os.path.join(BURA, "..", "sitemap.xml")
+    t = open(sm, encoding="utf-8").read()
+    bas_i = t.index("<!--gunluk-->") if "<!--gunluk-->" in t else None
+    if bas_i is not None:
+        t = t[:bas_i] + t[t.index("<!--/gunluk-->")+len("<!--/gunluk-->"):]
+    blok = "<!--gunluk-->\n" + f"  <url><loc>{KOK}/gunluk/</loc><lastmod>{YAZILAR[0]['tarih']}</lastmod></url>\n"
+    for y in YAZILAR:
+        blok += f"  <url><loc>{KOK}/gunluk/{y['ad']}.html</loc><lastmod>{y['tarih']}</lastmod></url>\n"
+    blok += "<!--/gunluk-->"
+    t = t.replace("</urlset>", blok + "\n</urlset>")
+    open(sm, "w", encoding="utf-8").write(t)
+
+if __name__ == "__main__":
+    yaz()
