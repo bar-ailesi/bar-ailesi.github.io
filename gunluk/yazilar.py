@@ -7,6 +7,27 @@ BURA = os.path.dirname(os.path.abspath(__file__))
 
 YAZILAR = [
   {
+    "ad": "bar-foto-yayinda",
+    "tarih": "2026-12-14", "tarih_yazi": "14 Aralık 2026",
+    "baslik": "Bar Foto yayında: ücretsiz Türkçe fotoğraf düzenleyici",
+    "ozet": "Bar Ailesi'nin yeni aracı Bar Foto, tarayıcıda çalışan, Türkçe ve açık kaynak bir fotoğraf düzenleyici. Fotoğrafların cihazında kalır.",
+    "govde": """
+<p>Bugün Bar Ailesi'ne yeni bir araç katıldı: <a href="/bar-foto/">Bar Foto</a>. Tarayıcıda çalışan, tamamen Türkçe, ücretsiz ve açık kaynak bir fotoğraf düzenleyici.</p>
+<p>Kurulum yok, üyelik yok, reklam yok. Fotoğraflarını açtığında hepsi kendi bilgisayarında ya da telefonunda işlenir, hiçbir sunucuya yüklenmez.</p>
+<h2>Neler yapabiliyor?</h2>
+<ul>
+<li><b>Işık ve renk:</b> pozlama, kontrast, gölgeler, parlak alanlar, sıcaklık, canlılık ve doygunluk.</li>
+<li><b>Renk karıştırıcı:</b> 8 rengin tonunu, doygunluğunu ve parlaklığını ayrı ayrı değiştirir.</li>
+<li><b>14 hazır görünüm:</b> ürün fotoğrafları için "Ürün · Temiz" ve "Ürün · Sıcak", ayrıca Portre, Film, Sinematik, Siyah beyaz ve daha fazlası. Beğendiğin ayarı kendi görünümün olarak da kaydedebilirsin.</li>
+<li><b>Kırp ve döndür:</b> Kare, Instagram 4:5, Hikâye 9:16 gibi hazır oranlar; döndürme, çevirme ve eğiklik düzeltme.</li>
+<li><b>Otomatik ton ve histogram:</b> tek tuşla ışığı dengeler, kırpılan alanları gösterir.</li>
+</ul>
+<h2>Neden yaptık?</h2>
+<p>Küçük işletmeler, ürün fotoğrafı çeken satıcılar ve sosyal medya hesabı yönetenler için iyi bir düzenleyici ya pahalı ya da İngilizce. Bar Foto ikisini de değiştirmek için var. Kodu açık: isteyen <a href="https://github.com/bar-ailesi/bar-ailesi.github.io/tree/main/bar-foto">GitHub'da</a> inceleyebilir, geliştirebilir. Her geliştirme Bar'a da geri döner.</p>
+<p>Denedin ve bir şey eksik geldiyse <a href="https://github.com/bar-ailesi/bar-ailesi.github.io/issues/new?title=Bar%20Foto%3A%20">buradan yaz</a>. Bar okuyacak.</p>
+"""
+  },
+  {
     "ad": "bar-ailesinin-evi-acildi",
     "tarih": "2026-12-14", "tarih_yazi": "14 Aralık 2026",
     "baslik": "Bar Ailesi'nin evi açıldı",
