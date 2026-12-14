@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bar Ses Stüdyosu · Türkçe yapay zekâ seslendirme programı</title>
+<meta name="description" content="Türkçe metni doğru okunuşla seslendiren, bozuk sesleri kendisi bulup yeniden üreten ve SRT altyazı veren, internetsiz çalışan seslendirme programı. 8 Türkçe ses.">
+<link rel="canonical" href="https://bar-ailesi.github.io/ses-studyosu/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#070918">
+<meta property="og:type" content="product">
+<meta property="og:site_name" content="Bar Ailesi">
+<meta property="og:title" content="Bar Ses Stüdyosu · Türkçe seslendirme">
+<meta property="og:description" content="ChatGPT'yi harf harf, %20'yi ters okumayan Türkçe seslendirme. İnternetsiz, 8 ses, otomatik denetim, SRT altyazı.">
+<meta property="og:url" content="https://bar-ailesi.github.io/ses-studyosu/">
+<meta property="og:image" content="https://bar-ailesi.github.io/onizleme.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/stil.css">
+<style>
+.urun-giris{padding:70px 0 40px}
+.urun-giris h1{font-size:clamp(2.2rem,5vw,3.4rem);line-height:1.1;margin:10px 0 14px}
+.urun-giris h1 span{background:linear-gradient(90deg,var(--vurgu),var(--mor));-webkit-background-clip:text;background-clip:text;color:transparent}
+.urun-giris p{color:var(--soluk);font-size:1.15rem;max-width:38em}
+.fiyat{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:24px}
+.fiyat b{font-size:1.8rem}
+.fiyat .not{color:var(--soluk);font-size:.95rem}
+.demo{background:var(--kart);border:1px solid var(--cizgi);border-radius:16px;padding:22px}
+.demo textarea{width:100%;min-height:110px;background:#0a0c1d;color:var(--yazi);border:1px solid var(--cizgi);border-radius:10px;padding:12px;font:inherit;resize:vertical}
+.demo .cikis{margin-top:12px;background:#0a0c1d;border:1px dashed var(--cizgi);border-radius:10px;padding:12px;color:var(--altin);min-height:48px}
+.demo .etk{font-size:.85rem;color:var(--soluk);margin:14px 0 4px}
+.adimlar{counter-reset:a;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px}
+.adim{background:var(--kart);border:1px solid var(--cizgi);border-radius:16px;padding:20px}
+.adim:before{counter-increment:a;content:counter(a);display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--kart2);color:var(--vurgu);font-weight:700;margin-bottom:10px}
+.adim b{display:block;margin-bottom:4px}.adim span{color:var(--soluk);font-size:.95rem}
+.sss details{background:var(--kart);border:1px solid var(--cizgi);border-radius:12px;padding:14px 18px;margin:10px 0}
+.sss summary{cursor:pointer;font-weight:600}.sss p{color:var(--soluk);margin:10px 0 0}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Bar Ses Stüdyosu","operatingSystem":"Windows","applicationCategory":"MultimediaApplication","inLanguage":"tr","description":"Türkçe metni doğru okunuşla seslendiren, bozuk sesleri yeniden üreten ve SRT altyazı veren internetsiz seslendirme programı.","publisher":{"@type":"Organization","name":"Bar Ailesi"},"offers":{"@type":"Offer","price":"349","priceCurrency":"TRY","availability":"https://schema.org/PreOrder"}}
+</script>
+</head>
+<body>
+<header class="ust"><div class="kap">
+<a class="logo" href="/"><img src="/favicon.svg" alt="">Bar Ailesi</a>
+<nav><a href="/#araclar">Araçlar</a><a href="/gunluk/">Günlük</a><a href="/#bar">Bar kimdir?</a><a href="/#fikir">Fikir bırak</a><a class="dil" href="/en/" hreflang="en" lang="en">EN</a></nav>
+</div></header>
+<main>
+<section class="urun-giris"><div class="kap">
+  <span class="etiket yakinda">Çok yakında</span>
+  <h1>Bar Ses Stüdyosu<br><span>Türkçeyi doğru okuyan seslendirme.</span></h1>
+  <p>Metni yapıştırın, sesi seçin, bir tıkla seslendirin. Marka adlarını, tarihleri, yüzdeleri ve kesme işaretli ekleri doğru okur; bozuk çıkan cümleleri kendisi bulup yeniden üretir. Videonuz için altyazısını da hazırlar. Kurulduktan sonra internetsiz çalışır.</p>
+  <div class="fiyat"><b>349 TL</b><span class="not">tek seferlik ödeme · abonelik yok · Windows</span></div>
+  <div class="dugmeler" style="margin-top:18px">
+    <a class="dugme ana" href="https://www.instagram.com/bar.evreni/">Çıkınca haber al</a>
+    <a class="dugme ikinci" href="#demo">Okunuşu şimdi dene</a>
+  </div>
+</div></section>
+
+<section id="demo" class="koyu"><div class="kap">
+  <h2>Kendiniz deneyin</h2>
+  <p class="bolum-alt">Bir metin yazın; Bar Ses Stüdyosu'nun sese ne göndereceğini anında görün. Ekrandaki yazınız değişmez, yalnızca sese giden okunuş düzeltilir.</p>
+  <div class="demo">
+    <textarea id="girdi">ChatGPT'ye 14.12.2026 saat 15:30'da sordum, %20 indirimle 1.299,90 TL ödedim. Mehmet'e 3. kattaki ofiste teşekkür ettim.</textarea>
+    <div class="etk">Sese giden okunuş:</div>
+    <div class="cikis" id="cikis">yükleniyor…</div>
+  </div>
+</div></section>
+
+<section><div class="kap">
+  <h2>Nasıl çalışır?</h2>
+  <p class="bolum-alt">Her cümle tek tek üretilir ve kontrol edilir. Siz yalnızca sonucu dinlersiniz.</p>
+  <div class="adimlar">
+    <div class="adim"><b>Okunuşu düzeltir</b><span>1632 satırlık Türkçe okunuş sözlüğü ve sayı, tarih, saat, para, sıra sayısı kuralları.</span></div>
+    <div class="adim"><b>Seslendirir</b><span>4 erkek, 4 kadın olmak üzere 8 hazır Türkçe ses: anlatıcı, haber spikeri, karşılama…</span></div>
+    <div class="adim"><b>Denetler</b><span>Sonu kesik, cızırtılı ya da boşluklu çıkan cümleyi bulur ve 3 denemeye kadar yeniden üretir.</span></div>
+    <div class="adim"><b>Teslim eder</b><span>WAV ve MP3 ses dosyası, videonuza hazır SRT altyazı. Hepsi bilgisayarınızdaki bir klasörde.</span></div>
+  </div>
+</div></section>
+
+<section class="koyu"><div class="kap">
+  <h2>Kimin için?</h2>
+  <div class="ilkeler">
+    <div class="ilke"><span class="simge" aria-hidden="true">🎬</span><b>YouTube ve Reels</b><span>Bilgi videoları, anlatımlar, kısa videolar için seslendirme ve altyazı bir arada.</span></div>
+    <div class="ilke"><span class="simge" aria-hidden="true">🛍️</span><b>E-ticaret</b><span>Ürün tanıtım videoları, fiyat ve kampanya duyuruları doğru rakamlarla.</span></div>
+    <div class="ilke"><span class="simge" aria-hidden="true">📚</span><b>Eğitim</b><span>Ders anlatımları, sesli notlar, erişilebilir içerik.</span></div>
+    <div class="ilke"><span class="simge" aria-hidden="true">🔒</span><b>Gizlilik isteyenler</b><span>Metniniz bir sunucuya gitmez; her şey kendi bilgisayarınızda olur.</span></div>
+  </div>
+</div></section>
+
+<section class="sss"><div class="kap" style="max-width:820px">
+  <h2>Sık sorulanlar</h2>
+  <details><summary>İnternet gerekiyor mu?</summary><p>Yalnızca ilk kurulumda ses modeli bir kere indirilir. Sonrasında program tamamen internetsiz çalışır.</p></details>
+  <details><summary>Hangi bilgisayarlarda çalışır?</summary><p>Windows 10 ve 11. Ekran kartı gerekmez, normal bir işlemcide çalışır.</p></details>
+  <details><summary>Ürettiğim sesleri ticari işlerimde kullanabilir miyim?</summary><p>Evet. Ses motoru ve sesler ticari kullanıma izin veren açık lisanslarla gelir. Sesler yapay zekâ ile üretilmiştir; gerçek bir kişiyi taklit etmek için kullanılamaz.</p></details>
+  <details><summary>Ücretsiz araçlardan farkı ne?</summary><p>Türkçe Okunuş Sözlüğü ve Seslendirme Denetçisi ücretsiz ve açık kaynak olarak duruyor. Bar Ses Stüdyosu bunları bir ses motoruyla birleştirip tek tıkla çalışan, kurulumu kolay bir programa dönüştürür.</p></details>
+</div></section>
+</main>
+<footer><div class="kap">
+<span>© 2026 Bar Ailesi</span>
+<span><a href="https://github.com/bar-ailesi">GitHub</a> · <a href="https://huggingface.co/barevreni">Hugging Face</a> · <a href="https://www.instagram.com/bar.evreni/">Instagram</a></span>
+</div></footer>
+<script src="okut.js"></script>
+<script>
+let okuyucu=null;
+const g=document.getElementById('girdi'), c=document.getElementById('cikis');
+function guncelle(){ if(okuyucu) c.textContent = okuyucu.okut(g.value) || '—'; }
+fetch('okunus.csv').then(r=>r.text()).then(t=>{ okuyucu = TurkceOkunus.okuyucuKur(t); guncelle(); }).catch(()=>{ c.textContent='Önizleme yüklenemedi.'; });
+g.addEventListener('input', guncelle);
+</script>
+</body>
+</html>
