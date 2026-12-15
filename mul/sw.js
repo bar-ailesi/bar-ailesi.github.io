@@ -1,5 +1,5 @@
 // MUL — tamamen internetsiz çalışır
-const C='mul-1.2.0';
+const C='mul-1.2.1';
 const F=['./','index.html','manifest.webmanifest','icons/icon-32.png','icons/icon-192.png','icons/icon-512.png','icons/maskable-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(F)));self.skipWaiting();});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('mul')&&x!==C&&x!=='mul-tess').map(x=>caches.delete(x)))));self.clients.claim();});

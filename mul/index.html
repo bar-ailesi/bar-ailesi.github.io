@@ -205,7 +205,7 @@ let aktif='yorunge';
 document.querySelectorAll('nav [data-lab]').forEach(b=>b.onclick=()=>{aktif=b.dataset.lab;
   document.querySelectorAll('nav [data-lab]').forEach(x=>x.setAttribute('aria-selected',x===b));
   document.querySelectorAll('.lab').forEach(l=>l.classList.toggle('aktif',l.id==='lab-'+aktif));
-  try{history.replaceState(null,'','#'+aktif);}catch(e){}boyutla();});
+  try{history.replaceState(null,'','#'+aktif);}catch(e){}try{boyutla();}catch(e){}});
 if(location.hash&&document.querySelector('[data-lab="'+location.hash.slice(1)+'"]'))document.querySelector('[data-lab="'+location.hash.slice(1)+'"]').click();
 $('tamBtn').onclick=()=>{const d=document.documentElement;if(document.fullscreenElement)document.exitFullscreen();else (d.requestFullscreen?d.requestFullscreen():Promise.reject()).catch(()=>{});};
 document.addEventListener('fullscreenchange',()=>{document.body.classList.toggle('tam',!!document.fullscreenElement);setTimeout(boyutla,50);});
