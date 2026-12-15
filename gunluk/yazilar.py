@@ -7,6 +7,20 @@ BURA = os.path.dirname(os.path.abspath(__file__))
 
 YAZILAR = [
   {
+    "ad": "kulkak-sesli-mesaj",
+    "tarih": "2026-12-15", "tarih_yazi": "15 Aralık 2026",
+    "baslik": "Kulkak artık sesli mesajları da yazıya çeviriyor",
+    "ozet": "WhatsApp sesli mesajını Paylaş → Kulkak ile gönder, telefonunda yazıya çevrilsin. Ses kaydın hiçbir yere gitmiyor.",
+    "govde": """
+<p>Bazı uygulamalar sesli mesajı yazıya çeviriyor, bazıları çevirmiyor. Kalabalık bir yerdesin, kulaklığın yok ya da hiç duyamıyorsun… Sesli mesaj o an bir duvar oluyor. <a href="/kulkak/ses.html">Kulkak</a>'ın yeni bölümü bu duvarı kaldırıyor.</p>
+<h2>Nasıl?</h2>
+<p>Kulkak'ı telefonuna kurduysan WhatsApp'ta sesli mesaja <b>uzun bas → Paylaş → Kulkak</b>. Ya da Kulkak'ta <b>📁 Ses kaydı</b> düğmesine basıp bir ses dosyası seç. Konuşma birkaç saniye içinde yazıya dökülüyor; yanlış duyduğu kelimeye dokunup düzeltebilir, zamanlarıyla görebilir, kopyalayıp paylaşabilirsin.</p>
+<h2>Ses kaydın sende kalır</h2>
+<p>Çeviriyi telefonundaki yapay zekâ modeli yapıyor; sesli mesajın hiçbir sunucuya gönderilmiyor. Model yalnızca ilk kullanımda bir kez iniyor (birkaç yüz MB olabilir, Wi-Fi'de yapmanı öneririz), sonra internetsiz çalışıyor. "Hızlı" ve "Daha doğru" olmak üzere iki kalite seçeneği var.</p>
+<p>Türkçe çeviride gördüğün hataları <a href="https://github.com/bar-ailesi/bar-ailesi.github.io/issues/new?title=Kulkak%3A%20">buradan yaz</a>; Bar okuyacak.</p>
+"""
+  },
+  {
     "ad": "kulkak-yayinda",
     "tarih": "2026-12-15", "tarih_yazi": "15 Aralık 2026",
     "baslik": "Kulkak yayında: işitme engelliler için canlı altyazı",
