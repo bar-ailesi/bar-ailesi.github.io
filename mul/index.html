@@ -508,7 +508,12 @@ function karsilastir(){
   $('aR').textContent=rpDunya>15?sayi(rpJup,2)+' Jüpiter':sayi(rpDunya,1)+' Dünya';
   const fark=Math.abs(b.P-h.bilP)/h.bilP;
   let html='<p><b>Bar '+gercek.length+' geçiş buldu.</b> ';
-  html+=av.isaret.length?('Sen bunların <b>'+dogru+'</b> tanesini doğru işaretledin'+(yanlis?', '+yanlis+' işaretin bir geçişe denk gelmedi':'')+'. '+(dogru===gercek.length&&!yanlis?'Mükemmel, gerçek bir gezegen avcısısın! 🎉':''):'İşaret koymadın; istersen grafikteki düşüşlere dokunup tekrar dene.');
+  if(av.isaret.length){
+    html+='Sen bunların <b>'+dogru+'</b> tanesini doğru işaretledin';
+    if(yanlis)html+=', '+yanlis+' işaretin bir geçişe denk gelmedi';
+    html+='. ';
+    if(dogru===gercek.length&&!yanlis)html+='Mükemmel, gerçek bir gezegen avcısısın! 🎉';
+  }else html+='İşaret koymadın; istersen grafikteki düşüşlere dokunup tekrar dene.';
   html+='</p><p>Bulunan dönem <b>'+(b.P<1?sayi(b.P*24,2)+' saat':sayi(b.P,3)+' gün')+'</b>; bilimsel yayınlardaki değer <b>'+(h.bilP<1?sayi(h.bilP*24,2)+' saat':sayi(h.bilP,3)+' gün')+'</b>'+(fark<0.01?' ✓ aynı!':fark<0.05?' (çok yakın)':' (farklı: bu sefer Bar yanılmış olabilir)')+'.</p>';
   html+='<p>Işık %'+sayi(b.derin*100,3)+' azalıyor. Yıldızın yarıçapı '+sayi(rStar,2)+' Güneş olduğuna göre gezegenin yarıçapı yaklaşık <b>'+(rpDunya>15?sayi(rpJup,2)+' Jüpiter':sayi(rpDunya,1)+' Dünya')+'</b>. Yayınlanmış değer: '+h.bilR+'. Bu gezegen: <b>'+h.gez+'</b>.</p>';
   if(b.sde<6)html+='<p class="not">Sinyal zayıf (belirginlik '+sayi(b.sde,1)+'). Gökbilimciler böyle bir adayı ancak başka ölçümlerle doğrulayınca gezegen sayar.</p>';
