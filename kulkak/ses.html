@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0e1116">
+<title>Kulkak — Ses kaydını yazıya çevir</title>
+<meta name="description" content="Kulkak: WhatsApp sesli mesajlarını ve ses kayıtlarını yazıya çevirir. Çeviri telefonunda yapılır, ses kaydın hiçbir yere gönderilmez. Ücretsiz, açık kaynak. Bar Ailesi.">
+<link rel="canonical" href="https://bar-ailesi.github.io/kulkak/ses.html">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-32.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<style>
+:root{--bg:#0e1116;--card:#171b22;--line:#262c36;--tx:#f4f6f9;--mu:#9aa3b2;--acc:#ffd166;--fs:22px}
+body.acik{--bg:#fff;--card:#f2f4f7;--line:#d6dbe3;--tx:#0b0d12;--mu:#4b5563;--acc:#b45309}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+header{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line)}
+.logo{width:36px;height:36px;border-radius:50%;flex:none;background:radial-gradient(circle at 40% 50%,var(--bg) 0 20%,var(--acc) 21% 42%,transparent 43%),radial-gradient(circle,#3a2f12 0 70%,transparent 71%)}
+header h1{font-size:19px;margin:0;line-height:1.1}
+header p{margin:0;color:var(--mu);font-size:13px}
+header .sp{flex:1}
+a{color:var(--acc)}
+button,select,.btn{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--tx);border-radius:12px;padding:10px 14px;cursor:pointer;min-height:44px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+button:focus-visible,select:focus-visible,.btn:focus-visible,#sec:focus-within{outline:3px solid var(--acc);outline-offset:2px}
+.w{max-width:720px;margin:0 auto;padding:18px 16px 48px}
+#sec{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;border:2px dashed var(--line);border-radius:18px;padding:30px 16px;cursor:pointer;background:var(--card)}
+#sec.ust{border-color:var(--acc)}
+#sec b{font-size:22px}
+#sec span{color:var(--mu);font-size:15px}
+#sec input{position:absolute;width:1px;height:1px;opacity:0}
+.ayar{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.ayar label{display:grid;gap:4px;color:var(--mu);font-size:13px}
+.ayar select{width:100%}
+.priv{display:flex;gap:8px;background:#2a2410;border:1px solid #5a4a1a;color:#ffe7a8;border-radius:12px;padding:10px 12px;font-size:14px;margin:12px 0}
+body.acik .priv{background:#fff7e0;color:#5a3d00;border-color:#e8c46a}
+#ilerle{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+#ilerle[hidden],#sonuc[hidden]{display:none}
+#ilerleYazi{font-weight:600}
+#ilerleAlt{color:var(--mu);font-size:14px}
+.bar{height:8px;background:#0006;border-radius:99px;overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;width:0;background:var(--acc);border-radius:99px;transition:width .3s}
+.bar.belirsiz i{width:35%;animation:kay 1.4s ease-in-out infinite}
+@keyframes kay{0%{margin-left:-35%}100%{margin-left:100%}}
+#sonuc{margin-top:16px}
+.bas{display:flex;align-items:center;gap:8px;flex-wrap:wrap;color:var(--mu);font-size:14px;margin-bottom:8px}
+.bas b{color:var(--tx);font-size:16px}
+#metin{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;font-size:var(--fs);line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere;min-height:80px;outline:none}
+#metin p{margin:0 0 .6em}
+#metin .z{color:var(--mu);font-size:.65em;font-variant-numeric:tabular-nums;margin-right:.4em}
+.r{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.r>*{flex:1}
+.kucuk{flex:0 0 auto}
+.not{color:var(--mu);font-size:13px;margin-top:20px}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo" aria-hidden="true"></div>
+  <div><h1>Kulkak</h1><p>Ses kaydını yazıya çevir</p></div>
+  <div class="sp"></div>
+  <a class="btn kucuk" href="./">🎤 Canlı altyazı</a>
+</header>
+
+<div class="w">
+  <label id="sec">
+    <b>🎧 Ses kaydı seç</b>
+    <span>WhatsApp sesli mesajı, ses kaydı ya da video. Buraya sürükleyip bırakabilirsin de.</span>
+    <input type="file" id="dosya" accept="audio/*,video/*,.opus,.ogg,.oga,.m4a,.mp3,.wav,.aac,.webm,.mp4">
+  </label>
+
+  <div class="ayar">
+    <label>Kalite
+      <select id="kalite">
+        <option value="onnx-community/whisper-base">Hızlı (model ~80 MB)</option>
+        <option value="onnx-community/whisper-small">Daha doğru (model ~250 MB)</option>
+      </select>
+    </label>
+    <label>Konuşma dili
+      <select id="dil">
+        <option value="turkish">Türkçe</option><option value="">Kendisi bulsun</option><option value="english">English</option>
+        <option value="arabic">العربية</option><option value="german">Deutsch</option><option value="russian">Русский</option><option value="french">Français</option>
+      </select>
+    </label>
+  </div>
+
+  <div class="priv">🔒 <span>Ses kaydın <b>hiçbir yere gönderilmez</b>; yazıya çevirme bu cihazda yapılır. Yalnızca ilk kullanımda çeviri modeli bir kez indirilir, sonra internetsiz de çalışır.</span></div>
+
+  <div id="ilerle" hidden>
+    <div id="ilerleYazi">Hazırlanıyor…</div>
+    <div id="ilerleAlt"></div>
+    <div class="bar" id="bar"><i></i></div>
+  </div>
+
+  <section id="sonuc" hidden aria-live="polite">
+    <div class="bas"><b id="ad"></b><span id="sure"></span></div>
+    <div id="metin" contenteditable="true" spellcheck="false" aria-label="Yazıya çevrilmiş metin"></div>
+    <div class="r">
+      <button id="kopyala">Kopyala</button>
+      <button id="paylas">Paylaş</button>
+      <button id="zaman" aria-pressed="false">Zamanları göster</button>
+    </div>
+    <div class="r">
+      <button class="kucuk" id="kucult" aria-label="Yazıyı küçült">A−</button>
+      <button class="kucuk" id="buyut" aria-label="Yazıyı büyüt">A+</button>
+      <button id="yeni">Yeni kayıt</button>
+    </div>
+  </section>
+
+  <p class="not">Telefona kurduysan: WhatsApp'ta sesli mesaja <b>uzun bas → Paylaş → Kulkak</b>. Çeviride hata olabilir; metne dokunup düzeltebilirsin. İlk çeviri, model indiği için daha uzun sürer. <a href="https://github.com/bar-ailesi/bar-ailesi.github.io/tree/main/kulkak">Kaynak kod</a></p>
+</div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const ay={kalite:'onnx-community/whisper-base',dil:'turkish',fs:22,zaman:false,acik:false};
+try{const k=JSON.parse(localStorage.getItem('kulkak')||'{}');if(k.acik)ay.acik=true;Object.assign(ay,JSON.parse(localStorage.getItem('kulkak-ses')||'{}'));}catch(e){}
+const sakla=()=>{try{localStorage.setItem('kulkak-ses',JSON.stringify({kalite:ay.kalite,dil:ay.dil,fs:ay.fs,zaman:ay.zaman}));}catch(e){}};
+document.body.classList.toggle('acik',ay.acik);
+$('kalite').value=ay.kalite;$('dil').value=ay.dil;document.documentElement.style.setProperty('--fs',ay.fs+'px');
+$('kalite').onchange=e=>{ay.kalite=e.target.value;sakla();};
+$('dil').onchange=e=>{ay.dil=e.target.value;sakla();};
+
+let isci=null, son=null, calisiyor=false, sayac=null;
+const dosyalar={};
+function ilerle(yazi,alt,oran){
+  $('ilerle').hidden=false;$('ilerleYazi').textContent=yazi;$('ilerleAlt').textContent=alt||'';
+  const b=$('bar');b.classList.toggle('belirsiz',oran==null);b.firstElementChild.style.width=oran==null?'':Math.round(oran*100)+'%';
+}
+const mb=n=>(n/1048576).toFixed(n>104857600?0:1);
+const sureYaz=s=>{s=Math.round(s);const m=Math.floor(s/60),ss=s%60;return m+':'+String(ss).padStart(2,'0');};
+
+async function coz(file){
+  const buf=await file.arrayBuffer();
+  const AC=window.AudioContext||window.webkitAudioContext;
+  const ctx=new AC({sampleRate:16000});
+  try{
+    const ab=await ctx.decodeAudioData(buf);
+    let ses=ab.getChannelData(0);
+    if(ab.numberOfChannels>1){
+      const t=new Float32Array(ab.length);
+      for(let c=0;c<ab.numberOfChannels;c++){const d=ab.getChannelData(c);for(let i=0;i<d.length;i++)t[i]+=d[i]/ab.numberOfChannels;}
+      ses=t;
+    }
+    return {ses,sure:ab.duration};
+  }finally{try{ctx.close();}catch(e){}}
+}
+
+async function cihaz(){
+  try{if(navigator.gpu){const a=await navigator.gpu.requestAdapter();if(a)return 'webgpu';}}catch(e){}
+  return 'wasm';
+}
+
+async function isle(file,ad){
+  if(!file||calisiyor)return;
+  calisiyor=true;$('sonuc').hidden=true;
+  ad=ad||file.name||'Ses kaydı';
+  try{
+    ilerle('Ses kaydı açılıyor…','',null);
+    let c;
+    try{c=await coz(file);}
+    catch(e){ilerle('Bu ses dosyası açılamadı','Başka bir biçimde dene (mp3, m4a, ogg/opus, wav). iPhone\'da bazı biçimler açılmayabilir.',0);calisiyor=false;return;}
+    if(c.sure<0.3){ilerle('Kayıtta ses bulunamadı','',0);calisiyor=false;return;}
+    const dev=await cihaz();
+    if(!isci){isci=new Worker('ses-isci.js',{type:'module'});}
+    for(const k in dosyalar)delete dosyalar[k];
+    let basladi=0;
+    isci.onmessage=e=>{
+      const m=e.data;
+      if(m.t==='yukle'){
+        const p=m.p||{};
+        if(p.status==='progress'&&p.file){dosyalar[p.file]={l:p.loaded||0,t:p.total||0};}
+        if(p.status==='done'&&p.file&&dosyalar[p.file]){dosyalar[p.file].l=dosyalar[p.file].t;}
+        let l=0,t=0;for(const k in dosyalar){l+=dosyalar[k].l;t+=dosyalar[k].t;}
+        if(t>0&&l<t)ilerle('Çeviri modeli indiriliyor…',mb(l)+' / '+mb(t)+' MB · yalnızca ilk seferde',l/t);
+        else if(p.status==='ready')ilerle('Model hazır','',1);
+        else if(!t)ilerle('Çeviri modeli hazırlanıyor…','',null);
+      }else if(m.t==='not'){
+        ilerle($('ilerleYazi').textContent,m.m,null);
+      }else if(m.t==='basla'){
+        basladi=Date.now();
+        const tik=()=>{const g=(Date.now()-basladi)/1000;ilerle('Yazıya çevriliyor…',sureYaz(c.sure)+' uzunluğunda kayıt · '+sureYaz(g)+' geçti',null);};
+        tik();clearInterval(sayac);sayac=setInterval(tik,1000);
+      }else if(m.t==='bitti'){
+        clearInterval(sayac);calisiyor=false;$('ilerle').hidden=true;
+        son={ad,sure:c.sure,out:m.out};goster();
+      }else if(m.t==='hata'){
+        clearInterval(sayac);calisiyor=false;
+        const net=/fetch|network|Failed to fetch|load/i.test(m.m);
+        ilerle('Çeviri yapılamadı',net?'Model indirilemedi. İlk kullanımda internet gerekiyor; bağlantını kontrol edip tekrar dene.':m.m,0);
+      }
+    };
+    ilerle('Çeviri modeli hazırlanıyor…','',null);
+    const kopya=new Float32Array(c.ses);
+    isci.postMessage({audio:kopya,model:ay.kalite,lang:ay.dil,device:dev},[kopya.buffer]);
+  }catch(e){calisiyor=false;ilerle('Bir şeyler ters gitti',String(e&&e.message||e),0);}
+}
+
+function duzMetin(){
+  if(!son)return '';
+  const ch=son.out.chunks||[];
+  if(!ay.zaman||!ch.length)return (son.out.text||'').trim();
+  return ch.map(x=>'['+sureYaz((x.timestamp&&x.timestamp[0])||0)+'] '+x.text.trim()).join('\n');
+}
+function goster(){
+  $('sonuc').hidden=false;$('ad').textContent=son.ad;$('sure').textContent='· '+sureYaz(son.sure);
+  const m=$('metin');m.innerHTML='';
+  const ch=(son.out.chunks||[]).filter(x=>x.text&&x.text.trim());
+  if(!ch.length){m.textContent=(son.out.text||'').trim()||'(Anlaşılır konuşma bulunamadı)';}
+  else{
+    // Cümleleri paragraflara topla; zaman açıksa her parçanın başına saat
+    let p=null,uz=0;
+    ch.forEach((x,i)=>{
+      if(!p||ay.zaman||uz>220){p=document.createElement('p');m.appendChild(p);uz=0;
+        if(ay.zaman){const z=document.createElement('span');z.className='z';z.textContent=sureYaz((x.timestamp&&x.timestamp[0])||0);p.appendChild(z);}}
+      p.appendChild(document.createTextNode((uz?' ':'')+x.text.trim()));uz+=x.text.length;
+    });
+  }
+  $('zaman').setAttribute('aria-pressed',ay.zaman?'true':'false');$('zaman').textContent=ay.zaman?'Zamanları gizle':'Zamanları göster';
+  $('sonuc').scrollIntoView({behavior:'smooth',block:'start'});
+}
+const kopyaMetni=()=>$('metin').innerText.trim();
+$('kopyala').onclick=async()=>{try{await navigator.clipboard.writeText(kopyaMetni());$('kopyala').textContent='Kopyalandı ✓';setTimeout(()=>$('kopyala').textContent='Kopyala',1500);}catch(e){}};
+$('paylas').onclick=()=>{const t=kopyaMetni();if(navigator.share)navigator.share({text:t}).catch(()=>{});else $('kopyala').click();};
+$('zaman').onclick=()=>{ay.zaman=!ay.zaman;sakla();if(son)goster();};
+$('buyut').onclick=()=>{ay.fs=Math.min(48,ay.fs+3);document.documentElement.style.setProperty('--fs',ay.fs+'px');sakla();};
+$('kucult').onclick=()=>{ay.fs=Math.max(15,ay.fs-3);document.documentElement.style.setProperty('--fs',ay.fs+'px');sakla();};
+$('yeni').onclick=()=>{$('sonuc').hidden=true;$('ilerle').hidden=true;son=null;$('dosya').click();};
+
+$('dosya').onchange=e=>{const f=e.target.files&&e.target.files[0];e.target.value='';isle(f);};
+const sec=$('sec');
+['dragenter','dragover'].forEach(t=>sec.addEventListener(t,e=>{e.preventDefault();sec.classList.add('ust');}));
+['dragleave','drop'].forEach(t=>sec.addEventListener(t,e=>{e.preventDefault();sec.classList.remove('ust');}));
+sec.addEventListener('drop',e=>{const f=e.dataTransfer.files&&e.dataTransfer.files[0];isle(f);});
+
+// Paylaş menüsünden gelen sesli mesaj
+(async()=>{
+  try{
+    const q=new URLSearchParams(location.search);
+    if(!q.has('paylasim')||!('caches' in window))return;
+    history.replaceState(null,'',location.pathname);
+    const c=await caches.open('kulkak-paylasim');
+    const r=await c.match('ses');const meta=await c.match('ses-ad');
+    await c.delete('ses');await c.delete('ses-ad');
+    if(r){const b=await r.blob();const ad=meta?await meta.text():'Paylaşılan ses kaydı';isle(b,ad);}
+  }catch(e){}
+})();
+
+try{if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});}catch(e){}
+window.__kulkakIsle=isle;
+}
+</script>
+</body>
+</html>

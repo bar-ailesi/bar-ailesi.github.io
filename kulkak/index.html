@@ -43,6 +43,8 @@ body.acik #bas{color:#fff}
 #dil{flex:1.4}
 .r button{padding:10px 8px}
 .kucuk{flex:0 0 auto}
+.dosyabtn{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--tx);border-radius:12px;padding:10px 12px;min-height:44px;text-decoration:none;display:inline-flex;align-items:center;white-space:nowrap;font-size:15px}
+@media(max-width:400px){header p{display:none}}
 #yaz{display:flex;gap:8px}
 #yaz textarea{flex:1;resize:none;height:48px;font:inherit;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--tx);padding:11px 12px}
 #goster{position:fixed;inset:0;background:var(--bg);color:var(--tx);display:none;align-items:center;justify-content:center;padding:24px;text-align:center;font-size:min(12vw,88px);font-weight:800;line-height:1.15;z-index:9;overflow-wrap:anywhere}
@@ -57,6 +59,7 @@ body.acik #bas{color:#fff}
   <div class="logo" aria-hidden="true"></div>
   <div><h1>Kulkak</h1><p>Canlı altyazı · Bar ailesi</p></div>
   <div class="sp"></div>
+  <a class="kucuk dosyabtn" href="ses.html" aria-label="Ses kaydını yazıya çevir">📁 Ses kaydı</a>
   <button class="kucuk" id="kucult" aria-label="Yazıyı küçült">A−</button>
   <button class="kucuk" id="buyut" aria-label="Yazıyı büyüt">A+</button>
   <button class="kucuk" id="tema" aria-label="Açık / koyu ekran">◐</button>
@@ -66,6 +69,7 @@ body.acik #bas{color:#fff}
   <div class="bos" id="bos">
     <p style="font-size:24px;font-weight:700;color:var(--tx)">Konuşulanı ekrana yazar.</p>
     <p>Aşağıdaki <b>Dinlemeye başla</b> düğmesine bas, telefonu konuşan kişiye doğru tut. Söylenenler burada büyük harflerle görünür.</p>
+    <p>WhatsApp sesli mesajını ya da bir ses kaydını yazıya çevirmek için üstteki <b>📁 Ses kaydı</b> düğmesine bas.</p>
     <p>Cevap vermek için alttaki kutuya yaz: yazdığın hem ekranda büyükçe gösterilir hem de sesli okunur.</p>
   </div>
 </main>
