@@ -50,6 +50,9 @@ button[aria-pressed="true"]{border-color:var(--acc);color:var(--acc)}
 #liste .oge small{display:block;color:var(--mu);font-size:13px}
 .ip{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;pointer-events:none;color:var(--mu);font-size:13px;text-align:center;opacity:0;transition:opacity .4s}
 #bilgi{position:fixed;left:12px;right:12px;top:calc(64px + env(safe-area-inset-top));z-index:3;text-align:center;color:var(--mu);font-size:13px;pointer-events:none}
+.isik{background:#1d2440;border-left:3px solid #ffd34d;padding:8px 10px;border-radius:8px;margin:8px 0}
+.aciklama{margin:6px 0}
+.hr{width:100%;max-width:320px;display:block;margin:6px 0;background:#0b0f1e;border-radius:8px}
 </style>
 </head>
 <body>
@@ -83,6 +86,7 @@ button[aria-pressed="true"]{border-color:var(--acc);color:var(--acc)}
 
 <script src="astronomy.min.js"></script>
 <script src="gok-veri.js"></script>
+<script src="gok-fizik.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -297,6 +301,59 @@ function kartKapat(){secili=null;$('kart').classList.remove('acik');}
 function eskiHtml(e){return e?'<div class="eski"><b>Eski Türkçede: '+esc(e[0])+'</b><br>'+esc(e[1])+'</div>':'';}
 function yukseklik(n){const {alt,az}=n.tip==='gezegen'?{alt:n.alt,az:n.az}:altAz(n.v);return {alt,az};}
 function zamanBul(b,yon){try{const r=A.SearchRiseSet(b,new A.Observer(ay.lat,ay.lon,0),yon,A.MakeTime(new Date(Date.now()+zamanFark)),1.2);return r?saat(r.date):'—';}catch(e){return '—';}}
+// ---- Astrofizik katmanı: uzaklık, tür, sıcaklık, büyüklük ----
+const OLAY=[[2021,'James Webb Uzay Teleskobu fırlatıldı'],[2015,'New Horizons uzay aracı Plüton\'un yanından geçti'],[2012,'Curiosity aracı Mars\'a indi'],[1998,'Uluslararası Uzay İstasyonu\'nun yapımı başladı'],[1990,'Hubble Uzay Teleskobu fırlatıldı'],[1977,'Voyager uzay araçları yola çıktı'],[1969,'insan Ay\'a ilk kez ayak bastı'],[1957,'ilk yapay uydu Sputnik fırlatıldı'],[1923,'Türkiye Cumhuriyeti ilan edildi'],[1846,'Neptün keşfedildi'],[1781,'Uranüs keşfedildi'],[1687,'Newton kütleçekim yasasını yayımladı'],[1610,'Galileo teleskopla Jüpiter\'in uydularını gördü'],[1543,'Kopernik Güneş merkezli evren modelini yayımladı'],[1453,'İstanbul fethedildi'],[1437,'Uluğ Bey Semerkant\'ta yıldız kataloğunu tamamladı'],[1299,'Osmanlı Beyliği kuruldu'],[1206,'Cengiz Han Moğol boylarını birleştirdi'],[1072,'Kaşgarlı Mahmud Divanü Lügati\'t-Türk\'ü yazıyordu'],[1054,'Yengeç Bulutsusu\'nu doğuran süpernova gökte parladı'],[732,'Orhun Yazıtları dikiliyordu'],[552,'Göktürk Kağanlığı kuruldu'],[1,'Roma İmparatorluğu Akdeniz\'e hükmediyordu'],[-776,'ilk Olimpiyat Oyunları yapıldı'],[-1750,'Babil\'de Hammurabi yasaları yazıldı'],[-2560,'Mısır\'da Büyük Piramit yapılıyordu'],[-3200,'Sümerler yazıyı yeni bulmuştu'],[-9600,'Göbeklitepe yapılıyordu']];
+function yilYazi(y){y=Math.round(y);return y<0?'MÖ '+(-y>=10000?(-y).toLocaleString('tr-TR'):-y):String(y);}
+function sicaklik(bv){bv=Math.max(-0.35,Math.min(2,bv));return 4600*(1/(0.92*bv+1.7)+1/(0.92*bv+0.62));}
+function bolDuz(T){// Flower (1996), Torres (2010) katsayıları
+  const l=Math.log10(T);let c;
+  if(l<3.7)c=[-0.190537291496456e5,0.155144866764412e5,-0.421278819301717e4,0.381476328422343e3];
+  else if(l<3.9)c=[-0.370510203809015e5,0.385672629965804e5,-0.150651486316025e5,0.261724637119416e4,-0.170623810323864e3];
+  else c=[-0.118115450538963e6,0.137145973583929e6,-0.636233812100225e5,0.147412923562646e5,-0.170587278406872e4,0.788731721804990e2];
+  return c.reduce((a,k,i)=>a+k*l**i,0);}
+const SINIF={O:'çok sıcak mavi',B:'sıcak mavi-beyaz',A:'beyaz',F:'sarımsı beyaz',G:'Güneş gibi sarı',K:'turuncu',M:'kırmızı',C:'karbon',S:'S türü'};
+function evre(sp,Mv,T){
+  if(/^D/.test(sp)||/\bD[ABOQZC]/.test(sp))return ['beyaz cüce','Ömrünü bitirmiş bir yıldızın sıcak çekirdeği.'];
+  const m=sp.match(/[OBAFGKMCS][0-9.]*:?\s*(Ia0|Iab|Ia|Ib|III|II|IV|I|V)/);let k=m?m[1]:'';
+  if(!k){const ana=Mv>4.83-10*Math.log10(T/5772)-2;k=ana?'V':Mv<-3?'I':'III';}
+  if(k==='V')return ['ana dizi (cüce)','Çekirdeğinde hidrojeni helyuma dönüştürüyor, tıpkı Güneş gibi. Yıldızların hayatının en uzun evresi.'];
+  if(k==='IV')return ['altdev','Çekirdeğindeki hidrojen bitmek üzere; şişmeye başlamış.'];
+  if(k==='III')return ['dev','Çekirdeğindeki hidrojen bitmiş, dış katmanları çok büyümüş yaşlı bir yıldız.'];
+  if(k==='II')return ['parlak dev','Çok büyük kütleli, şişmiş, yaşlı bir yıldız.'];
+  return ['süperdev','Evrenin en büyük yıldızlarından. Güneş\'ten çok daha hızlı yaşar ve çok daha kısa ömürlüdür.'];
+}
+function bicim(x,b){return x.toLocaleString('tr-TR',{maximumFractionDigits:b});}
+function kat(x){if(x>=1000){const b=10**(Math.floor(Math.log10(x))-1);return bicim(Math.round(x/b)*b,0);}return x>=100?bicim(Math.round(x),0):x>=10?bicim(x,0):x>=1?bicim(x,1):bicim(x,2);}
+function fizikHtml(n){
+  const F=window.GOK_FIZIK&&GOK_FIZIK[n.hip];if(!F)return '';
+  const [pc,sp,Mv0]=F;let h='<dl>';
+  if(pc){const ly=pc*3.26156,yil=new Date(hesaplandi).getFullYear()-ly;
+    h+='<dt>Uzaklık</dt><dd>'+(ly<20?bicim(ly,1):bicim(Math.round(ly),0))+' ışık yılı'+(pc>300?' (yaklaşık; bu kadar uzak yıldızların uzaklığı tam ölçülemiyor)':'')+'</dd>';
+    const tol=Math.max(6,ly*0.08);let o=null;for(const e of OLAY){if(Math.abs(e[0]-yil)<=tol&&(!o||Math.abs(e[0]-yil)<Math.abs(o[0]-yil)))o=e;}
+    const yolda=ly<20?bicim(ly,1):ly<10000?String(Math.round(ly)):bicim(Math.round(ly),0);
+    h+='</dl><div class="isik">✨ Şu an gördüğün ışık bu yıldızdan <b>'+(ly>200?'yaklaşık ':'')+yilYazi(yil)+'</b> yılında yola çıktı ve '+yolda+' yıldır yolda.'+(o?' O sıralarda '+(o[0]===Math.round(yil)?'':'('+yilYazi(o[0])+') ')+o[1]+'.':'')+'</div><dl>';}
+  const T=sicaklik(n.bv);const L=n.mag!==undefined&&pc?10**(-0.4*((n.mag-5*Math.log10(pc/10))+bolDuz(T)-4.74)):null;
+  const Mv=pc?n.mag-5*Math.log10(pc/10):Mv0;
+  const harf=(sp.match(/[OBAFGKMCS]/)||[''])[0];const [ev,aciklama]=evre(sp,Mv,T);
+  h+='<dt>Türü</dt><dd>'+(harf?harf+' türü, '+(SINIF[harf]||'')+' ':'')+ev+(sp?' <span class="mu">('+esc(sp.split(/\s/)[0])+')</span>':'')+'</dd>';
+  h+='<dt>Yüzey sıcaklığı</dt><dd>yaklaşık '+bicim(Math.round(T/100)*100,0)+' °C <span class="mu">(Güneş: 5.500 °C)</span></dd>';
+  if(L&&ev!=='beyaz cüce'){const R=Math.sqrt(L)*(5772/T)**2;
+    h+='<dt>Işık gücü</dt><dd>'+(L>=1?'Güneş\'ten '+kat(L)+' kat parlak':'Güneş\'in '+kat(1/L)+'\'de biri kadar')+'</dd>';
+    h+='<dt>Büyüklüğü</dt><dd>'+(R>=1.15?'Güneş\'ten yaklaşık '+kat(R)+' kat büyük':R<=0.87?'Güneş\'in yaklaşık '+kat(R*100)+'%\'si kadar':'Güneş\'le hemen hemen aynı')+(R>150?' (Güneş\'in yerinde olsaydı '+(R>215?'Dünya\'yı da yutardı':'Merkür ve Venüs\'ü yutardı')+')':'')+'</dd>';
+    h+='</dl><div class="mu aciklama">'+aciklama+(ev==='süperdev'&&L>30000?' Ömrünün sonunda büyük olasılıkla bir süpernova olarak patlayacak.':'')+'</div>'+hrCiz(T,L)+'<dl>';
+  }else h+='</dl><div class="mu aciklama">'+aciklama+'</div><dl>';
+  return h+'</dl>';
+}
+function hrCiz(T,L){// küçük Hertzsprung–Russell diyagramı
+  const W=260,H=130,x=t=>W-((Math.log10(t)-3.4)/(4.6-3.4))*W,y=l=>H-((Math.log10(l)+3)/(6+3))*H;
+  const c=(t,l)=>[Math.max(4,Math.min(W-4,x(t))),Math.max(4,Math.min(H-4,y(l)))];
+  let ana='';for(let lt=3.45;lt<=4.5;lt+=0.05){const t=10**lt,l=t<5772?(t/5772)**6.5:(t/5772)**5.2;const [a,b]=c(t,l);ana+=(ana?'L':'M')+a.toFixed(1)+' '+b.toFixed(1);}
+  const [gx,gy]=c(5772,1),[sx,sy]=c(T,L);
+  return '<svg class="hr" viewBox="0 0 '+W+' '+(H+16)+'" role="img" aria-label="Yıldızlar haritasında yeri"><path d="'+ana+'" stroke="#3a4a6a" stroke-width="10" fill="none" stroke-linecap="round" opacity=".7"/>'
+   +'<text x="6" y="'+(H+13)+'" fill="#ff9d6b" font-size="10">← soğuk</text><text x="'+(W-6)+'" y="'+(H+13)+'" fill="#9cc4ff" font-size="10" text-anchor="end">sıcak →</text><text x="'+(W-4)+'" y="10" fill="#889" font-size="10" text-anchor="end">parlak ↑</text>'
+   +'<circle cx="'+gx+'" cy="'+gy+'" r="4" fill="#ffd34d"/><text x="'+(gx+7)+'" y="'+(gy+4)+'" fill="#ffd34d" font-size="10">Güneş</text>'
+   +'<circle cx="'+sx+'" cy="'+sy+'" r="6" fill="none" stroke="#fff" stroke-width="2"/><circle cx="'+sx+'" cy="'+sy+'" r="2.5" fill="#fff"/></svg><div class="mu" style="font-size:.8em;margin-top:-2px">Yıldızlar haritasında yeri: koyu şerit ana dizi, sağ üstte süperdevler.</div>';
+}
 function kartAc(n){
   const {alt,az}=yukseklik(n);let h='<button class="kapat" id="kapatK">✕</button>';
   const konum='<dt>Nerede</dt><dd>'+yonAd(az)+', ufkun '+Math.abs(Math.round(alt))+'° '+(alt>=0?'üstünde':'altında')+'</dd>';
@@ -318,6 +375,7 @@ function kartAc(n){
     if(n.ad&&n.ad!==adi(n))h+='<dt>Uluslararası adı</dt><dd>'+esc(n.ad)+'</dd>';
     h+='<dt>Parlaklık</dt><dd>'+n.mag.toLocaleString('tr-TR')+' kadir'+(n.mag<1?' (çok parlak)':n.mag<3?' (kolay görülür)':n.mag<4.5?' (şehir dışında görülür)':' (karanlık gök ister)')+'</dd>';
     h+='<dt>Rengi</dt><dd>'+(n.bv<0?'Mavimsi (çok sıcak)':n.bv<0.3?'Beyaz':n.bv<0.6?'Sarımsı beyaz':n.bv<1?'Sarı-turuncu':n.bv<1.4?'Turuncu':'Kırmızımsı (daha soğuk)')+'</dd></dl>';
+    h+=fizikHtml(n);
     if(alt<0)h+='<div class="uyari">Şu an ufkun altında, göremezsin.</div>';
     h+=eskiHtml(ESKI.yildiz[n.hip]);
     if(n.c&&ESKI.takim[n.c]&&!ESKI.yildiz[n.hip])h+=eskiHtml(ESKI.takim[n.c]);

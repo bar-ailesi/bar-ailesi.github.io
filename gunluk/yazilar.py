@@ -7,6 +7,20 @@ BURA = os.path.dirname(os.path.abspath(__file__))
 
 YAZILAR = [
   {
+    "ad": "gok-tengri-yildiz-kimligi",
+    "tarih": "2026-12-15", "tarih_yazi": "15 Aralık 2026",
+    "baslik": "Gök Tengri: her yıldızın bir kimliği var",
+    "ozet": "Bir yıldıza dokun: kaç ışık yılı uzakta, ışığı hangi yıl yola çıktı, ne tür bir yıldız, Güneş'ten kaç kat büyük. 2300 yıldızın astrofizik kimlik kartı.",
+    "govde": """
+<p><a href="/gok/">Gök Tengri</a>'de artık bir yıldıza dokunduğunda yalnızca adını değil, <b>kimliğini</b> görüyorsun.</p>
+<h2>Işık bir zaman makinesi</h2>
+<p>Yıldızlara bakmak geçmişe bakmaktır. Kutup Yıldızı (Temir Kazık) yaklaşık 430 ışık yılı uzakta: bu gece gördüğün ışığı, Galileo teleskobunu ilk kez göğe çevirdiği yıllarda yola çıktı. Betelgeuse'ün ışığı Kopernik'in zamanında, Rigel'inki Cengiz Han'ın zamanında yola çıktı. Gök Tengri her yıldız için bu yılı hesaplıyor ve o sıralarda dünyada ne olduğunu söylüyor.</p>
+<h2>Ne tür bir yıldız?</h2>
+<p>Her yıldızın türü (Güneş gibi bir ana dizi yıldızı mı, şişmiş yaşlı bir dev mi, yoksa bir süperdev mi), yüzey sıcaklığı, Güneş'e göre ışık gücü ve büyüklüğü de kartta. Betelgeuse Güneş'in yerinde olsaydı Dünya'yı da yutardı. Küçük bir Hertzsprung–Russell diyagramı yıldızın Güneş'e göre nerede durduğunu gösteriyor.</p>
+<p>Uzaklıklar Hipparcos uydusunun ölçümlerine dayanan açık HYG veritabanından geliyor; sıcaklık ve büyüklük, gökbilimcilerin kullandığı bağıntılarla telefonda hesaplanıyor. Hepsi internetsiz çalışıyor.</p>
+"""
+  },
+  {
     "ad": "gezegen-mi-cift-yildiz-mi",
     "tarih": "2026-12-15", "tarih_yazi": "15 Aralık 2026",
     "baslik": "Gezegen mi, çift yıldız mı? Bar artık kandırılmıyor",
