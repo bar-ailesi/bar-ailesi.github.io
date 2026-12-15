@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0e1116">
+<title>Bar Yardımcı — Büyüklerimiz için kolay telefon</title>
+<meta name="description" content="Bar Yardımcı: büyüklerimiz için tek uygulamada okuyucu, canlı altyazı, sesli mesaj çevirisi, sahte mesaj kontrolü, kolay rehber, ilaç takvimi, iyiyim düğmesi ve acil durum kartı. Ücretsiz, bilgiler telefonda kalır.">
+<link rel="canonical" href="https://bar-ailesi.github.io/yardimci/">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-32.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<style>
+:root{--bg:#0e1116;--card:#171b22;--line:#2a313c;--tx:#f4f6f9;--mu:#a3acba;--acc:#7cc4ff;--ok:#4fd18b;--kir:#e5484d;--fs:20px}
+body.acik{--bg:#fff;--card:#f2f4f7;--line:#d6dbe3;--tx:#0b0d12;--mu:#4b5563;--acc:#0b63b8;--ok:#0f7a45;--kir:#c62828}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--tx);font:var(--fs)/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+header{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5}
+.logo{width:40px;height:40px;border-radius:50%;flex:none;background:radial-gradient(circle,var(--bg) 0 22%,var(--acc) 23% 46%,#1d3550 47%)}
+header h1{font-size:22px;margin:0;line-height:1.1}
+header p{margin:0;color:var(--mu);font-size:14px}
+header .sp{flex:1}
+button,.btn,input,select,textarea{font:inherit;color:var(--tx)}
+button,.btn{border:1px solid var(--line);background:var(--card);border-radius:16px;padding:12px 16px;cursor:pointer;min-height:56px;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;text-align:center}
+button:focus-visible,.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.kucuk{min-height:48px;padding:8px 12px;flex:0 0 auto}
+.w{max-width:760px;margin:0 auto;padding:14px 14px 60px}
+.gorunum{display:none}.gorunum.aktif{display:block}
+h2{font-size:26px;margin:6px 0 4px}
+.alt{color:var(--mu);margin:0 0 14px;font-size:17px}
+.izgara{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.karo{flex-direction:column;min-height:150px;padding:16px 10px;font-weight:700;font-size:21px;line-height:1.2;border-radius:22px;border-width:2px}
+.karo .ik{font-size:50px;line-height:1}
+.karo small{font-weight:400;color:var(--mu);font-size:14px}
+.karo.iyiyim{grid-column:1/-1;flex-direction:row;min-height:96px;background:#173d2a;border-color:#2c7a52;color:#dff7ea;font-size:26px}
+body.acik .karo.iyiyim{background:#e3f6eb;color:#0b4d2c;border-color:#7cc9a0}
+.karo.acil{border-color:#6b2a2d}
+.ayar{display:flex;gap:8px;margin-top:18px;flex-wrap:wrap}
+.ayar>*{flex:1}
+.geri{margin-bottom:10px}
+.kisiler{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.kisi{flex-direction:column;padding:10px;min-height:190px;border-radius:22px}
+.kisi .foto{width:110px;height:110px;border-radius:50%;object-fit:cover;background:#2a313c;display:flex;align-items:center;justify-content:center;font-size:48px;font-weight:800;color:#fff}
+.kisi b{font-size:22px}
+.kart{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:12px}
+.r{display:flex;gap:10px;flex-wrap:wrap}.r>*{flex:1}
+label.alan{display:grid;gap:4px;margin-bottom:10px;color:var(--mu);font-size:16px}
+input[type=text],input[type=tel],input[type=time],select,textarea{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px;min-height:52px;font-size:20px}
+textarea{min-height:90px;resize:vertical}
+.yesil{background:var(--ok);color:#03150b;border:0;font-weight:800}
+.kirmizi{background:var(--kir);color:#fff;border:0;font-weight:800}
+.mavi{background:var(--acc);color:#04121f;border:0;font-weight:800}
+.ilac{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.ilac .dug{flex:1 1 100%;display:flex;gap:10px}.ilac .dug>button:first-child{flex:1}
+.ilac .bilgi{flex:1}
+.ilac b{font-size:24px;display:block}
+.ilac .saat{font-size:30px;font-weight:800;font-variant-numeric:tabular-nums;min-width:96px}
+.ilac.alindi{opacity:.55}
+.ilac.alindi .saat{text-decoration:line-through}
+.rozet{display:inline-block;font-size:15px;padding:2px 10px;border-radius:99px;background:#123a2c;color:#c7f5e2;margin-top:2px}
+.acilkart{border:3px solid var(--kir);border-radius:22px;padding:18px;background:var(--card)}
+.acilkart h3{margin:0 0 8px;font-size:28px;color:var(--kir)}
+.acilkart dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:22px}
+.acilkart dt{color:var(--mu)}
+.acilkart dd{margin:0;font-weight:700;overflow-wrap:anywhere}
+.not{color:var(--mu);font-size:15px;margin-top:16px}
+.not a{color:var(--acc)}
+.bos{color:var(--mu);text-align:center;padding:24px 8px}
+.gizli{display:none!important}
+#bildir{position:fixed;left:12px;right:12px;bottom:16px;background:var(--ok);color:#03150b;font-weight:800;border-radius:16px;padding:16px;text-align:center;z-index:20;display:none}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo" aria-hidden="true"></div>
+  <div><h1>Bar Yardımcı</h1><p id="selam">Merhaba</p></div>
+  <div class="sp"></div>
+  <button class="kucuk" id="buyut" aria-label="Yazıyı büyüt">A+</button>
+  <button class="kucuk" id="kucult" aria-label="Yazıyı küçült">A−</button>
+</header>
+
+<main class="w">
+
+<!-- ANA EKRAN -->
+<section class="gorunum" id="v-ana">
+  <div class="izgara">
+    <button class="karo iyiyim" data-git="iyiyim"><span class="ik">☀️</span> İyiyim de</button>
+    <button class="karo" data-git="rehber"><span class="ik">📞</span>Ara<small>Sevdiklerin</small></button>
+    <button class="karo" data-git="ilac"><span class="ik">💊</span>İlaçlarım<small id="ilacOzet">Takvim</small></button>
+    <a class="btn karo" data-dis="../okuyucu/"><span class="ik">📖</span>Okuyucu<small>Yazıyı sesli okur</small></a>
+    <a class="btn karo" data-dis="../okuyucu/#buyutec"><span class="ik">🔍</span>Büyüteç<small>Fenerli</small></a>
+    <a class="btn karo" data-dis="../kulkak/"><span class="ik">👂</span>Altyazı<small>Konuşulanı yazar</small></a>
+    <a class="btn karo" data-dis="../kulkak/ses.html"><span class="ik">🎧</span>Sesli mesaj<small>Yazıya çevir</small></a>
+    <a class="btn karo" data-dis="../korug/"><span class="ik">🛡️</span>Sahte mi?<small>Mesaj kontrolü</small></a>
+    <button class="karo acil" data-git="acil"><span class="ik">🚑</span>Acil durum<small>Kartım · 112</small></button>
+  </div>
+  <div class="ayar">
+    <button id="tema">◐ Açık / koyu ekran</button>
+    <button data-git="ayarlar">⚙️ Ayarlar</button>
+  </div>
+  <p class="not">Bilgilerin yalnızca bu telefonda saklanır, hiçbir yere gönderilmez. <a href="https://github.com/bar-ailesi/bar-ailesi.github.io/tree/main/yardimci">Kaynak kod</a> · Bar Ailesi</p>
+</section>
+
+<!-- REHBER -->
+<section class="gorunum" id="v-rehber">
+  <button class="geri" data-git="ana">← Ana ekran</button>
+  <h2>📞 Kimi arayalım?</h2>
+  <p class="alt">Fotoğrafa dokun.</p>
+  <div class="kisiler" id="kisiler"></div>
+  <div class="r" style="margin-top:14px"><button data-git="kisiekle">➕ Kişi ekle</button></div>
+</section>
+
+<!-- KİŞİ SEÇENEKLERİ -->
+<section class="gorunum" id="v-kisi">
+  <button class="geri" data-git="rehber">← Geri</button>
+  <div style="text-align:center"><div id="kFoto"></div><h2 id="kAd"></h2><p class="alt" id="kTel"></p></div>
+  <div style="display:grid;gap:12px">
+    <a class="btn yesil" id="kAra" style="font-size:26px;min-height:80px">📞 Telefonla ara</a>
+    <a class="btn mavi" id="kWa" style="font-size:24px;min-height:72px" target="_blank" rel="noopener">💬 WhatsApp'tan yaz</a>
+    <button id="kDuzenle">✏️ Düzenle</button>
+  </div>
+</section>
+
+<!-- KİŞİ EKLE / DÜZENLE -->
+<section class="gorunum" id="v-kisiekle">
+  <button class="geri" data-git="rehber">← Geri</button>
+  <h2 id="keBaslik">Kişi ekle</h2>
+  <div class="kart">
+    <label class="alan">Adı (ekranda görünecek)<input type="text" id="keAd" placeholder="Örn. Oğlum Mustafa" autocomplete="off"></label>
+    <label class="alan">Telefon numarası<input type="tel" id="keTel" placeholder="05xx xxx xx xx" autocomplete="off"></label>
+    <label class="alan">Fotoğraf (isteğe bağlı)<input type="file" id="keFoto" accept="image/*"></label>
+    <label class="alan" style="display:flex;align-items:center;gap:10px;color:var(--tx)"><input type="checkbox" id="keIyi" style="width:28px;height:28px"> "İyiyim" mesajı bu kişiye gitsin</label>
+    <div class="r"><button class="yesil" id="keKaydet">Kaydet</button><button class="kirmizi gizli" id="keSil">Sil</button></div>
+  </div>
+</section>
+
+<!-- İYİYİM -->
+<section class="gorunum" id="v-iyiyim">
+  <button class="geri" data-git="ana">← Ana ekran</button>
+  <h2>☀️ Haber ver</h2>
+  <p class="alt">Dokun, WhatsApp açılsın, sonra yeşil gönder tuşuna bas.</p>
+  <div id="iyiListe" style="display:grid;gap:12px"></div>
+  <p class="not">"İyiyim" mesajının gideceği kişileri Ara → kişiye dokun → Düzenle bölümünden seçebilirsin.</p>
+</section>
+
+<!-- İLAÇ -->
+<section class="gorunum" id="v-ilac">
+  <button class="geri" data-git="ana">← Ana ekran</button>
+  <h2>💊 Bugünkü ilaçlarım</h2>
+  <p class="alt" id="ilacTarih"></p>
+  <div id="ilacListe"></div>
+  <div class="r" style="margin-top:12px"><button data-git="ilacekle">➕ İlaç ekle</button><button id="takvimeEkle">📅 Telefon takvimine ekle</button></div>
+  <p class="not">İlaçları ve saatlerini doktorunun ve eczacının söylediği gibi gir. Bu uygulama doz önermez, sadece hatırlatır. Uygulama açıkken saati gelen ilaç için ses ve bildirim verir; uygulama kapalıyken de hatırlatılsın istiyorsan "Telefon takvimine ekle"yi kullan.</p>
+</section>
+
+<!-- İLAÇ EKLE -->
+<section class="gorunum" id="v-ilacekle">
+  <button class="geri" data-git="ilac">← Geri</button>
+  <h2 id="ieBaslik">İlaç ekle</h2>
+  <div class="kart">
+    <label class="alan">İlacın adı<input type="text" id="ieAd" placeholder="Örn. Tansiyon ilacı (beyaz)" autocomplete="off"></label>
+    <label class="alan">Saatler<div id="ieSaatler" style="display:grid;gap:8px"></div></label>
+    <button id="ieSaatEkle" style="margin-bottom:10px">➕ Saat ekle</button>
+    <label class="alan">Not (isteğe bağlı)<input type="text" id="ieNot" placeholder="Örn. Tok karnına, 1 tablet" autocomplete="off"></label>
+    <div class="r"><button class="yesil" id="ieKaydet">Kaydet</button><button class="kirmizi gizli" id="ieSil">Sil</button></div>
+  </div>
+</section>
+
+<!-- ACİL -->
+<section class="gorunum" id="v-acil">
+  <button class="geri" data-git="ana">← Ana ekran</button>
+  <div style="display:grid;gap:12px;margin-bottom:14px">
+    <a class="btn kirmizi" href="tel:112" style="font-size:30px;min-height:90px">📞 112 Acil'i ara</a>
+    <button class="mavi" id="konumGonder" style="font-size:22px;min-height:72px">📍 Konumumu yakınıma gönder</button>
+  </div>
+  <div id="acilGoster"></div>
+  <div class="r" style="margin-top:12px"><button data-git="acilduzenle">✏️ Kartı düzenle</button></div>
+</section>
+
+<!-- ACİL DÜZENLE -->
+<section class="gorunum" id="v-acilduzenle">
+  <button class="geri" data-git="acil">← Geri</button>
+  <h2>🚑 Acil durum kartım</h2>
+  <p class="alt">Bir sağlık görevlisine ya da yardım edene gösterilir. Bu bilgiler yalnızca bu telefonda kalır.</p>
+  <div class="kart">
+    <label class="alan">Adım soyadım<input type="text" id="aAd" autocomplete="off"></label>
+    <label class="alan">Doğum yılım<input type="text" id="aDogum" inputmode="numeric" autocomplete="off"></label>
+    <label class="alan">Kan grubum<select id="aKan"><option value="">Bilmiyorum</option><option>0 Rh+</option><option>0 Rh−</option><option>A Rh+</option><option>A Rh−</option><option>B Rh+</option><option>B Rh−</option><option>AB Rh+</option><option>AB Rh−</option></select></label>
+    <label class="alan">Rahatsızlıklarım<textarea id="aHast" placeholder="Örn. Şeker, tansiyon"></textarea></label>
+    <label class="alan">Kullandığım ilaçlar<textarea id="aIlac" placeholder="İlaçlarım listesinden de doldurulur"></textarea></label>
+    <label class="alan">Alerjilerim<textarea id="aAlerji" placeholder="Örn. Penisilin"></textarea></label>
+    <label class="alan">Acil durumda aranacak kişi<input type="text" id="aYakin" placeholder="Örn. Oğlum Mustafa" autocomplete="off"></label>
+    <label class="alan">Onun telefonu<input type="tel" id="aYakinTel" autocomplete="off"></label>
+    <div class="r"><button class="yesil" id="aKaydet">Kaydet</button><button id="aIlacDoldur">💊 İlaçlarımdan doldur</button></div>
+  </div>
+</section>
+
+<!-- AYARLAR -->
+<section class="gorunum" id="v-ayarlar">
+  <button class="geri" data-git="ana">← Ana ekran</button>
+  <h2>⚙️ Ayarlar</h2>
+  <div class="kart">
+    <label class="alan">Adım (selamlaşma için)<input type="text" id="sAd" autocomplete="off"></label>
+    <label class="alan">"İyiyim" mesajı<input type="text" id="sIyi" autocomplete="off"></label>
+    <button class="yesil" id="sKaydet">Kaydet</button>
+  </div>
+  <div class="kart">
+    <b>Yedek</b>
+    <p class="alt" style="margin-top:4px">Bilgiler bu telefonda saklanır. Telefon değişirse diye yedek alabilirsin.</p>
+    <div class="r"><button id="yedekAl">⬇️ Yedek al</button><label class="btn" for="yedekYukle">⬆️ Yedekten yükle</label><input type="file" id="yedekYukle" accept="application/json,.json" class="gizli"></div>
+  </div>
+  <button id="kurBtn" class="mavi gizli" style="width:100%">📲 Telefona uygulama olarak kur</button>
+</section>
+
+</main>
+<div id="bildir" role="status"></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+// ---- Veri (yalnızca bu cihazda) ----
+const VARSAY={ayar:{fs:20,acik:false,ad:'',iyiMesaj:'Günaydın, ben iyiyim ☀️'},kisiler:[],ilaclar:[],alinan:{},acil:{}};
+let D;
+try{D=Object.assign({},VARSAY,JSON.parse(localStorage.getItem('bar-yardimci')||'{}'));}catch(e){D=JSON.parse(JSON.stringify(VARSAY));}
+D.ayar=Object.assign({},VARSAY.ayar,D.ayar||{});
+const kaydet=()=>{try{localStorage.setItem('bar-yardimci',JSON.stringify(D));}catch(e){bildir('Kaydedilemedi: telefonda yer kalmamış olabilir');}};
+const bugun=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');};
+const id=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+function bildir(t){const b=$('bildir');b.textContent=t;b.style.display='block';clearTimeout(bildir.t);bildir.t=setTimeout(()=>b.style.display='none',2600);}
+
+// ---- Görünüm ----
+function uygula(){document.documentElement.style.setProperty('--fs',D.ayar.fs+'px');document.body.classList.toggle('acik',D.ayar.acik);
+  const s=new Date().getHours();const sel=s<11?'Günaydın':s<18?'İyi günler':'İyi akşamlar';$('selam').textContent=sel+(D.ayar.ad?', '+D.ayar.ad:'');}
+$('buyut').onclick=()=>{D.ayar.fs=Math.min(30,D.ayar.fs+2);uygula();kaydet();};
+$('kucult').onclick=()=>{D.ayar.fs=Math.max(16,D.ayar.fs-2);uygula();kaydet();};
+$('tema').onclick=()=>{D.ayar.acik=!D.ayar.acik;uygula();kaydet();};
+
+const CIZ={rehber:rehberCiz,iyiyim:iyiyimCiz,ilac:ilacCiz,acil:acilCiz,ayarlar:ayarCiz,ana:anaCiz};
+function git(v,ilk){
+  if(!$('v-'+v))v='ana';
+  document.querySelectorAll('.gorunum').forEach(s=>s.classList.toggle('aktif',s.id==='v-'+v));
+  if(CIZ[v])CIZ[v]();
+  if(!ilk&&location.hash.slice(1)!==v){history.pushState(null,'','#'+v);}
+  window.scrollTo(0,0);
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-git]');if(b){e.preventDefault();if(b.dataset.git==='kisiekle')kisiForm(null);if(b.dataset.git==='ilacekle')ilacForm(null);git(b.dataset.git);}});
+window.addEventListener('popstate',()=>git(location.hash.slice(1)||'ana',true));
+// Diğer Bar Ailesi araçlarına geçiş: oradan Yardımcı'ya dönüş düğmesi görünsün
+document.querySelectorAll('[data-dis]').forEach(a=>{a.href=a.dataset.dis;a.addEventListener('click',()=>{try{sessionStorage.setItem('bar-yardimci-geri','1');}catch(e){}});});
+
+function anaCiz(){
+  const t=D.ilaclar.reduce((n,i)=>n+i.saatler.length,0),al=Object.keys(D.alinan[bugun()]||{}).length;
+  $('ilacOzet').textContent=t?('Bugün '+Math.min(al,t)+' / '+t):'Takvim';
+}
+
+// ---- Telefon numarası ----
+function telTemiz(t){let d=String(t||'').replace(/[^\d+]/g,'');if(d.startsWith('+'))return d;d=d.replace(/^00/,'+');if(d.startsWith('+'))return d;if(d.startsWith('0'))d=d.slice(1);if(d.length===10)return '+90'+d;return d;}
+const waLink=(tel,metin)=>'https://wa.me/'+telTemiz(tel).replace('+','')+(metin?'?text='+encodeURIComponent(metin):'');
+
+// ---- Rehber ----
+function foto(k,boyut){
+  if(k.foto)return '<img class="foto" src="'+esc(k.foto)+'" alt="" style="width:'+boyut+'px;height:'+boyut+'px">';
+  const renk=['#2563eb','#16a34a','#c2410c','#7c3aed','#0891b2','#be185d'][(k.ad||'?').length%6];
+  return '<span class="foto" style="background:'+renk+';width:'+boyut+'px;height:'+boyut+'px">'+esc((k.ad||'?').trim().charAt(0).toLocaleUpperCase('tr'))+'</span>';
+}
+let seciliKisi=null;
+function rehberCiz(){
+  const l=$('kisiler');
+  if(!D.kisiler.length){l.innerHTML='<div class="bos" style="grid-column:1/-1">Henüz kimse eklenmemiş.<br>Aşağıdan <b>Kişi ekle</b>.</div>';return;}
+  l.innerHTML=D.kisiler.map(k=>'<button class="kisi" data-kisi="'+k.id+'">'+foto(k,110)+'<b>'+esc(k.ad)+'</b></button>').join('');
+  l.querySelectorAll('[data-kisi]').forEach(b=>b.onclick=()=>{seciliKisi=D.kisiler.find(k=>k.id===b.dataset.kisi);kisiGoster();git('kisi');});
+}
+function kisiGoster(){
+  const k=seciliKisi;if(!k)return;
+  $('kFoto').innerHTML=foto(k,150);$('kAd').textContent=k.ad;$('kTel').textContent=k.tel;
+  $('kAra').href='tel:'+telTemiz(k.tel);$('kWa').href=waLink(k.tel);
+}
+$('kDuzenle').onclick=()=>{kisiForm(seciliKisi);git('kisiekle');};
+let duzenlenenKisi=null,yeniFoto=null;
+function kisiForm(k){
+  duzenlenenKisi=k;yeniFoto=null;
+  $('keBaslik').textContent=k?'Kişiyi düzenle':'Kişi ekle';
+  $('keAd').value=k?k.ad:'';$('keTel').value=k?k.tel:'';$('keIyi').checked=k?!!k.iyi:!D.kisiler.some(x=>x.iyi);$('keFoto').value='';
+  $('keSil').classList.toggle('gizli',!k);
+}
+$('keFoto').onchange=async e=>{
+  const f=e.target.files&&e.target.files[0];if(!f)return;
+  try{const b=await createImageBitmap(f);const s=240,c=document.createElement('canvas');c.width=c.height=s;const x=c.getContext('2d');
+    const m=Math.min(b.width,b.height);x.drawImage(b,(b.width-m)/2,(b.height-m)/2,m,m,0,0,s,s);yeniFoto=c.toDataURL('image/jpeg',.82);bildir('Fotoğraf hazır');}
+  catch(err){bildir('Fotoğraf açılamadı');}
+};
+$('keKaydet').onclick=()=>{
+  const ad=$('keAd').value.trim(),tel=$('keTel').value.trim();
+  if(!ad||telTemiz(tel).replace('+','').length<7){bildir('Adı ve telefon numarasını yaz');return;}
+  if(duzenlenenKisi){Object.assign(duzenlenenKisi,{ad,tel,iyi:$('keIyi').checked});if(yeniFoto)duzenlenenKisi.foto=yeniFoto;}
+  else D.kisiler.push({id:id(),ad,tel,iyi:$('keIyi').checked,foto:yeniFoto||''});
+  kaydet();bildir('Kaydedildi ✓');git('rehber');
+};
+$('keSil').onclick=()=>{if(!duzenlenenKisi)return;if(!$('keSil').dataset.emin){$('keSil').dataset.emin='1';$('keSil').textContent='Emin misin? Tekrar bas';setTimeout(()=>{delete $('keSil').dataset.emin;$('keSil').textContent='Sil';},3000);return;}
+  D.kisiler=D.kisiler.filter(k=>k!==duzenlenenKisi);kaydet();bildir('Silindi');git('rehber');};
+
+// ---- İyiyim ----
+function iyiyimCiz(){
+  const l=$('iyiListe'),kim=D.kisiler.filter(k=>k.iyi);
+  if(!kim.length){l.innerHTML='<div class="bos">Önce <b>Ara</b> bölümünden bir kişi ekle ve "İyiyim mesajı bu kişiye gitsin" kutusunu işaretle.</div><button data-git="kisiekle" class="mavi">➕ Kişi ekle</button>';return;}
+  l.innerHTML=kim.map(k=>'<a class="btn yesil" style="font-size:24px;min-height:84px;justify-content:flex-start" target="_blank" rel="noopener" href="'+esc(waLink(k.tel,D.ayar.iyiMesaj))+'">'+foto(k,56)+'<span>'+esc(k.ad)+'</span></a>').join('')+
+    '<div class="kart" style="font-size:18px"><span style="color:var(--mu)">Gidecek mesaj:</span><br><b>'+esc(D.ayar.iyiMesaj)+'</b></div>';
+}
+
+// ---- İlaçlar ----
+const GUNLER=['Pazar','Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi'],AYLAR=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
+function dozlar(){const o=[];D.ilaclar.forEach(i=>i.saatler.forEach(s=>o.push({i,s,k:i.id+'@'+s})));return o.sort((a,b)=>a.s.localeCompare(b.s));}
+function ilacCiz(){
+  const d=new Date();$('ilacTarih').textContent=d.getDate()+' '+AYLAR[d.getMonth()]+' '+GUNLER[d.getDay()];
+  const l=$('ilacListe'),al=D.alinan[bugun()]||{},sim=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
+  if(!D.ilaclar.length){l.innerHTML='<div class="bos">Henüz ilaç eklenmemiş.</div>';return;}
+  l.innerHTML=dozlar().map(x=>{const a=!!al[x.k],gec=!a&&x.s<=sim;
+    return '<div class="kart ilac'+(a?' alindi':'')+'"><span class="saat">'+x.s+'</span><div class="bilgi"><b>'+esc(x.i.ad)+'</b>'+(x.i.not?'<span style="color:var(--mu)">'+esc(x.i.not)+'</span><br>':'')+
+      (a?'<span class="rozet">✓ Alındı '+esc(al[x.k])+'</span>':gec?'<span class="rozet" style="background:#3a2a12;color:#ffe2a8">Saati geldi</span>':'')+'</div>'+
+      '<div class="dug"><button class="'+(a?'':'yesil')+'" data-al="'+x.k+'" style="font-size:22px">'+(a?'Geri al':'✓ Aldım')+'</button>'+
+      '<button class="kucuk" data-iduz="'+x.i.id+'" aria-label="'+esc(x.i.ad)+' düzenle">✏️</button></div></div>';}).join('');
+  l.querySelectorAll('[data-al]').forEach(b=>b.onclick=()=>{const g=bugun();D.alinan[g]=D.alinan[g]||{};
+    if(D.alinan[g][b.dataset.al])delete D.alinan[g][b.dataset.al];else{const n=new Date();D.alinan[g][b.dataset.al]=String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0');bildir('Aferin, işaretlendi ✓');}
+    // Eski günleri temizle (son 14 gün kalsın)
+    Object.keys(D.alinan).sort().slice(0,-14).forEach(k=>delete D.alinan[k]);
+    kaydet();ilacCiz();});
+  l.querySelectorAll('[data-iduz]').forEach(b=>b.onclick=()=>{ilacForm(D.ilaclar.find(i=>i.id===b.dataset.iduz));git('ilacekle');});
+}
+let duzIlac=null;
+function saatSatiri(v){const d=document.createElement('div');d.className='r';d.innerHTML='<input type="time" value="'+esc(v||'09:00')+'" aria-label="Saat"><button class="kucuk" aria-label="Saati sil">✕</button>';d.querySelector('button').onclick=()=>d.remove();$('ieSaatler').appendChild(d);}
+function ilacForm(i){
+  duzIlac=i;$('ieBaslik').textContent=i?'İlacı düzenle':'İlaç ekle';$('ieAd').value=i?i.ad:'';$('ieNot').value=i?(i.not||''):'';
+  $('ieSaatler').innerHTML='';(i?i.saatler:['09:00']).forEach(saatSatiri);$('ieSil').classList.toggle('gizli',!i);
+}
+$('ieSaatEkle').onclick=()=>saatSatiri('21:00');
+$('ieKaydet').onclick=()=>{
+  const ad=$('ieAd').value.trim();const saatler=[...$('ieSaatler').querySelectorAll('input')].map(x=>x.value).filter(Boolean);
+  if(!ad||!saatler.length){bildir('İlacın adını ve en az bir saati yaz');return;}
+  const uniq=[...new Set(saatler)].sort();
+  if(duzIlac)Object.assign(duzIlac,{ad,saatler:uniq,not:$('ieNot').value.trim()});else D.ilaclar.push({id:id(),ad,saatler:uniq,not:$('ieNot').value.trim()});
+  kaydet();bildir('Kaydedildi ✓');bildirimIzni();git('ilac');
+};
+$('ieSil').onclick=()=>{if(!duzIlac)return;if(!$('ieSil').dataset.emin){$('ieSil').dataset.emin='1';$('ieSil').textContent='Emin misin? Tekrar bas';setTimeout(()=>{delete $('ieSil').dataset.emin;$('ieSil').textContent='Sil';},3000);return;}
+  D.ilaclar=D.ilaclar.filter(i=>i!==duzIlac);kaydet();git('ilac');};
+
+// Takvime ekle: her ilaç saati için her gün tekrar eden, alarmlı etkinlik (.ics)
+$('takvimeEkle').onclick=()=>{
+  if(!D.ilaclar.length){bildir('Önce ilaç ekle');return;}
+  const d=new Date(),gun=d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0');
+  const satirlar=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Bar Ailesi//Bar Yardimci//TR','CALSCALE:GREGORIAN'];
+  const kac=s=>String(s).replace(/[\\;,]/g,m=>'\\'+m).replace(/\n/g,'\\n');
+  D.ilaclar.forEach(i=>i.saatler.forEach(s=>{const hm=s.replace(':','');
+    satirlar.push('BEGIN:VEVENT','UID:'+i.id+'-'+hm+'@bar-yardimci','DTSTAMP:'+gun+'T000000','DTSTART:'+gun+'T'+hm+'00','DURATION:PT10M','RRULE:FREQ=DAILY',
+      'SUMMARY:'+kac('💊 '+i.ad),'DESCRIPTION:'+kac((i.not?i.not+' · ':'')+'Bar Yardımcı ilaç hatırlatması'),
+      'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+kac('İlaç saati: '+i.ad),'TRIGGER:PT0M','END:VALARM','END:VEVENT');}));
+  satirlar.push('END:VCALENDAR');
+  const b=new Blob([satirlar.join('\r\n')+'\r\n'],{type:'text/calendar;charset=utf-8'});
+  const f=typeof File==='function'?new File([b],'ilaclarim.ics',{type:'text/calendar'}):null;
+  if(f&&navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],title:'İlaç takvimi'}).catch(()=>{});return;}
+  const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='ilaclarim.ics';document.body.appendChild(a);a.click();a.remove();
+  bildir('İndirildi: dosyayı açıp takvime ekle');
+};
+
+// Uygulama açıkken saati gelen ilaç için hatırlatma
+function bildirimIzni(){try{if('Notification' in window&&Notification.permission==='default')Notification.requestPermission();}catch(e){}}
+let sonUyari='';
+function kontrol(){
+  const n=new Date(),s=String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0'),al=D.alinan[bugun()]||{};
+  dozlar().forEach(x=>{if(x.s===s&&!al[x.k]&&sonUyari!==x.k+bugun()){sonUyari=x.k+bugun();
+    bildir('💊 İlaç saati: '+x.i.ad);
+    try{if('Notification' in window&&Notification.permission==='granted'){navigator.serviceWorker&&navigator.serviceWorker.ready.then(r=>r.showNotification('💊 İlaç saati',{body:x.i.ad+(x.i.not?' — '+x.i.not:''),icon:'icons/icon-192.png',tag:x.k})).catch(()=>new Notification('💊 İlaç saati',{body:x.i.ad}));}}catch(e){}
+    try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance('İlaç saati geldi. '+x.i.ad);u.lang='tr-TR';speechSynthesis.speak(u);}catch(e){}
+    if(document.querySelector('#v-ilac.aktif'))ilacCiz();}});
+  if(document.querySelector('#v-ana.aktif'))anaCiz();
+}
+setInterval(kontrol,20000);
+
+// ---- Acil durum ----
+function acilCiz(){
+  const a=D.acil||{};
+  const satir=(k,v)=>v?'<dt>'+k+'</dt><dd>'+esc(v).replace(/\n/g,'<br>')+'</dd>':'';
+  const ic=satir('Adı',a.ad)+satir('Doğum yılı',a.dogum)+satir('Kan grubu',a.kan)+satir('Rahatsızlıkları',a.hast)+satir('İlaçları',a.ilac)+satir('Alerjileri',a.alerji)+
+    (a.yakin||a.yakinTel?'<dt>Yakını</dt><dd>'+esc(a.yakin||'')+(a.yakinTel?'<br><a href="tel:'+esc(telTemiz(a.yakinTel))+'" style="color:var(--acc)">'+esc(a.yakinTel)+'</a>':'')+'</dd>':'');
+  $('acilGoster').innerHTML=ic?'<div class="acilkart"><h3>🚑 ACİL DURUM KARTI</h3><dl>'+ic+'</dl></div>':'<div class="bos">Kart henüz doldurulmamış. Aşağıdan <b>Kartı düzenle</b>.</div>';
+  $('konumGonder').disabled=!(a.yakinTel||D.kisiler.length);
+}
+function acilForm(){const a=D.acil||{};$('aAd').value=a.ad||'';$('aDogum').value=a.dogum||'';$('aKan').value=a.kan||'';$('aHast').value=a.hast||'';$('aIlac').value=a.ilac||'';$('aAlerji').value=a.alerji||'';$('aYakin').value=a.yakin||'';$('aYakinTel').value=a.yakinTel||'';}
+CIZ.acilduzenle=acilForm;
+$('aIlacDoldur').onclick=()=>{$('aIlac').value=D.ilaclar.map(i=>i.ad+(i.saatler.length?' ('+i.saatler.join(', ')+')':'')).join('\n');};
+$('aKaydet').onclick=()=>{D.acil={ad:$('aAd').value.trim(),dogum:$('aDogum').value.trim(),kan:$('aKan').value,hast:$('aHast').value.trim(),ilac:$('aIlac').value.trim(),alerji:$('aAlerji').value.trim(),yakin:$('aYakin').value.trim(),yakinTel:$('aYakinTel').value.trim()};kaydet();bildir('Kaydedildi ✓');git('acil');};
+$('konumGonder').onclick=()=>{
+  const a=D.acil||{},tel=a.yakinTel||(D.kisiler[0]&&D.kisiler[0].tel);
+  if(!tel){bildir('Önce acil kartına bir yakın telefonu yaz');return;}
+  const gonder=(ek)=>{location.href=waLink(tel,'🚨 Yardıma ihtiyacım var.'+(a.ad?' ('+a.ad+')':'')+ek);};
+  if(!navigator.geolocation){gonder('');return;}
+  bildir('Konum bulunuyor…');
+  navigator.geolocation.getCurrentPosition(p=>gonder(' Konumum: https://maps.google.com/?q='+p.coords.latitude.toFixed(6)+','+p.coords.longitude.toFixed(6)),()=>gonder(' (Konum alınamadı)'),{enableHighAccuracy:true,timeout:12000,maximumAge:60000});
+};
+
+// ---- Ayarlar ----
+function ayarCiz(){$('sAd').value=D.ayar.ad||'';$('sIyi').value=D.ayar.iyiMesaj||'';}
+$('sKaydet').onclick=()=>{D.ayar.ad=$('sAd').value.trim();D.ayar.iyiMesaj=$('sIyi').value.trim()||VARSAY.ayar.iyiMesaj;kaydet();uygula();bildir('Kaydedildi ✓');};
+$('yedekAl').onclick=()=>{const b=new Blob([JSON.stringify(D)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='bar-yardimci-yedek-'+bugun()+'.json';document.body.appendChild(a);a.click();a.remove();};
+$('yedekYukle').onchange=async e=>{const f=e.target.files&&e.target.files[0];if(!f)return;try{const v=JSON.parse(await f.text());if(!v||!Array.isArray(v.kisiler))throw 0;D=Object.assign({},VARSAY,v);D.ayar=Object.assign({},VARSAY.ayar,v.ayar||{});kaydet();uygula();bildir('Yedek yüklendi ✓');git('ana');}catch(err){bildir('Bu dosya bir Bar Yardımcı yedeği değil');}};
+let kurulum=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();kurulum=e;$('kurBtn').classList.remove('gizli');});
+$('kurBtn').onclick=()=>{if(kurulum){kurulum.prompt();kurulum=null;$('kurBtn').classList.add('gizli');}};
+
+uygula();
+git(location.hash.slice(1)||'ana',true);
+try{if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});}catch(e){}
+}
+</script>
+</body>
+</html>

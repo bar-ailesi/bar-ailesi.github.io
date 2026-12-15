@@ -7,6 +7,23 @@ BURA = os.path.dirname(os.path.abspath(__file__))
 
 YAZILAR = [
   {
+    "ad": "bar-yardimci-yayinda",
+    "tarih": "2026-12-15", "tarih_yazi": "15 Aralık 2026",
+    "baslik": "Bar Yardımcı: büyüklerimiz için kolay telefon",
+    "ozet": "İyiyim mesajı, fotoğraflı rehber, ilaç takvimi, acil durum kartı, okuyucu, altyazı ve sahte mesaj kontrolü tek uygulamada, kocaman düğmelerle.",
+    "govde": """
+<p>Bugün Bar Ailesi'nin araçlarını tek bir çatı altında topladık: <a href="/yardimci/">Bar Yardımcı</a>. Büyüklerimiz için yapıldı; açtığında kocaman düğmelerden başka bir şey görmüyorsun.</p>
+<h2>İçinde ne var?</h2>
+<p><b>☀️ İyiyim de:</b> Sabah tek dokunuş, ailene "Günaydın, ben iyiyim" gider. Uzakta yaşayan büyüklerimiz için küçük ama çok değerli bir alışkanlık.</p>
+<p><b>📞 Ara:</b> Rehberde isim aramak yok; sevdiklerinin fotoğrafına dokun, ara ya da WhatsApp'tan yaz.</p>
+<p><b>💊 İlaçlarım:</b> Hangi ilaç hangi saatte, büyük bir listede. "Aldım" deyince işaretleniyor; saati gelince sesli hatırlatıyor. İstersen ilaçları telefon takvimine her gün çalan alarmlarla ekliyor. Doz önermiyor; doktorun yazdığı gibi giriliyor.</p>
+<p><b>🚑 Acil durum:</b> 112'yi tek dokunuşla ara, konumunu yakınına gönder. Kan grubu, rahatsızlıklar, ilaçlar ve alerjilerin olduğu acil durum kartı bir sağlık görevlisine gösterilebiliyor.</p>
+<p>Bunların yanında daha önce yaptığımız <a href="/okuyucu/">Okuyucu</a> (sesli okuyan büyüteç), <a href="/kulkak/">Kulkak</a> (canlı altyazı ve sesli mesaj çevirisi) ve <a href="/korug/">Körüg</a> (sahte mesaj kontrolü) de aynı ekranda.</p>
+<h2>Kurulumu bir kez sen yap</h2>
+<p>Annenin, babanın, dedenin telefonunda adresi Chrome'la aç, <b>Ana ekrana ekle</b> de, kişileri ve ilaçları doldur. Gerisi onların. Bilgiler sadece o telefonda kalıyor, hiçbir yere gönderilmiyor.</p>
+"""
+  },
+  {
     "ad": "okuyucu-yayinda",
     "tarih": "2026-12-15", "tarih_yazi": "15 Aralık 2026",
     "baslik": "Okuyucu yayında: sesli okuyan büyüteç",
