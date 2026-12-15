@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#04060d">
+<title>Gök Tengri — Telefonla gökyüzü</title>
+<meta name="description" content="Gök Tengri: telefonunu gökyüzüne tut; yıldızları, gezegenleri, Ay'ı ve takımyıldızları Türkçe adlarıyla ve Eski Türk efsaneleriyle göster. İnternetsiz çalışır. Bar Ailesi.">
+<link rel="canonical" href="https://bar-ailesi.github.io/gok/">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-32.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<style>
+:root{--bg:#04060d;--panel:rgba(12,16,28,.92);--line:rgba(140,170,255,.18);--tx:#e8edf7;--mu:#97a3bd;--acc:#ffcf5c;--gok:#7aa7ff}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--tx);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden;-webkit-text-size-adjust:100%;touch-action:none}
+body.kirmizi{filter:grayscale(1) sepia(1) saturate(9) hue-rotate(-48deg) brightness(.85)}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+button{font:inherit;color:var(--tx);background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 14px;min-height:46px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;backdrop-filter:blur(6px)}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button[aria-pressed="true"]{border-color:var(--acc);color:var(--acc)}
+.ust{position:fixed;top:0;left:0;right:0;padding:calc(10px + env(safe-area-inset-top)) 12px 10px;display:flex;align-items:center;gap:8px;background:linear-gradient(#04060de6,#04060d00);z-index:3;pointer-events:none}
+.ust>*{pointer-events:auto}
+.ust h1{font-size:18px;margin:0;line-height:1.1}
+.ust p{margin:0;color:var(--mu);font-size:12.5px}
+.ust .sp{flex:1}
+.logo{width:34px;height:34px;border-radius:50%;flex:none;background:radial-gradient(circle at 35% 35%,#fff 0 6%,transparent 7%),radial-gradient(circle at 68% 30%,#ffcf5c 0 5%,transparent 6%),radial-gradient(circle at 55% 70%,#9cc0ff 0 5%,transparent 6%),radial-gradient(circle,#13204a,#04060d)}
+.alt{position:fixed;left:0;right:0;bottom:0;padding:10px 12px calc(12px + env(safe-area-inset-bottom));display:grid;gap:8px;background:linear-gradient(#04060d00,#04060df0 35%);z-index:3}
+.r{display:flex;gap:8px;flex-wrap:wrap}.r>*{flex:1}
+#zaman{font-variant-numeric:tabular-nums;text-align:center;color:var(--mu);font-size:14px}
+#telBtn{background:#1a2a55;border-color:#3b5bb0;font-weight:700}
+#telBtn[aria-pressed="true"]{background:var(--acc);color:#1a1300;border-color:var(--acc)}
+#kart{position:fixed;left:10px;right:10px;bottom:calc(150px + env(safe-area-inset-bottom));z-index:4;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:14px 16px;display:none;max-height:52vh;overflow:auto;backdrop-filter:blur(8px)}
+#kart.acik{display:block}
+#kart h2{margin:0;font-size:22px;line-height:1.2}
+#kart .tur{color:var(--mu);font-size:14px;margin-bottom:6px}
+#kart .eski{margin-top:10px;padding:10px 12px;border-radius:12px;background:#2a2108;border:1px solid #6b5418;color:#ffe9b0;font-size:15px}
+#kart .eski b{color:var(--acc)}
+#kart dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:8px 0 0;font-size:15px}
+#kart dt{color:var(--mu)}#kart dd{margin:0}
+#kart .kapat{position:absolute;top:8px;right:8px;min-height:38px;padding:4px 12px}
+#kart .uyari{margin-top:8px;color:#ffb4a8;font-size:14px}
+#liste{position:fixed;inset:0;z-index:6;background:#04060df5;display:none;overflow:auto;padding:calc(14px + env(safe-area-inset-top)) 14px 30px}
+#liste.acik{display:block}
+#liste h2{margin:4px 0 2px;font-size:22px}
+#liste .mu{color:var(--mu);font-size:14px;margin:0 0 12px}
+#liste button.oge{width:100%;justify-content:flex-start;text-align:left;margin-bottom:8px;gap:12px}
+#liste .oge .nm{font-weight:700;font-size:17px}
+#liste .oge small{display:block;color:var(--mu);font-size:13px}
+.ip{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;pointer-events:none;color:var(--mu);font-size:13px;text-align:center;opacity:0;transition:opacity .4s}
+#bilgi{position:fixed;left:12px;right:12px;top:calc(64px + env(safe-area-inset-top));z-index:3;text-align:center;color:var(--mu);font-size:13px;pointer-events:none}
+</style>
+</head>
+<body>
+<canvas id="gok" aria-label="Gökyüzü haritası"></canvas>
+
+<div class="ust">
+  <div class="logo" aria-hidden="true"></div>
+  <div><h1>Gök Tengri</h1><p id="yer">İstanbul</p></div>
+  <div class="sp"></div>
+  <button id="bulBtn" aria-label="Şu an görülebilenler">🔭 Bul</button>
+  <button id="kirmiziBtn" aria-pressed="false" aria-label="Gece görüşü kırmızı ekran">🔴</button>
+</div>
+<div id="bilgi"></div>
+
+<div id="kart" role="dialog" aria-live="polite"></div>
+
+<div class="alt">
+  <div id="zaman"></div>
+  <div class="r">
+    <button id="geri1">−1 saat</button>
+    <button id="simdi">Şimdi</button>
+    <button id="ileri1">+1 saat</button>
+  </div>
+  <div class="r">
+    <button id="telBtn" aria-pressed="false">📱 Telefonu göğe tut</button>
+    <button id="konumBtn">📍 Konumum</button>
+  </div>
+</div>
+
+<div id="liste" role="dialog" aria-label="Şu an görülebilenler"></div>
+
+<script src="astronomy.min.js"></script>
+<script src="gok-veri.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const A=window.Astronomy, V=window.GOK_VERI;
+const RAD=Math.PI/180, DEG=180/Math.PI;
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+// ---- Türkçe adlar ve Eski Türk gök bilgisi ----
+const GEZ={Sun:'Güneş',Moon:'Ay',Mercury:'Merkür',Venus:'Venüs',Mars:'Mars',Jupiter:'Jüpiter',Saturn:'Satürn',Uranus:'Uranüs',Neptune:'Neptün'};
+const GEZ_RENK={Sun:'#ffd25e',Moon:'#f2f0e6',Mercury:'#c9b8a0',Venus:'#fff3c8',Mars:'#ff8a5c',Jupiter:'#ffe0b0',Saturn:'#f0d58c',Uranus:'#a9e6ef',Neptune:'#8fb0ff'};
+const GEZ_BILGI={
+  Sun:'Bize en yakın yıldız. Işığı Dünya\'ya yaklaşık 8 dakikada ulaşır.',
+  Moon:'Dünya\'nın tek doğal uydusu.',
+  Mercury:'Güneş\'e en yakın gezegen; hep Güneş\'in yakınında, alacakaranlıkta görünür.',
+  Venus:'Gökyüzünün Güneş ve Ay\'dan sonra en parlak cismi. Bulutlarla kaplı, çok sıcak bir gezegen.',
+  Mars:'Kızıl gezegen. Rengini toprağındaki demir oksitten (pastan) alır.',
+  Jupiter:'Güneş Sistemi\'nin en büyük gezegeni. Dürbünle bakınca dört büyük uydusu nokta gibi görünür.',
+  Saturn:'Halkalarıyla ünlü gezegen. Halkaları küçük bir teleskopla görülebilir.',
+  Uranus:'Çıplak gözle zor görülür; karanlık bir yerde çok soluk bir nokta gibidir.',
+  Neptune:'Çıplak gözle görülmez; dürbün ya da teleskop gerekir.'};
+const ESKI={
+  yildiz:{
+    11767:['Temir Kazık','Türk geleneğinde göğün ortasına çakılmış demir kazık. Bütün gökyüzü onun çevresinde döner; yolcular ve çobanlar yönü ondan bulurdu.'],
+    72607:['Ak Boz At','Kazak ve Kırgız efsanelerinde Temir Kazık\'a bağlı iki attan biri.'],
+    75097:['Kök Boz At','Kazak ve Kırgız efsanelerinde Temir Kazık\'a bağlı iki attan biri.'],
+    17702:['Ülker','Ülker yıldız kümesinin en parlak yıldızı. Ülker, Türklerin en çok bilinen yıldız kümesidir; adı Kaşgarlı Mahmud\'un Divanü Lügati\'t-Türk\'ünde de geçer.']},
+  takim:{
+    UMa:['Yedigen · Yedi Karakçı','Türk halklarında bu yedi yıldıza Yedigen ya da Yedi Karakçı ("yedi hırsız") denir. Efsaneye göre bu yedi hırsız, Temir Kazık\'a bağlı Ak Boz At ile Kök Boz At\'ı çalmaya çalışır ama hiç yetişemez; bu yüzden gece boyu kazığın çevresinde dönüp dururlar.'],
+    UMi:['Temir Kazık ve atları','Kutup Yıldızı (Temir Kazık) bu takımyıldızın ucundadır. Yanındaki iki parlak yıldız, efsanedeki Ak Boz At ile Kök Boz At\'tır.']},
+  gezegen:{
+    Sun:['Kün','Eski Türkçede Güneş\'in adı.'],
+    Moon:['Ay','Eski Türkçede de adı Ay\'dır. Ay ve Güneş, Göktürk yazıtlarında Gök Tengri\'nin yanında anılır.'],
+    Venus:['Çolpan','Türk dillerinde Venüs\'ün adı Çolpan\'dır. Şafakta doğduğunda Tan Yıldızı, akşamları Akşam Yıldızı da denir.']}};
+
+// ---- Durum ----
+const ay={lat:41.01,lon:28.97,yer:'İstanbul',kirmizi:false};
+try{Object.assign(ay,JSON.parse(localStorage.getItem('gok-tengri')||'{}'));}catch(e){}
+const sakla=()=>{try{localStorage.setItem('gok-tengri',JSON.stringify(ay));}catch(e){}};
+let zamanFark=0, canli=true;
+const kam={az:180,alt:35,fov:90};   // elle bakış
+let tel=false, telF=null, telU=null, telR=null;
+let secili=null, hedef=null;
+let nesneler=[], cizgiler=[], etiketler=[];
+
+// ---- Hesap: gökteki her şeyin yerel ufuk yönü (Doğu, Kuzey, Yukarı) ----
+function enu(altD,azD){const a=altD*RAD,z=azD*RAD;return [Math.cos(a)*Math.sin(z),Math.cos(a)*Math.cos(z),Math.sin(a)];}
+function hesapla(){
+  const t=new Date(Date.now()+zamanFark), at=A.MakeTime(t), gz=new A.Observer(ay.lat,ay.lon,0);
+  const R=A.CombineRotation(A.Rotation_EQJ_EQD(at),A.Rotation_EQD_HOR(at,gz));
+  const r=R.rot;
+  const don=(raD,deD)=>{const ra=raD*RAD,de=deD*RAD,x=Math.cos(de)*Math.cos(ra),y=Math.cos(de)*Math.sin(ra),z=Math.sin(de);
+    // HOR: x kuzey, y batı, z tepe  →  Doğu, Kuzey, Yukarı
+    const hx=r[0][0]*x+r[1][0]*y+r[2][0]*z, hy=r[0][1]*x+r[1][1]*y+r[2][1]*z, hz=r[0][2]*x+r[1][2]*y+r[2][2]*z;
+    return [-hy,hx,hz];};
+  nesneler=[];
+  V.y.forEach(s=>{const v=don(s[0],s[1]);nesneler.push({tip:'yildiz',v,mag:s[2],bv:s[3],hip:s[4],ad:s[5],tr:s[6],desig:s[7],c:s[8]});});
+  cizgiler=[];
+  for(const k in V.c)V.c[k].forEach(seg=>cizgiler.push({c:k,p:seg.map(p=>don(p[0],p[1]))}));
+  etiketler=V.t.map(c=>({id:c[0],ad:c[1],la:c[2],v:don(c[3],c[4]),rank:c[5]}));
+  Object.keys(GEZ).forEach(b=>{
+    try{const eq=A.Equator(b,at,gz,true,true),h=A.Horizon(at,gz,eq.ra,eq.dec,'normal');
+      let mag=null;try{mag=A.Illumination(b,at).mag;}catch(e){}
+      nesneler.push({tip:'gezegen',b,v:enu(h.altitude,h.azimuth),alt:h.altitude,az:h.azimuth,mag:mag==null?0:mag,dist:eq.dist});}catch(e){}
+  });
+  hesaplandi=t;
+  zamanYaz(t);
+}
+let hesaplandi=null;
+const AYLAR=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
+const saat=d=>String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
+function zamanYaz(t){$('zaman').textContent=t.getDate()+' '+AYLAR[t.getMonth()]+' '+t.getFullYear()+' · '+saat(t)+(zamanFark?' (kaydırıldı)':' · şimdi');}
+const yonAd=az=>['Kuzey','Kuzeydoğu','Doğu','Güneydoğu','Güney','Güneybatı','Batı','Kuzeybatı'][Math.round(((az%360)+360)%360/45)%8];
+const altAz=v=>({alt:Math.asin(Math.max(-1,Math.min(1,v[2])))*DEG,az:(Math.atan2(v[0],v[1])*DEG+360)%360});
+
+// ---- Kamera ----
+const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+const norm=a=>{const l=Math.hypot(a[0],a[1],a[2])||1;return [a[0]/l,a[1]/l,a[2]/l];};
+const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+function kamBaz(){
+  if(tel&&telF)return {f:telF,u:telU,r:telR};
+  const f=enu(kam.alt,kam.az),r=[Math.cos(kam.az*RAD),-Math.sin(kam.az*RAD),0],u=cross(r,f);return {f,u,r};
+}
+
+// ---- Çizim ----
+const cv=$('gok'),cx=cv.getContext('2d');let W=0,H=0,DPR=1;
+function boyut(){DPR=Math.min(2,window.devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;cx.setTransform(DPR,0,0,DPR,0,0);}
+addEventListener('resize',boyut);boyut();
+function renkBV(bv){if(bv<0)return '#aac4ff';if(bv<0.3)return '#dfe8ff';if(bv<0.6)return '#fff8ec';if(bv<1.0)return '#ffe2b0';if(bv<1.4)return '#ffc58a';return '#ff9f70';}
+let B,S;
+function izdus(v){const d=dot(v,B.f);if(d<-0.35)return null;const k=2*S/(1+d);return [W/2+k*dot(v,B.r),H/2-k*dot(v,B.u),d];}
+function ciz(){
+  B=kamBaz();const fov=tel?70:kam.fov;S=(Math.min(W,H)/2)/(2*Math.tan(fov*RAD/4));
+  // Arka plan: alacakaranlıkta mavi gök
+  let gunes=nesneler.find(n=>n.b==='Sun');const ga=gunes?gunes.alt:-30;
+  const g=Math.max(0,Math.min(1,(ga+18)/24));
+  cx.fillStyle=`rgb(${Math.round(4+40*g)},${Math.round(6+70*g)},${Math.round(13+120*g)})`;cx.fillRect(0,0,W,H);
+  const yildizGor=1-Math.max(0,Math.min(1,(ga+6)/10))*0.85;
+  // Yer (ufkun altı)
+  cx.fillStyle='rgba(18,26,20,.82)';
+  for(let az=0;az<360;az+=10)for(const [a1,a2] of [[0,-25],[-25,-55],[-55,-89]]){
+    const ps=[enu(a1,az),enu(a1,az+10),enu(a2,az+10),enu(a2,az)].map(izdus);
+    if(ps.some(p=>!p))continue;cx.beginPath();ps.forEach((p,i)=>i?cx.lineTo(p[0],p[1]):cx.moveTo(p[0],p[1]));cx.closePath();cx.fill();}
+  // Takımyıldız çizgileri
+  cx.lineWidth=1;
+  cizgiler.forEach(l=>{cx.strokeStyle=l.p[0][2]<0&&l.p[l.p.length-1][2]<0?'rgba(122,167,255,.12)':'rgba(122,167,255,.32)';cx.beginPath();let on=false;l.p.forEach(v=>{const p=izdus(v);if(!p){on=false;return;}on?cx.lineTo(p[0],p[1]):cx.moveTo(p[0],p[1]);on=true;});cx.stroke();});
+  // Ufuk çizgisi
+  cx.strokeStyle='rgba(120,220,160,.55)';cx.lineWidth=1.5;cx.beginPath();let on=false;
+  for(let az=0;az<=360;az+=3){const p=izdus(enu(0,az));if(!p){on=false;continue;}on?cx.lineTo(p[0],p[1]):cx.moveTo(p[0],p[1]);on=true;}cx.stroke();
+  // Yön harfleri
+  cx.font='700 15px system-ui';cx.textAlign='center';cx.fillStyle='#8fe3b4';
+  [['K',0],['KD',45],['D',90],['GD',135],['G',180],['GB',225],['B',270],['KB',315]].forEach(([t,az])=>{const p=izdus(enu(-3,az));if(p&&p[2]>0.1)cx.fillText(t,p[0],p[1]+6);});
+  // Takımyıldız adları
+  const zoomlu=(tel?70:kam.fov)<70;
+  cx.font='600 13px system-ui';cx.fillStyle='rgba(150,180,255,.75)';
+  etiketler.forEach(e=>{if(e.rank>(zoomlu?3:1))return;const p=izdus(e.v);if(p&&p[2]>0.2)cx.fillText(e.ad,p[0],p[1]);});
+  // Yıldızlar
+  const sinir=zoomlu?5.3:4.8;
+  etiketYildiz=[];
+  nesneler.forEach(n=>{
+    if(n.tip!=='yildiz'||n.mag>sinir)return;const p=izdus(n.v);if(!p||p[0]<-10||p[0]>W+10||p[1]<-10||p[1]>H+10)return;
+    const alti=n.v[2]<0;const r=Math.max(0.7,(5.6-n.mag)*0.85)*(zoomlu?1.2:1);
+    cx.globalAlpha=(alti?0.25:1)*Math.max(0.15,Math.min(1,yildizGor*(1.6-(n.mag/6))));
+    cx.fillStyle=renkBV(n.bv);cx.beginPath();cx.arc(p[0],p[1],r,0,7);cx.fill();
+    if(n.mag<1.2&&!alti){cx.globalAlpha*=0.25;cx.beginPath();cx.arc(p[0],p[1],r*2.6,0,7);cx.fill();}
+    cx.globalAlpha=1;n.p=p;
+    if((n.tr||n.ad)&&(n.mag<(zoomlu?2.6:1.6)||ESKI.yildiz[n.hip])&&!alti)etiketYildiz.push([n,p]);
+  });
+  cx.font='500 12.5px system-ui';cx.textAlign='left';
+  const kutular=[];
+  etiketYildiz.sort((a,b)=>(ESKI.yildiz[b[0].hip]?-9:b[0].mag)-(ESKI.yildiz[a[0].hip]?-9:a[0].mag)).forEach(([n,p])=>{
+    const e=ESKI.yildiz[n.hip],t=e?e[0]:(n.tr||n.ad),w=cx.measureText(t).width;
+    let y=p[1]-5;for(const dy of [0,16,-16,30]){const yy=p[1]-5+dy;if(!kutular.some(k=>p[0]+7<k[0]+k[2]&&p[0]+7+w>k[0]&&yy-12<k[1]&&yy>k[1]-12)){y=yy;break;}y=null;}
+    if(y==null)return;kutular.push([p[0]+7,y,w]);cx.fillStyle=e?'#ffcf5c':'rgba(230,236,250,.85)';cx.fillText(t,p[0]+7,y);});
+  // Gezegenler, Ay, Güneş
+  nesneler.forEach(n=>{
+    if(n.tip!=='gezegen')return;const p=izdus(n.v);if(!p)return;n.p=p;
+    if((n.b==='Uranus'||n.b==='Neptune')&&!zoomlu)return;
+    const alti=n.alt<0;cx.globalAlpha=alti?0.35:1;
+    const r=n.b==='Sun'||n.b==='Moon'?Math.max(9,S*0.0175):Math.max(3,4.5-n.mag*0.6);
+    cx.fillStyle=GEZ_RENK[n.b];cx.beginPath();cx.arc(p[0],p[1],r,0,7);cx.fill();
+    if(n.b==='Moon'){aySekli(p,r);}
+    cx.font='700 14px system-ui';cx.fillStyle=n.b==='Sun'?'#ffd25e':'#ffe6a8';cx.textAlign='left';
+    const e=ESKI.gezegen[n.b];cx.fillText(GEZ[n.b]+(e&&e[0]!==GEZ[n.b]?' · '+e[0]:''),p[0]+r+5,p[1]+4);
+    cx.globalAlpha=1;
+  });
+  // Seçili / aranan nesne
+  [secili,hedef].forEach((n,i)=>{if(!n)return;const p=izdus(n.v);
+    if(p&&p[0]>0&&p[0]<W&&p[1]>0&&p[1]<H){cx.strokeStyle=i?'#7dffb0':'#ffcf5c';cx.lineWidth=2;cx.beginPath();cx.arc(p[0],p[1],16,0,7);cx.stroke();}
+    else if(i)ok(n);});
+  // Ortada nişangâh (telefon modunda)
+  if(tel){cx.strokeStyle='rgba(255,255,255,.35)';cx.lineWidth=1;cx.beginPath();cx.arc(W/2,H/2,22,0,7);cx.stroke();}
+  bilgiYaz();
+}
+function aySekli(p,r){
+  try{const f=A.Illumination('Moon',A.MakeTime(hesaplandi)).phase_fraction;
+    cx.fillStyle='rgba(10,12,20,.85)';cx.beginPath();
+    const ph=A.MoonPhase(A.MakeTime(hesaplandi)); // 0 yeni ay, 180 dolunay
+    const buyuyen=ph<180, k=1-2*f;
+    // Gölge: basit yaklaşım (yarım daire + elips)
+    cx.save();cx.beginPath();cx.arc(p[0],p[1],r,Math.PI/2,-Math.PI/2,buyuyen);cx.ellipse(p[0],p[1],Math.abs(k)*r,r,0,-Math.PI/2,Math.PI/2,k>0?!buyuyen:buyuyen);cx.fill();cx.restore();
+  }catch(e){}
+}
+function ok(n){
+  // Ekran dışındaki hedefe ok
+  const v=n.v,x=dot(v,B.r),y=dot(v,B.u);const a=Math.atan2(-y,x);const R=Math.min(W,H)*0.36;
+  const px=W/2+Math.cos(a)*R,py=H/2+Math.sin(a)*R;
+  cx.save();cx.translate(px,py);cx.rotate(a);cx.fillStyle='#7dffb0';cx.beginPath();cx.moveTo(18,0);cx.lineTo(-10,-12);cx.lineTo(-4,0);cx.lineTo(-10,12);cx.closePath();cx.fill();cx.restore();
+  cx.font='700 14px system-ui';cx.textAlign='center';cx.fillStyle='#7dffb0';cx.fillText(adi(n),px,py+30);
+}
+let etiketYildiz=[];
+function bilgiYaz(){
+  const {alt,az}=altAz(B.f);
+  const ra=Math.round(alt);
+  $('bilgi').textContent=(tel?'Telefonun baktığı yön: ':'Bakış: ')+yonAd(az)+' · '+(ra===0?'ufuk hizası':'ufkun '+Math.abs(ra)+'° '+(ra>0?'üstü':'altı'))+(hedef?' · Yeşil oku takip et: '+adi(hedef):'');
+}
+function adi(n){if(n.tip==='gezegen')return GEZ[n.b];const e=ESKI.yildiz[n.hip];return n.tr||n.ad||e&&e[0]||(n.desig?n.desig+' '+n.c:'Yıldız');}
+
+// ---- Döngü ----
+let son=0;
+function dongu(ts){
+  if(canli&&(!hesaplandi||ts-son>30000)){son=ts;hesapla();}
+  ciz();requestAnimationFrame(dongu);
+}
+
+// ---- Dokunma: sürükle, yakınlaştır, seç ----
+const im=new Map();let basla=null,surukle=false,pinch=null;
+cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);im.set(e.pointerId,[e.clientX,e.clientY]);
+  if(im.size===1){basla={x:e.clientX,y:e.clientY,az:kam.az,alt:kam.alt};surukle=false;}
+  if(im.size===2){const [a,b]=[...im.values()];pinch={d:Math.hypot(a[0]-b[0],a[1]-b[1]),fov:kam.fov};}});
+cv.addEventListener('pointermove',e=>{if(!im.has(e.pointerId))return;im.set(e.pointerId,[e.clientX,e.clientY]);
+  if(im.size===2&&pinch){const [a,b]=[...im.values()];const d=Math.hypot(a[0]-b[0],a[1]-b[1]);kam.fov=Math.max(20,Math.min(130,pinch.fov*pinch.d/d));return;}
+  if(!basla||tel)return;const dx=e.clientX-basla.x,dy=e.clientY-basla.y;if(Math.hypot(dx,dy)>6)surukle=true;
+  const k=kam.fov/Math.min(W,H);kam.az=(basla.az-dx*k+360)%360;kam.alt=Math.max(-30,Math.min(90,basla.alt+dy*k));});
+const birak=e=>{const tikla=im.size===1&&!surukle&&basla;im.delete(e.pointerId);if(im.size<2)pinch=null;
+  if(tikla)sec(e.clientX,e.clientY);if(!im.size)basla=null;};
+cv.addEventListener('pointerup',birak);cv.addEventListener('pointercancel',e=>{im.delete(e.pointerId);basla=null;pinch=null;});
+cv.addEventListener('wheel',e=>{e.preventDefault();kam.fov=Math.max(20,Math.min(130,kam.fov*(e.deltaY>0?1.1:0.9)));},{passive:false});
+
+function sec(x,y){
+  let en=null,ed=30;
+  nesneler.forEach(n=>{if(!n.p)return;const p=izdus(n.v);if(!p)return;let d=Math.hypot(p[0]-x,p[1]-y);if(n.tip==='gezegen')d-=10;else if(n.mag>4.5)d+=8;if(d<ed){ed=d;en=n;}});
+  if(!en){
+    // Takımyıldız adına dokunduysa
+    let et=null,eb=40;etiketler.forEach(t=>{const p=izdus(t.v);if(!p)return;const d=Math.hypot(p[0]-x,p[1]-y);if(d<eb){eb=d;et=t;}});
+    if(et){takimKart(et);return;}
+    kartKapat();return;}
+  secili=en;kartAc(en);
+}
+
+// ---- Bilgi kartı ----
+function kartKapat(){secili=null;$('kart').classList.remove('acik');}
+function eskiHtml(e){return e?'<div class="eski"><b>Eski Türkçede: '+esc(e[0])+'</b><br>'+esc(e[1])+'</div>':'';}
+function yukseklik(n){const {alt,az}=n.tip==='gezegen'?{alt:n.alt,az:n.az}:altAz(n.v);return {alt,az};}
+function zamanBul(b,yon){try{const r=A.SearchRiseSet(b,new A.Observer(ay.lat,ay.lon,0),yon,A.MakeTime(new Date(Date.now()+zamanFark)),1.2);return r?saat(r.date):'—';}catch(e){return '—';}}
+function kartAc(n){
+  const {alt,az}=yukseklik(n);let h='<button class="kapat" id="kapatK">✕</button>';
+  const konum='<dt>Nerede</dt><dd>'+yonAd(az)+', ufkun '+Math.abs(Math.round(alt))+'° '+(alt>=0?'üstünde':'altında')+'</dd>';
+  if(n.tip==='gezegen'){
+    const tur=n.b==='Sun'?'Yıldız':n.b==='Moon'?'Dünya\'nın uydusu':'Gezegen';
+    h+='<h2>'+GEZ[n.b]+'</h2><div class="tur">'+tur+'</div><div>'+esc(GEZ_BILGI[n.b])+'</div><dl>'+konum;
+    const km=n.dist*149597870.7;
+    h+='<dt>Uzaklık</dt><dd>'+(n.b==='Moon'?Math.round(km).toLocaleString('tr-TR')+' km':(km/1e6).toLocaleString('tr-TR',{maximumFractionDigits:0})+' milyon km')+'</dd>';
+    if(n.b==='Moon'){try{const f=A.Illumination('Moon',A.MakeTime(hesaplandi)).phase_fraction,ph=A.MoonPhase(A.MakeTime(hesaplandi));
+      const ad=f<0.03?'Yeni Ay':f>0.97?'Dolunay':ph<180?(f<0.5?'Büyüyen hilal':'Büyüyen Ay'):(f<0.5?'Küçülen hilal':'Küçülen Ay');
+      h+='<dt>Evresi</dt><dd>'+ad+' · %'+Math.round(f*100)+' aydınlık</dd>';}catch(e){}}
+    h+='<dt>Doğuş</dt><dd>'+zamanBul(n.b,+1)+'</dd><dt>Batış</dt><dd>'+zamanBul(n.b,-1)+'</dd></dl>';
+    if(alt<0)h+='<div class="uyari">Şu an ufkun altında, göremezsin.</div>';
+    if(n.b==='Sun')h+='<div class="uyari">⚠️ Güneş\'e asla doğrudan, dürbünle ya da teleskopla bakma; gözüne kalıcı zarar verir.</div>';
+    h+=eskiHtml(ESKI.gezegen[n.b]);
+  }else{
+    const t=V.t.find(c=>c[0]===n.c);
+    h+='<h2>'+esc(adi(n))+'</h2><div class="tur">Yıldız'+(t?' · '+esc(t[1])+' takımyıldızı':'')+'</div><dl>'+konum;
+    if(n.ad&&n.ad!==adi(n))h+='<dt>Uluslararası adı</dt><dd>'+esc(n.ad)+'</dd>';
+    h+='<dt>Parlaklık</dt><dd>'+n.mag.toLocaleString('tr-TR')+' kadir'+(n.mag<1?' (çok parlak)':n.mag<3?' (kolay görülür)':n.mag<4.5?' (şehir dışında görülür)':' (karanlık gök ister)')+'</dd>';
+    h+='<dt>Rengi</dt><dd>'+(n.bv<0?'Mavimsi (çok sıcak)':n.bv<0.3?'Beyaz':n.bv<0.6?'Sarımsı beyaz':n.bv<1?'Sarı-turuncu':n.bv<1.4?'Turuncu':'Kırmızımsı (daha soğuk)')+'</dd></dl>';
+    if(alt<0)h+='<div class="uyari">Şu an ufkun altında, göremezsin.</div>';
+    h+=eskiHtml(ESKI.yildiz[n.hip]);
+    if(n.c&&ESKI.takim[n.c]&&!ESKI.yildiz[n.hip])h+=eskiHtml(ESKI.takim[n.c]);
+  }
+  $('kart').innerHTML=h;$('kart').classList.add('acik');$('kapatK').onclick=kartKapat;
+}
+function takimKart(t){
+  secili=null;const {alt,az}=altAz(t.v);
+  let h='<button class="kapat" id="kapatK">✕</button><h2>'+esc(t.ad)+'</h2><div class="tur">Takımyıldız · '+esc(t.la)+'</div><dl><dt>Nerede</dt><dd>'+yonAd(az)+', ufkun '+Math.abs(Math.round(alt))+'° '+(alt>=0?'üstünde':'altında')+'</dd></dl>';
+  h+=eskiHtml(ESKI.takim[t.id]);
+  $('kart').innerHTML=h;$('kart').classList.add('acik');$('kapatK').onclick=kartKapat;
+}
+
+// ---- Şu an görülebilenler ----
+$('bulBtn').onclick=()=>{
+  const l=$('liste');const gor=[];
+  nesneler.filter(n=>n.tip==='gezegen'&&n.alt>0&&!(n.b==='Uranus'||n.b==='Neptune')).forEach(n=>gor.push(n));
+  const parlak=nesneler.filter(n=>n.tip==='yildiz'&&n.v[2]>0.05&&(n.mag<1.3||ESKI.yildiz[n.hip])).sort((a,b)=>a.mag-b.mag);
+  gor.push(...parlak);
+  let h='<button id="listeKapat" style="float:right">✕ Kapat</button><h2>🔭 Şu an gökte</h2><p class="mu">'+esc(ay.yer)+' · '+saat(hesaplandi)+'. Birine dokun; ok seni ona götürsün.</p>';
+  if(!gor.length)h+='<p>Ufkun üstünde parlak bir şey yok.</p>';
+  gor.forEach((n,i)=>{const {alt,az}=yukseklik(n);const e=n.tip==='gezegen'?ESKI.gezegen[n.b]:ESKI.yildiz[n.hip];
+    h+='<button class="oge" data-i="'+i+'"><span style="font-size:26px">'+(n.tip==='gezegen'?(n.b==='Moon'?'🌙':n.b==='Sun'?'☀️':'🪐'):'⭐')+'</span><span><span class="nm">'+esc(adi(n))+(e&&e[0]!==adi(n)?' · '+esc(e[0]):'')+'</span><small>'+yonAd(az)+', ufkun '+Math.round(alt)+'° üstünde</small></span></button>';});
+  const gun=nesneler.find(n=>n.b==='Sun');
+  if(gun&&gun.alt>-6)h+='<p class="mu">Şu an gökyüzü aydınlık; yıldızlar Güneş battıktan sonra görünür. Güneş\'in batışı: '+zamanBul('Sun',-1)+'</p>';
+  l.innerHTML=h;l.classList.add('acik');
+  $('listeKapat').onclick=()=>l.classList.remove('acik');
+  l.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{const n=gor[+b.dataset.i];hedef=n;secili=n;l.classList.remove('acik');
+    if(!tel){const {alt,az}=yukseklik(n);kam.az=az;kam.alt=Math.max(-10,Math.min(85,alt));}kartAc(n);});
+};
+
+// ---- Zaman ----
+$('geri1').onclick=()=>{zamanFark-=3600e3;hesapla();};
+$('ileri1').onclick=()=>{zamanFark+=3600e3;hesapla();};
+$('simdi').onclick=()=>{zamanFark=0;hesapla();};
+
+// ---- Konum ----
+function yerYaz(){$('yer').textContent=ay.yer||(ay.lat.toFixed(2)+'°, '+ay.lon.toFixed(2)+'°');}
+$('konumBtn').onclick=()=>{
+  if(!navigator.geolocation){alert0('Konum alınamıyor');return;}
+  $('konumBtn').textContent='📍 Bulunuyor…';
+  navigator.geolocation.getCurrentPosition(p=>{ay.lat=+p.coords.latitude.toFixed(3);ay.lon=+p.coords.longitude.toFixed(3);ay.yer='Konumum ('+ay.lat.toFixed(1)+'°, '+ay.lon.toFixed(1)+'°)';sakla();yerYaz();hesapla();$('konumBtn').textContent='📍 Konumum ✓';},
+    ()=>{$('konumBtn').textContent='📍 Konum izni yok';setTimeout(()=>$('konumBtn').textContent='📍 Konumum',2500);},{timeout:15000,maximumAge:600000});
+};
+function alert0(t){$('bilgi').textContent=t;}
+
+// ---- Telefonu göğe tut (yön sensörü) ----
+function yon(e){
+  let a=e.alpha,b=e.beta,g=e.gamma;if(a==null||b==null||g==null)return;
+  if(e.webkitCompassHeading!=null)a=(360-e.webkitCompassHeading)%360;
+  else if(e.type==='deviceorientation'&&!e.absolute&&!yon.uyar){yon.uyar=true;}
+  a*=RAD;b*=RAD;g*=RAD;
+  const cA=Math.cos(a),sA=Math.sin(a),cB=Math.cos(b),sB=Math.sin(b),cG=Math.cos(g),sG=Math.sin(g);
+  // R = Rz(a)·Rx(b)·Ry(g): cihaz → yer (Doğu, Kuzey, Yukarı)
+  const R=[[cA*cG-sA*sB*sG,-sA*cB,cA*sG+sA*sB*cG],[sA*cG+cA*sB*sG,cA*cB,sA*sG-cA*sB*cG],[-cB*sG,sB,cB*cG]];
+  const sutun=i=>[R[0][i],R[1][i],R[2][i]];
+  const f=sutun(2).map(x=>-x),u=sutun(1),r=sutun(0);
+  const k=0.25,yum=(o,n)=>o?norm([o[0]+(n[0]-o[0])*k,o[1]+(n[1]-o[1])*k,o[2]+(n[2]-o[2])*k]):n;
+  telF=yum(telF,f);telU=yum(telU,u);telR=norm(cross(telF,telU));telU=norm(cross(telR,telF));
+}
+async function telAc(){
+  try{if(typeof DeviceOrientationEvent!=='undefined'&&typeof DeviceOrientationEvent.requestPermission==='function'){const s=await DeviceOrientationEvent.requestPermission();if(s!=='granted'){alert0('Yön sensörüne izin verilmedi');return;}}}catch(e){}
+  if('ondeviceorientationabsolute' in window)addEventListener('deviceorientationabsolute',yon);else addEventListener('deviceorientation',yon);
+  tel=true;$('telBtn').setAttribute('aria-pressed','true');$('telBtn').textContent='✋ Elle gez';
+  setTimeout(()=>{if(!telF){tel=false;$('telBtn').setAttribute('aria-pressed','false');$('telBtn').textContent='📱 Telefonu göğe tut';alert0('Bu cihazda yön sensörü bulunamadı; parmağınla kaydırarak gezebilirsin.');}},2500);
+}
+function telKapat(){removeEventListener('deviceorientationabsolute',yon);removeEventListener('deviceorientation',yon);
+  if(telF){const {alt,az}=altAz(telF);kam.az=az;kam.alt=alt;}tel=false;telF=telU=telR=null;$('telBtn').setAttribute('aria-pressed','false');$('telBtn').textContent='📱 Telefonu göğe tut';}
+$('telBtn').onclick=()=>tel?telKapat():telAc();
+
+// ---- Gece görüşü ----
+const kirmiziUygula=()=>{document.body.classList.toggle('kirmizi',ay.kirmizi);$('kirmiziBtn').setAttribute('aria-pressed',ay.kirmizi);};
+$('kirmiziBtn').onclick=()=>{ay.kirmizi=!ay.kirmizi;kirmiziUygula();sakla();};
+
+yerYaz();kirmiziUygula();hesapla();
+// Açılışta en ilginç yöne bak: ufkun üstündeki en parlak gezegen ya da Ay
+const ilk=nesneler.filter(n=>n.tip==='gezegen'&&n.b!=='Sun'&&n.alt>5).sort((a,b)=>a.mag-b.mag)[0];
+if(ilk){kam.az=ilk.az;kam.alt=Math.min(60,Math.max(15,ilk.alt));}
+requestAnimationFrame(dongu);
+try{if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});}catch(e){}
+window.__gok={nesneler:()=>nesneler,hesapla,kam,ay,sec,altAz,yon};
+}
+</script>
+<script src="../yardimci/geri.js"></script>
+</body>
+</html>

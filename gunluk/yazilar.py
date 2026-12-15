@@ -7,6 +7,20 @@ BURA = os.path.dirname(os.path.abspath(__file__))
 
 YAZILAR = [
   {
+    "ad": "gok-tengri-yayinda",
+    "tarih": "2026-12-15", "tarih_yazi": "15 Aralık 2026",
+    "baslik": "Gök Tengri: telefonunu göğe tut",
+    "ozet": "Yıldızları, gezegenleri, Ay'ı ve takımyıldızları Türkçe adlarıyla gösteren, Eski Türklerin gök efsanelerini anlatan, internetsiz çalışan gökyüzü haritası.",
+    "govde": """
+<p>Bu sefer çok farklı bir şey yaptık: <a href="/gok/">Gök Tengri</a>. Telefonunu gece göğe tutuyorsun; ekranda o yöndeki yıldızlar, gezegenler, Ay ve takımyıldızlar beliriyor.</p>
+<h2>Eski Türklerin göğü</h2>
+<p>Kutup Yıldızı'na dokununca <b>Temir Kazık</b> çıkıyor: Türk geleneğinde göğün ortasına çakılmış demir kazık, bütün gökyüzü onun çevresinde döner. Yanındaki iki yıldız, kazığa bağlı <b>Ak Boz At</b> ile <b>Kök Boz At</b>. Büyük Ayı ise <b>Yedigen</b>, yani <b>Yedi Karakçı</b>: efsaneye göre bu yedi hırsız atları çalmaya çalışır ama hiç yetişemez, bu yüzden gece boyu kazığın çevresinde dönüp dururlar. <b>Ülker</b>, <b>Çolpan</b> (Venüs) ve <b>Kün</b> (Güneş) de içinde.</p>
+<h2>Gerçek gök, gerçek hesap</h2>
+<p>Gezegenlerin, Ay'ın ve Güneş'in yerleri bulunduğun konuma ve saate göre hesaplanıyor; 2300'den fazla yıldız ve 88 takımyıldız Türkçe adlarıyla gösteriliyor. Bir gezegene dokununca uzaklığını, doğuş ve batış saatini görüyorsun; Ay'a dokununca evresini. <b>🔭 Bul</b> düğmesi şu an gökte görülebilen parlak cisimleri listeliyor, birini seçince yeşil bir ok seni ona götürüyor. ±1 saat düğmeleriyle gökyüzünün nasıl döndüğünü izleyebilir, <b>🔴</b> ile ekranı gece görüşünü bozmayan kırmızıya çevirebilirsin.</p>
+<p>Hepsi telefonunda, internetsiz çalışıyor. Bir dahaki açık gecede dışarı çık, telefonu göğe tut ve Temir Kazık'ı bul.</p>
+"""
+  },
+  {
     "ad": "bar-yardimci-yayinda",
     "tarih": "2026-12-15", "tarih_yazi": "15 Aralık 2026",
     "baslik": "Bar Yardımcı: büyüklerimiz için kolay telefon",
