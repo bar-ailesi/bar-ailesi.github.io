@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0e1116">
+<title>Okuyucu — Sesli okuyan büyüteç</title>
+<meta name="description" content="Okuyucu: kamerayı ilaç kutusuna, faturaya, tabelaya tut; yazıyı kocaman harflerle göstersin ve sesli okusun. Fenerli büyüteç modu da var. Telefonda çalışır, internetsiz. Bar Ailesi.">
+<link rel="canonical" href="https://bar-ailesi.github.io/okuyucu/">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-32.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<style>
+:root{--bg:#0e1116;--card:#171b22;--line:#262c36;--tx:#f4f6f9;--mu:#9aa3b2;--acc:#5fd3a6;--fs:30px}
+body.acik{--bg:#fff;--card:#f2f4f7;--line:#d6dbe3;--tx:#0b0d12;--mu:#4b5563;--acc:#0f7a55}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--tx);font:18px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+header{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--line)}
+.logo{width:36px;height:36px;border-radius:50%;flex:none;background:radial-gradient(circle at 42% 42%,var(--bg) 0 30%,var(--acc) 31% 44%,transparent 45%),linear-gradient(135deg,transparent 62%,var(--acc) 63% 74%,transparent 75%)}
+header h1{font-size:19px;margin:0;line-height:1.1}
+header p{margin:0;color:var(--mu);font-size:13px}
+header .sp{flex:1}
+@media(max-width:400px){header p{display:none}}
+button,.btn{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--tx);border-radius:14px;padding:10px 14px;cursor:pointer;min-height:48px;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none}
+button:focus-visible,.btn:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button[aria-pressed="true"]{border-color:var(--acc);color:var(--acc)}
+.kucuk{flex:0 0 auto;padding:10px 12px}
+.w{max-width:720px;margin:0 auto;padding:12px 12px 40px}
+.sekme{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.sekme button{font-weight:700}
+.sekme button[aria-selected="true"]{background:var(--acc);color:#04140d;border-color:var(--acc)}
+#kamera{position:relative;background:#000;border-radius:18px;overflow:hidden;aspect-ratio:3/4;max-height:62vh;width:100%;display:flex;align-items:center;justify-content:center}
+#video,#donmus{width:100%;height:100%;object-fit:cover;transform-origin:center;transition:transform .15s}
+#donmus{position:absolute;inset:0;display:none}
+#kamera.dondu #donmus{display:block}
+#kamera.karsitlik #video,#kamera.karsitlik #donmus{filter:grayscale(1) contrast(2.2)}
+#kamera.ters #video,#kamera.ters #donmus{filter:grayscale(1) invert(1) contrast(2)}
+#kapali{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:20px;color:#e9ecf1}
+#kapali b{font-size:22px}
+#kapali span{color:#b7bfcc;font-size:16px}
+.ust{position:absolute;top:10px;left:10px;right:10px;display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+.ust button{background:rgba(14,17,22,.75);color:#fff;border-color:rgba(255,255,255,.25);min-height:46px}
+.ust button[aria-pressed="true"]{background:var(--acc);color:#04140d;border-color:var(--acc)}
+#zoomKutu{position:absolute;left:14px;right:14px;bottom:14px;display:none;align-items:center;gap:10px;background:rgba(14,17,22,.75);border-radius:14px;padding:8px 12px;color:#fff}
+.buyutec #zoomKutu{display:flex}
+#zoom{flex:1;accent-color:var(--acc);height:36px}
+.r{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.r>*{flex:1}
+#oku{background:var(--acc);color:#04140d;border:0;font-weight:800;font-size:20px;min-height:60px}
+#durum{color:var(--mu);font-size:15px;min-height:24px;margin-top:8px}
+.bar{height:6px;background:#0006;border-radius:99px;overflow:hidden;margin-top:6px;display:none}
+.bar.acik{display:block}
+.bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .3s}
+#sonuc{margin-top:14px;display:none}
+#sonuc.acik{display:block}
+#onemli{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+#onemli span{background:#123a2c;color:#c7f5e2;border:1px solid #1f6b4f;border-radius:12px;padding:8px 12px;font-size:20px;font-weight:700}
+body.acik #onemli span{background:#e3f7ee;color:#0b4d36;border-color:#8fd4b6}
+#onemli small{display:block;font-size:13px;font-weight:400;opacity:.85}
+#metin{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;font-size:var(--fs);line-height:1.35;font-weight:600;white-space:pre-wrap;overflow-wrap:anywhere;outline:none}
+.not{color:var(--mu);font-size:13px;margin-top:18px}
+.not a{color:var(--acc)}
+input[type=file]{position:absolute;width:1px;height:1px;opacity:0}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo" aria-hidden="true"></div>
+  <div><h1>Okuyucu</h1><p>Sesli okuyan büyüteç · Bar ailesi</p></div>
+  <div class="sp"></div>
+  <button class="kucuk" id="kucult" aria-label="Yazıyı küçült">A−</button>
+  <button class="kucuk" id="buyut" aria-label="Yazıyı büyüt">A+</button>
+  <button class="kucuk" id="tema" aria-label="Açık / koyu ekran">◐</button>
+</header>
+
+<div class="w">
+  <div class="sekme" role="tablist">
+    <button role="tab" id="sOku" aria-selected="true">📖 Oku</button>
+    <button role="tab" id="sBuyutec" aria-selected="false">🔍 Büyüteç</button>
+  </div>
+
+  <div id="kamera">
+    <video id="video" playsinline muted></video>
+    <img id="donmus" alt="Dondurulmuş görüntü">
+    <div id="kapali">
+      <b>📷 Kamerayı aç</b>
+      <span>Kamerayı ilaç kutusuna, faturaya, mektuba ya da tabelaya tut.</span>
+      <button id="ac" style="background:var(--acc);color:#04140d;border:0;font-weight:800">Kamerayı aç</button>
+    </div>
+    <div class="ust">
+      <button id="fener" aria-pressed="false" hidden>🔦 Fener</button>
+      <button id="karsit" aria-pressed="false" hidden>◑ Karşıtlık</button>
+      <button id="dondur" aria-pressed="false" hidden>❄️ Dondur</button>
+    </div>
+    <div id="zoomKutu"><span>−</span><input type="range" id="zoom" min="1" max="6" step="0.1" value="2" aria-label="Yakınlaştırma"><span>+</span></div>
+  </div>
+
+  <div class="r">
+    <button id="oku">📖 Oku ve sesli söyle</button>
+  </div>
+  <div class="r">
+    <label class="btn" for="foto">🖼️ Fotoğraftan oku</label>
+    <input type="file" id="foto" accept="image/*">
+  </div>
+  <div id="durum" aria-live="polite"></div>
+  <div class="bar" id="bar"><i></i></div>
+
+  <section id="sonuc" aria-live="polite">
+    <div id="onemli"></div>
+    <div id="metin" contenteditable="true" spellcheck="false" aria-label="Okunan yazı"></div>
+    <div class="r">
+      <button id="sesli">🔊 Sesli oku</button>
+      <button id="kopyala">Kopyala</button>
+      <button id="kapat">Kapat</button>
+    </div>
+  </section>
+
+  <p class="not">Okuma bu telefonda yapılır; fotoğraf hiçbir yere gönderilmez. Türkçe okuyucu ilk kullanımda bir kez iner, sonra internetsiz çalışır. Yazıyı düz ve iyi ışıkta tutarsan daha doğru okur. İlaç bilgisini her zaman kutunun üstünden ve eczacından teyit et. <a href="https://github.com/bar-ailesi/bar-ailesi.github.io/tree/main/okuyucu">Kaynak kod</a></p>
+</div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const VENDOR='../korug/vendor/';
+const ay={fs:30,acik:false,sekme:'oku'};
+try{Object.assign(ay,JSON.parse(localStorage.getItem('okuyucu')||'{}'));}catch(e){}
+const sakla=()=>{try{localStorage.setItem('okuyucu',JSON.stringify(ay));}catch(e){}};
+const uygula=()=>{document.documentElement.style.setProperty('--fs',ay.fs+'px');document.body.classList.toggle('acik',ay.acik);};
+uygula();
+$('buyut').onclick=()=>{ay.fs=Math.min(72,ay.fs+4);uygula();sakla();};
+$('kucult').onclick=()=>{ay.fs=Math.max(18,ay.fs-4);uygula();sakla();};
+$('tema').onclick=()=>{ay.acik=!ay.acik;uygula();sakla();};
+
+let akis=null, iz=null, yetenek={}, dondu=false;
+const kamera=$('kamera'), video=$('video');
+function durum(t,oran){$('durum').textContent=t||'';const b=$('bar');b.classList.toggle('acik',oran!=null);if(oran!=null)b.firstElementChild.style.width=Math.round(oran*100)+'%';}
+
+// ---- Sekmeler ----
+function sekme(s){
+  ay.sekme=s;sakla();
+  $('sOku').setAttribute('aria-selected',s==='oku');$('sBuyutec').setAttribute('aria-selected',s==='buyutec');
+  kamera.classList.toggle('buyutec',s==='buyutec');
+  $('oku').textContent=s==='buyutec'?'📖 Gördüğünü oku':'📖 Oku ve sesli söyle';
+  zoomUygula();
+}
+$('sOku').onclick=()=>sekme('oku');$('sBuyutec').onclick=()=>sekme('buyutec');
+
+// ---- Kamera ----
+async function kameraAc(){
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){durum('Bu tarayıcı kamerayı açamıyor. "Fotoğraftan oku" ile devam edebilirsin.');return false;}
+  try{
+    akis=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1440}},audio:false});
+    video.srcObject=akis;await video.play();
+    iz=akis.getVideoTracks()[0];
+    try{yetenek=iz.getCapabilities?iz.getCapabilities():{};}catch(e){yetenek={};}
+    $('kapali').style.display='none';
+    $('fener').hidden=!yetenek.torch;$('karsit').hidden=false;$('dondur').hidden=false;
+    zoomUygula();durum('');
+    return true;
+  }catch(e){
+    durum(e&&e.name==='NotAllowedError'?'Kamera izni verilmedi. Adres çubuğundaki kilitten kameraya izin ver ya da "Fotoğraftan oku"yu kullan.':'Kamera açılamadı. "Fotoğraftan oku" ile devam edebilirsin.');
+    return false;
+  }
+}
+$('ac').onclick=kameraAc;
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&akis&&iz&&iz.readyState==='ended')kameraAc();});
+
+let fenerAcik=false;
+$('fener').onclick=async()=>{
+  fenerAcik=!fenerAcik;
+  try{await iz.applyConstraints({advanced:[{torch:fenerAcik}]});}catch(e){fenerAcik=false;}
+  $('fener').setAttribute('aria-pressed',fenerAcik);
+};
+let karsitMod=0;
+$('karsit').onclick=()=>{
+  karsitMod=(karsitMod+1)%3;
+  kamera.classList.toggle('karsitlik',karsitMod===1);kamera.classList.toggle('ters',karsitMod===2);
+  $('karsit').setAttribute('aria-pressed',karsitMod>0);$('karsit').textContent=['◑ Karşıtlık','◑ Siyah-beyaz','◑ Ters renk'][karsitMod];
+};
+function zoomUygula(){
+  const z=ay.sekme==='buyutec'?parseFloat($('zoom').value):1;
+  // Kamera kendisi yakınlaştırabiliyorsa onu kullan (daha net), yoksa görüntüyü büyüt
+  if(iz&&yetenek.zoom){
+    const zz=Math.min(yetenek.zoom.max,Math.max(yetenek.zoom.min,z));
+    iz.applyConstraints({advanced:[{zoom:zz}]}).catch(()=>{});
+    video.style.transform='';$('donmus').style.transform='';
+  }else{video.style.transform=z>1?'scale('+z+')':'';$('donmus').style.transform=video.style.transform;}
+}
+$('zoom').oninput=zoomUygula;
+
+function kare(){
+  const c=document.createElement('canvas');
+  const w=video.videoWidth,h=video.videoHeight;if(!w||!h)return null;
+  c.width=w;c.height=h;c.getContext('2d').drawImage(video,0,0,w,h);return c;
+}
+$('dondur').onclick=()=>{
+  dondu=!dondu;
+  if(dondu){const c=kare();if(!c){dondu=false;return;}$('donmus').src=c.toDataURL('image/jpeg',.92);}
+  kamera.classList.toggle('dondu',dondu);$('dondur').setAttribute('aria-pressed',dondu);$('dondur').textContent=dondu?'▶️ Devam':'❄️ Dondur';
+};
+
+// ---- Okuma (bu cihazda) ----
+function yukle(src){return new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=()=>rej(new Error('yuklenemedi'));document.head.appendChild(s);});}
+let isci=null;
+async function okuyucu(){
+  if(isci)return isci;
+  if(!window.Tesseract)await yukle(VENDOR+'tesseract.min.js');
+  const abs=p=>new URL(VENDOR+p,location.href).href;
+  isci=await Tesseract.createWorker('tur',1,{workerPath:abs('worker.min.js'),corePath:abs('core'),langPath:abs('lang'),
+    logger:m=>{if(m.status==='recognizing text')durum('Okunuyor…',0.15+0.85*m.progress);else if(/load|init/.test(m.status||''))durum('Okuyucu hazırlanıyor… (ilk seferde biraz sürer)',0.05);}});
+  return isci;
+}
+// Okumayı kolaylaştırmak için: gri, karşıtlığı artırılmış, uygun boyutta görüntü
+function hazirla(kaynak,w,h,kirp){
+  let sx=0,sy=0,sw=w,sh=h;
+  if(kirp&&kirp>1){sw=w/kirp;sh=h/kirp;sx=(w-sw)/2;sy=(h-sh)/2;}
+  const hedef=Math.min(2400,Math.max(1400,Math.max(sw,sh)));
+  const k=hedef/Math.max(sw,sh);
+  const c=document.createElement('canvas');c.width=Math.round(sw*k);c.height=Math.round(sh*k);
+  const x=c.getContext('2d');x.drawImage(kaynak,sx,sy,sw,sh,0,0,c.width,c.height);
+  const d=x.getImageData(0,0,c.width,c.height),p=d.data;
+  let mn=255,mx=0;
+  for(let i=0;i<p.length;i+=4){const g=(p[i]*.299+p[i+1]*.587+p[i+2]*.114);p[i]=g;if(g<mn)mn=g;if(g>mx)mx=g;}
+  const r=Math.max(1,mx-mn);
+  for(let i=0;i<p.length;i+=4){const g=Math.max(0,Math.min(255,(p[i]-mn)*255/r));p[i]=p[i+1]=p[i+2]=g;}
+  x.putImageData(d,0,0);return c;
+}
+let okuyor=false;
+async function oku(kaynak,w,h,kirp){
+  if(okuyor)return;okuyor=true;
+  try{
+    durum('Görüntü hazırlanıyor…',0.03);
+    const c=hazirla(kaynak,w,h,kirp);
+    const o=await okuyucu();
+    const r=await o.recognize(c);
+    let t=((r&&r.data&&r.data.text)||'').replace(/[ \t]+\n/g,'\n').replace(/\n{3,}/g,'\n\n');
+    // Anlamsız kısa satırları at
+    t=t.split('\n').filter(l=>!l.trim()||/[A-Za-zÇĞİÖŞÜçğıöşü0-9]{2,}/.test(l)).join('\n').replace(/\n{2,}/g,'\n').trim();
+    durum('',null);
+    if(!t){durum('Yazı bulamadım. Biraz daha yaklaş, ışığı artır ya da fener aç, sonra tekrar dene.');return;}
+    goster(t);sesli(t);
+  }catch(e){durum('Okunamadı. İlk kullanımda okuyucunun inmesi için internet gerekir; bağlantını kontrol edip tekrar dene.',null);}
+  finally{okuyor=false;}
+}
+$('oku').onclick=async()=>{
+  if(dondu){const im=$('donmus');await im.decode().catch(()=>{});oku(im,im.naturalWidth,im.naturalHeight,ay.sekme==='buyutec'&&!yetenek.zoom?parseFloat($('zoom').value):1);return;}
+  if(!akis){const ok=await kameraAc();if(!ok)return;await new Promise(r=>setTimeout(r,700));}
+  const c=kare();if(!c){durum('Kamera görüntüsü alınamadı, tekrar dene.');return;}
+  oku(c,c.width,c.height,ay.sekme==='buyutec'&&!yetenek.zoom?parseFloat($('zoom').value):1);
+};
+async function dosyadanOku(f){
+  if(!f)return;
+  try{const b=await createImageBitmap(f);oku(b,b.width,b.height,1);}catch(e){durum('Bu fotoğraf açılamadı.');}
+}
+$('foto').onchange=e=>{const f=e.target.files&&e.target.files[0];e.target.value='';dosyadanOku(f);};
+
+// ---- Önemli bilgiler: tutar, tarih, son ödeme ----
+function onemliBul(t){
+  const n=t.replace(/\s+/g,' '),out=[],gor=new Set();
+  const ekle=(baslik,deger)=>{const k=baslik+deger;if(gor.has(k)||out.length>=6)return;gor.add(k);out.push([baslik,deger]);};
+  const so=n.match(/son\s*[öo]deme(?:\s*tarihi)?\s*[:\-]?\s*(\d{1,2}[.\/-]\d{1,2}[.\/-]\d{2,4})/i);
+  if(so)ekle('Son ödeme',so[1]);
+  const st=n.match(/son\s*kullanma(?:\s*tarihi)?\s*[:\-]?\s*(\d{1,2}[.\/-]\d{1,4}(?:[.\/-]\d{2,4})?)/i);
+  if(st)ekle('Son kullanma',st[1]);
+  const tut=[...n.matchAll(/(?:toplam|ödenecek|odenecek|tutar|borç|borc)[^0-9]{0,25}(\d{1,3}(?:[.\s]\d{3})*(?:,\d{2})?)\s*(?:TL|₺|TRY)?/gi)];
+  tut.slice(0,2).forEach(m=>ekle('Tutar',m[1]+' TL'));
+  if(!tut.length){const m=n.match(/(\d{1,3}(?:[.\s]\d{3})*,\d{2})\s*(?:TL|₺)/i);if(m)ekle('Tutar',m[1]+' TL');}
+  const tarih=n.match(/\b(\d{1,2}[.\/]\d{1,2}[.\/]\d{4})\b/);if(tarih&&!so)ekle('Tarih',tarih[1]);
+  const tel=n.match(/\b(0?\s?8\s?50[\s\d]{8,11}|444\s?\d\s?\d{3}|0?\s?5\d{2}[\s]?\d{3}[\s]?\d{2}[\s]?\d{2})\b/);if(tel)ekle('Telefon',tel[1].replace(/\s+/g,' ').trim());
+  return out;
+}
+function goster(t){
+  const o=onemliBul(t),e=$('onemli');e.innerHTML='';
+  o.forEach(([b,d])=>{const s=document.createElement('span');const sm=document.createElement('small');sm.textContent=b;s.appendChild(sm);s.appendChild(document.createTextNode(d));e.appendChild(s);});
+  $('metin').textContent=t;$('sonuc').classList.add('acik');
+  $('sonuc').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+// ---- Sesli okuma ----
+let konusuyor=false;
+function sesli(t){
+  if(!('speechSynthesis' in window)){durum('Bu telefonda sesli okuma yok; yazıyı ekrandan okuyabilirsin.');return;}
+  try{
+    speechSynthesis.cancel();
+    const u=new SpeechSynthesisUtterance(t.replace(/\n+/g,'. ').slice(0,3000));u.lang='tr-TR';u.rate=.9;
+    const v=(speechSynthesis.getVoices()||[]).find(x=>/^tr/i.test(x.lang));if(v)u.voice=v;
+    u.onstart=()=>{konusuyor=true;$('sesli').textContent='⏹ Durdur';};
+    u.onend=u.onerror=()=>{konusuyor=false;$('sesli').textContent='🔊 Sesli oku';};
+    speechSynthesis.speak(u);
+  }catch(e){}
+}
+$('sesli').onclick=()=>{if(konusuyor){speechSynthesis.cancel();}else sesli($('metin').innerText);};
+$('kopyala').onclick=async()=>{try{await navigator.clipboard.writeText($('metin').innerText);$('kopyala').textContent='Kopyalandı ✓';setTimeout(()=>$('kopyala').textContent='Kopyala',1500);}catch(e){}};
+$('kapat').onclick=()=>{try{speechSynthesis.cancel();}catch(e){}$('sonuc').classList.remove('acik');window.scrollTo({top:0,behavior:'smooth'});};
+
+// ---- Paylaş menüsünden gelen fotoğraf ----
+(async()=>{
+  try{
+    const q=new URLSearchParams(location.search);
+    if(!q.has('paylasim')||!('caches' in window))return;
+    history.replaceState(null,'',location.pathname);
+    const c=await caches.open('okuyucu-paylasim');const r=await c.match('resim');await c.delete('resim');
+    if(r)dosyadanOku(await r.blob());
+  }catch(e){}
+})();
+
+sekme(ay.sekme==='buyutec'?'buyutec':'oku');
+try{if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});}catch(e){}
+window.__okuyucuOku=dosyadanOku;
+}
+</script>
+</body>
+</html>

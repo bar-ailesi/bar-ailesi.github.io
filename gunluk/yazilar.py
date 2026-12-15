@@ -7,6 +7,21 @@ BURA = os.path.dirname(os.path.abspath(__file__))
 
 YAZILAR = [
   {
+    "ad": "okuyucu-yayinda",
+    "tarih": "2026-12-15", "tarih_yazi": "15 Aralık 2026",
+    "baslik": "Okuyucu yayında: sesli okuyan büyüteç",
+    "ozet": "Kamerayı ilaç kutusuna, faturaya ya da tabelaya tut; Okuyucu yazıyı kocaman harflerle göstersin ve sesli okusun. Telefonda, internetsiz.",
+    "govde": """
+<p>Kulkak duyamayanlar için yazıyordu. Bugün kardeşi geldi: <a href="/okuyucu/">Okuyucu</a>, göremeyenler için okuyor.</p>
+<p>İlacın üstündeki küçük yazı, faturadaki son ödeme tarihi, bankadan gelen mektup, sokaktaki tabela… Gözlük yanında değilken ya da görme zayıfladığında bunlar zorlaşıyor. Okuyucu'da kamerayı yazıya tutup <b>Oku ve sesli söyle</b>ye basıyorsun; yazı kocaman harflerle ekrana geliyor ve sesli okunuyor.</p>
+<h2>Önemli olan öne çıkıyor</h2>
+<p>Faturalarda <b>son ödeme tarihi</b> ve <b>tutar</b>, kutularda <b>son kullanma tarihi</b>, yazıdaki <b>telefon numaraları</b> en üstte büyük kutucuklarda gösteriliyor. Uzun bir faturayı baştan sona okumaya gerek kalmıyor.</p>
+<h2>Büyüteç</h2>
+<p><b>🔍 Büyüteç</b> sekmesinde kamera büyüteç oluyor: yakınlaştırıyorsun, <b>fener</b> açıyorsun, yazıyı siyah-beyaz ya da ters renk yapıyorsun, görüntüyü <b>dondurup</b> rahatça okuyorsun.</p>
+<p>Okuma telefonda yapılıyor; fotoğraf hiçbir yere gönderilmiyor. Türkçe okuyucu ilk kullanımda bir kez iniyor, sonra internetsiz çalışıyor. İlaç bilgisini her zaman kutunun üstünden ve eczacından teyit etmeyi unutma.</p>
+"""
+  },
+  {
     "ad": "kulkak-sesli-mesaj",
     "tarih": "2026-12-15", "tarih_yazi": "15 Aralık 2026",
     "baslik": "Kulkak artık sesli mesajları da yazıya çeviriyor",
