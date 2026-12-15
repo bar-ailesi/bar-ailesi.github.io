@@ -7,6 +7,21 @@ BURA = os.path.dirname(os.path.abspath(__file__))
 
 YAZILAR = [
   {
+    "ad": "kulkak-yayinda",
+    "tarih": "2026-12-15", "tarih_yazi": "15 Aralık 2026",
+    "baslik": "Kulkak yayında: işitme engelliler için canlı altyazı",
+    "ozet": "Bar Ailesi'nin yeni aracı Kulkak, konuşulanı telefon ekranına büyük harflerle yazıyor; cevabını yazıp karşındakine gösterebiliyor, sesli okutabiliyorsun.",
+    "govde": """
+<p>Bar Ailesi'ne yeni bir araç katıldı: <a href="/kulkak/">Kulkak</a>. Adı Eski Türkçede <b>kulak</b> demek. İşi de bu: duyamadığın yerde senin kulağın olmak.</p>
+<p>Doktor sonuçları anlatırken, bankada memur bir şey sorarken, aile sofrasında herkes aynı anda konuşurken… İşitme engelliler ve az duyanlar için bunlar her gün yaşanan zorluklar. Kulkak'ta <b>Dinlemeye başla</b> diyorsun, telefonu konuşan kişiye doğru tutuyorsun; söylenenler ekrana büyük harflerle akıyor.</p>
+<h2>Konuşma iki yönlü</h2>
+<p>Cevap vermek için alttaki kutuya yazıyorsun. Yazdığın, karşındakine tam ekran büyük harflerle gösteriliyor ve aynı anda sesli okunuyor. Yazıyı büyütüp küçültebilir, açık ya da koyu ekran seçebilirsin; dinlerken ekran kararmıyor. İstersen konuşmanın dökümünü saatleriyle kaydedebilirsin.</p>
+<h2>Bilmen gerekenler</h2>
+<p>Kulkak'ın kendi sunucusu yok, konuşmaları saklamıyor. Konuşmayı yazıya çevirme işini telefonunun tarayıcısı yapıyor; Chrome'da bu genelde Google'ın hizmetiyle oluyor, bu yüzden dinlerken internet gerekiyor. Gürültülü ortamlarda hata yapabilir. Android'de Chrome, iPhone'da Safari ile en iyi sonucu verir.</p>
+<p>Kulkak'ı kullanan biri olarak eksik gördüğün bir şey varsa <a href="https://github.com/bar-ailesi/bar-ailesi.github.io/issues/new?title=Kulkak%3A%20">buradan yaz</a>. Bar okuyacak.</p>
+"""
+  },
+  {
     "ad": "korug-2",
     "tarih": "2026-12-15", "tarih_yazi": "15 Aralık 2026",
     "baslik": "Körüg 2.0: ekran görüntüsü, QR kod ve aileme uyar kartı",
