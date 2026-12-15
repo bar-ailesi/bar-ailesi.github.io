@@ -67,6 +67,7 @@ footer a{color:var(--cyan)}
   <button role="tab" data-lab="yildiz" aria-selected="false">⭐ Yıldızın yaşamı</button>
   <button role="tab" data-lab="mercek" aria-selected="false">🕳️ Işığı büken kütle</button>
   <button role="tab" data-lab="hubble" aria-selected="false">🌌 Genişleyen evren</button>
+  <button role="tab" data-lab="avci" aria-selected="false">🔭 Gezegen avcısı</button>
 </nav>
 
 <main>
@@ -160,6 +161,37 @@ footer a{color:var(--cyan)}
     </div>
   </div>
 </section>
+
+<!-- 5. GEZEGEN AVCISI -->
+<section class="lab" id="lab-avci">
+  <div>
+    <div class="sahne" style="aspect-ratio:16/10"><canvas id="cAvci"></canvas><div class="ust"><span id="aUst">Bir yıldız seç</span><span id="aSay"></span></div></div>
+    <div class="sahne" style="aspect-ratio:16/8;margin-top:12px"><canvas id="cKatla"></canvas><div class="ust"><span id="kaUst">Katlanmış ışık eğrisi: Bar aradıktan sonra görünür</span><span></span></div></div>
+  </div>
+  <div class="panel">
+    <h2>Gezegen avcısı</h2>
+    <p class="giris">Bunlar NASA'nın TESS uydusunun gerçek ölçümleri. Bir gezegen yıldızının önünden geçerken yıldızın ışığı biraz azalır. Grafikteki düşüşleri bul, üstlerine dokunarak işaretle; sonra Bar'ın bulduklarıyla karşılaştır.</p>
+    <div class="kontrol">
+      <div class="hazir" id="aHedef"></div>
+      <p class="not" id="aYildiz" style="margin:8px 0 0"></p>
+    </div>
+    <div class="r" style="margin-bottom:12px"><button id="aBar" disabled>🤖 Bar da arasın</button><button id="aSil">İşaretleri sil</button><button id="aHam" aria-pressed="false">Ham veri</button></div>
+    <div class="olcum">
+      <div><small>Senin işaretlerin</small><b id="aSen">0</b></div>
+      <div><small>Bar'ın bulduğu dönem</small><b id="aP">—</b></div>
+      <div><small>Işıktaki azalma</small><b id="aD">—</b></div>
+      <div><small>Gezegenin büyüklüğü</small><b id="aR">—</b></div>
+    </div>
+    <div class="bilgi" id="aSonuc"><p>Önce bir yıldız seç. Veri NASA'nın arşivinden bir kez indirilir (yaklaşık 2 MB), sonra telefonda saklanır.</p></div>
+    <div class="bilgi">
+      <p><b>Geçiş yöntemi:</b> Gezegen yıldızın önünden geçerken yıldızın yüzeyinin bir kısmını örter. Işıktaki azalma, gezegenle yıldızın yüzey alanlarının oranıdır:</p>
+      <div class="formul">derinlik ≈ (R<sub>gezegen</sub> / R<sub>yıldız</sub>)²</div>
+      <p>Düşüşler arasındaki süre gezegenin bir yılıdır (dolanma süresi). Bilinen ötegezegenlerin çoğu bu yöntemle bulundu.</p>
+      <p><b>Bar nasıl arıyor?</b> Yıldızın kendi yavaş dalgalanmalarını düzeltir, sonra binlerce olası dönemi tek tek dener; her dönemde ışık eğrisini üst üste katlayıp en derin ve en düzenli "kutu" biçimli düşüşü arar (Kutu Biçimli En Küçük Kareler, BLS).</p>
+    </div>
+    <p class="not">Veri: NASA TESS, Sektör 1 (Temmuz–Ağustos 2018), 2 dakikalık ölçümler 10 dakikalık ortalamalara indirilmiştir. MAST arşivi (Space Telescope Science Institute).</p>
+  </div>
+</section>
 </main>
 <footer>MUL, Bar Ailesi'nin ücretsiz ve açık kaynak gök laboratuvarıdır. Derste, okulda, evde serbestçe kullanılabilir. Bir hata görürsen <a href="https://github.com/bar-ailesi/bar-ailesi.github.io/issues/new?title=MUL%3A%20">buradan yaz</a> · <a href="https://github.com/bar-ailesi/bar-ailesi.github.io/tree/main/mul">Kaynak kod</a> · Gökyüzünü telefonla görmek için <a href="../gok/">Gök Tengri</a></footer>
 
@@ -179,7 +211,7 @@ $('tamBtn').onclick=()=>{const d=document.documentElement;if(document.fullscreen
 document.addEventListener('fullscreenchange',()=>{document.body.classList.toggle('tam',!!document.fullscreenElement);setTimeout(boyutla,50);});
 
 function hazirla(id){const c=$(id),x=c.getContext('2d');return {c,x,w:0,h:0};}
-const T={kepler:hazirla('cKepler'),yildiz:hazirla('cYildiz'),mercek:hazirla('cMercek'),hubble:hazirla('cHubble'),grafik:hazirla('cGrafik')};
+const T={kepler:hazirla('cKepler'),yildiz:hazirla('cYildiz'),mercek:hazirla('cMercek'),hubble:hazirla('cHubble'),grafik:hazirla('cGrafik'),avci:hazirla('cAvci'),katla:hazirla('cKatla')};
 function boyutla(){const d=Math.min(2,devicePixelRatio||1);for(const k in T){const t=T[k],r=t.c.getBoundingClientRect();if(!r.width)continue;t.w=r.width;t.h=r.height;t.c.width=r.width*d;t.c.height=r.height*d;t.x.setTransform(d,0,0,d,0,0);}mercekTampon=null;}
 addEventListener('resize',boyutla);
 
@@ -388,14 +420,144 @@ function hCiz(dt){
   g.fillStyle='#f2c14e';g.textAlign='left';g.fillText('eğim = H₀ = '+hb.H0,p+8,24);
 }
 
+
+// ===================== 5. GEZEGEN AVCISI (gerçek TESS verisi) =====================
+const HEDEF=[
+  {id:'wasp126',ad:'WASP-126',zor:'Kolay',tic:'25155310',yol:'0000/0000/2515/5310',gez:'WASP-126 b',bilP:3.2888,bilR:'0,96 Jüpiter yarıçapı',not:'Güneş benzeri bir yıldızın çevresinde dönen sıcak bir gaz devi.'},
+  {id:'lhs3844',ad:'LHS 3844',zor:'Orta',tic:'410153553',yol:'0000/0004/1015/3553',gez:'LHS 3844 b',bilP:0.46293,bilR:'1,3 Dünya yarıçapı',not:'Küçük, soğuk bir kırmızı cücenin çevresinde 11 saatte bir dönen kayalık bir gezegen.'},
+  {id:'pimen',ad:'Pi Mensae',zor:'Zor',tic:'261136679',yol:'0000/0002/6113/6679',gez:'Pi Mensae c',bilP:6.268,bilR:'2,0 Dünya yarıçapı',not:'TESS\'in bulduğu ilk gezegen. Düşüş çok sığdır; çıplak gözle bulmak zordur.'}];
+const av={h:null,veri:null,isaret:[],bls:null,ham:false,yukleniyor:false};
+HEDEF.forEach(h=>{const b=document.createElement('button');b.innerHTML=h.ad+' <small style="color:var(--mu)">· '+h.zor+'</small>';b.onclick=()=>aSec(h,b);$('aHedef').appendChild(b);});
+const kartlar=()=>$('aHedef').querySelectorAll('button');
+function fitsOku(buf){
+  const td=new TextDecoder('ascii');
+  const hdr=off=>{const h={};let p=off;for(;;){const blk=td.decode(new Uint8Array(buf,p,2880));p+=2880;let end=false;for(let i=0;i<36;i++){const c=blk.slice(i*80,i*80+80),k=c.slice(0,8).trim();if(k==='END'){end=true;break;}if(c[8]==='='){let v=c.slice(10).split('/')[0].trim();v=v.startsWith("'")?v.replace(/'/g,'').trim():Number(v);h[k]=v;}}if(end)break;}return {h,p};};
+  const a=hdr(0),b=hdr(a.p),h=b.h,sz={D:8,E:4,J:4,I:2,B:1,L:1,K:8,A:1};let off=0;const col={};
+  for(let i=1;i<=h.TFIELDS;i++){const m=String(h['TFORM'+i]).match(/^(\d*)([A-Z])/);col[h['TTYPE'+i]]={off};off+=(m[1]?+m[1]:1)*sz[m[2]];}
+  const dv=new DataView(buf,b.p),t=[],f=[];
+  for(let i=0;i<h.NAXIS2;i++){const o=i*h.NAXIS1,T=dv.getFloat64(o+col.TIME.off),F=dv.getFloat32(o+col.PDCSAP_FLUX.off),Q=dv.getInt32(o+col.QUALITY.off);if(Q===0&&isFinite(T)&&isFinite(F)){t.push(T);f.push(F);}}
+  const s=[...f].sort((x,y)=>x-y),med=s[s.length>>1];
+  const bw=10/1440,bt=[],bf=[];let k0=Math.floor(t[0]/bw),st=0,sf=0,n=0;
+  for(let i=0;i<t.length;i++){const k=Math.floor(t[i]/bw);if(k!==k0&&n){bt.push(st/n);bf.push(sf/n);st=sf=n=0;k0=k;}st+=t[i];sf+=f[i]/med;n++;}
+  if(n){bt.push(st/n);bf.push(sf/n);}
+  return {t:bt,f:bf,ham:bf.slice(),teff:a.h.TEFF,rad:a.h.RADIUS,tmag:a.h.TESSMAG};
+}
+// Yıldızın yavaş değişimini çıkar: 0,75 günlük kayan ortanca
+function duzelt(t,f){const out=new Array(f.length);let j0=0,j1=0;const W=0.375;
+  for(let i=0;i<t.length;i++){while(t[j0]<t[i]-W)j0++;while(j1<t.length&&t[j1]<=t[i]+W)j1++;const w=f.slice(j0,j1).sort((a,b)=>a-b);out[i]=f[i]/w[w.length>>1];}return out;}
+async function aSec(h,btn){
+  if(av.yukleniyor)return;av.h=h;av.isaret=[];av.bls=null;av.veri=null;kartlar().forEach(b=>b.style.borderColor=b===btn?'var(--acc)':'');
+  $('aBar').disabled=true;$('aP').textContent=$('aD').textContent=$('aR').textContent='—';$('aSen').textContent='0';
+  $('aYildiz').textContent=h.not;$('aUst').textContent=h.ad+' · TIC '+h.tic;
+  $('aSonuc').innerHTML='<p>NASA arşivinden veri indiriliyor…</p>';av.yukleniyor=true;
+  try{
+    const url='https://archive.stsci.edu/missions/tess/tid/s0001/'+h.yol+'/tess2018206045859-s0001-'+h.tic.padStart(16,'0')+'-0120-s_lc.fits';
+    const r=await fetch(url);if(!r.ok)throw new Error('HTTP '+r.status);
+    const v=fitsOku(await r.arrayBuffer());v.f=duzelt(v.t,v.ham);av.veri=v;
+    $('aYildiz').textContent=h.not+' Yıldızın yarıçapı '+sayi(v.rad,2)+' Güneş, yüzey sıcaklığı '+sayi(Math.round(v.teff),0)+' K.';
+    $('aSonuc').innerHTML='<p>'+sayi(v.t.length,0)+' ölçüm, '+sayi(v.t[v.t.length-1]-v.t[0],1)+' gün. Grafikte aşağı doğru inen kısa düşüşleri ara ve her birinin üstüne dokun. Hazır olunca <b>Bar da arasın</b>.</p>';
+    $('aBar').disabled=false;
+  }catch(e){$('aSonuc').innerHTML='<p>Veri indirilemedi. İlk açılışta internet gerekir; bağlantını kontrol edip yıldıza tekrar dokun.</p>';}
+  av.yukleniyor=false;aSon='';
+}
+$('aSil').onclick=()=>{av.isaret=[];$('aSen').textContent='0';aSon='';};
+$('aHam').onclick=()=>{av.ham=!av.ham;$('aHam').setAttribute('aria-pressed',av.ham);$('aHam').textContent=av.ham?'Düzeltilmiş veri':'Ham veri';aSon='';};
+let aCer=null;
+T.avci.c.addEventListener('pointerdown',e=>{if(!av.veri||!aCer)return;const r=T.avci.c.getBoundingClientRect();const x=e.clientX-r.left;
+  const t=aCer.t0+(x-aCer.p)/(aCer.w)*(aCer.t1-aCer.t0);if(t<aCer.t0||t>aCer.t1)return;
+  const yakin=av.isaret.findIndex(s=>Math.abs(s-t)<0.25);if(yakin>=0)av.isaret.splice(yakin,1);else av.isaret.push(t);
+  $('aSen').textContent=av.isaret.length;aSon='';if(av.bls)karsilastir();});
+// ---- BLS: kutu biçimli düşüş arama ----
+function bls(t,f){
+  const n=t.length,t0=t[0],span=t[n-1]-t0;let m=0;for(const x of f)m+=x;m/=n;
+  const y=f.map(x=>x-m),NB=300;let en={s:-1};const sonuclar=[];
+  const pMin=0.3,pMax=Math.min(14,span/2.2),NP=4000;
+  for(let k=0;k<NP;k++){
+    const P=pMin*Math.pow(pMax/pMin,k/(NP-1));const sy=new Float64Array(NB),sn=new Float64Array(NB);
+    for(let i=0;i<n;i++){const b=Math.floor(((t[i]-t0)/P%1)*NB);sy[b]+=y[i];sn[b]++;}
+    // 20 dakika ile 10 saat arası süren geçişler; kayan toplamlarla hızlı arama
+    const qMin=Math.max(1,Math.ceil(0.014/P*NB)),qMax=Math.max(qMin+1,Math.min(Math.round(0.15*NB),Math.ceil(0.42/P*NB)));
+    const cy=new Float64Array(2*NB+1),cn=new Float64Array(2*NB+1);
+    for(let i=0;i<2*NB;i++){cy[i+1]=cy[i]+sy[i%NB];cn[i+1]=cn[i]+sn[i%NB];}
+    let best=-1,bi=0,bq=0;
+    for(let q=qMin;q<=qMax;q++)for(let i=0;i<NB;i++){const s=cy[i+q]-cy[i],c=cn[i+q]-cn[i];
+      if(c<3||c>n-3||s>=0)continue;const v=s*s/(c*(1-c/n));if(v>best){best=v;bi=i;bq=q;}}
+    sonuclar.push(best);if(best>en.s)en={s:best,P,bi,bq,NB};
+  }
+  // Güç tayfının ortalamasına göre belirginlik (SDE)
+  const ort=sonuclar.reduce((a,b)=>a+b,0)/NP,sd=Math.sqrt(sonuclar.reduce((a,b)=>a+(b-ort)**2,0)/NP);
+  en.sde=(en.s-ort)/sd;
+  const ic=en.P;const w=en.bq/en.NB*ic;const faz=(en.bi/en.NB)*ic;
+  const ortaT=t0+faz+w/2;
+  // derinlik ve süre
+  let s=0,c=0,a=0,bb=0;for(let i=0;i<n;i++){let ph=((t[i]-ortaT)/ic)%1;if(ph<0)ph+=1;if(ph>0.5)ph-=1;if(Math.abs(ph*ic)<w/2){s+=f[i];c++;}else{a+=f[i];bb++;}}
+  return {P:ic,Tc:ortaT,sure:w,derin:Math.max(0,(a/bb)-(s/c)),sde:en.sde};
+}
+function karsilastir(){
+  const b=av.bls,h=av.h,v=av.veri;const t0=v.t[0],t1=v.t[v.t.length-1];
+  const gecis=[];for(let k=Math.ceil((t0-b.Tc)/b.P);b.Tc+k*b.P<=t1;k++)gecis.push(b.Tc+k*b.P);
+  // veride boşluğa denk gelenleri say ama ayrı göster
+  const varMi=tc=>v.t.some(x=>Math.abs(x-tc)<b.sure/2);
+  const gercek=gecis.filter(varMi);
+  const dogru=gercek.filter(tc=>av.isaret.some(s=>Math.abs(s-tc)<Math.max(0.2,b.sure))).length;
+  const yanlis=av.isaret.filter(s=>!gercek.some(tc=>Math.abs(s-tc)<Math.max(0.2,b.sure))).length;
+  av.gecis=gercek;
+  const rStar=v.rad||1,k=Math.sqrt(b.derin),rpDunya=k*rStar*109.1,rpJup=k*rStar*9.73;
+  $('aP').textContent=b.P<1?sayi(b.P*24,1)+' saat':sayi(b.P,2)+' gün';
+  $('aD').textContent=b.derin>=0.001?'%'+sayi(b.derin*100,2):sayi(b.derin*1e6,0)+' ppm';
+  $('aR').textContent=rpDunya>15?sayi(rpJup,2)+' Jüpiter':sayi(rpDunya,1)+' Dünya';
+  const fark=Math.abs(b.P-h.bilP)/h.bilP;
+  let html='<p><b>Bar '+gercek.length+' geçiş buldu.</b> ';
+  html+=av.isaret.length?('Sen bunların <b>'+dogru+'</b> tanesini doğru işaretledin'+(yanlis?', '+yanlis+' işaretin bir geçişe denk gelmedi':'')+'. '+(dogru===gercek.length&&!yanlis?'Mükemmel, gerçek bir gezegen avcısısın! 🎉':''):'İşaret koymadın; istersen grafikteki düşüşlere dokunup tekrar dene.');
+  html+='</p><p>Bulunan dönem <b>'+(b.P<1?sayi(b.P*24,2)+' saat':sayi(b.P,3)+' gün')+'</b>; bilimsel yayınlardaki değer <b>'+(h.bilP<1?sayi(h.bilP*24,2)+' saat':sayi(h.bilP,3)+' gün')+'</b>'+(fark<0.01?' ✓ aynı!':fark<0.05?' (çok yakın)':' (farklı: bu sefer Bar yanılmış olabilir)')+'.</p>';
+  html+='<p>Işık %'+sayi(b.derin*100,3)+' azalıyor. Yıldızın yarıçapı '+sayi(rStar,2)+' Güneş olduğuna göre gezegenin yarıçapı yaklaşık <b>'+(rpDunya>15?sayi(rpJup,2)+' Jüpiter':sayi(rpDunya,1)+' Dünya')+'</b>. Yayınlanmış değer: '+h.bilR+'. Bu gezegen: <b>'+h.gez+'</b>.</p>';
+  if(b.sde<6)html+='<p class="not">Sinyal zayıf (belirginlik '+sayi(b.sde,1)+'). Gökbilimciler böyle bir adayı ancak başka ölçümlerle doğrulayınca gezegen sayar.</p>';
+  $('aSonuc').innerHTML=html;aSon='';
+}
+$('aBar').onclick=()=>{if(!av.veri)return;$('aBar').disabled=true;$('aSonuc').innerHTML='<p>🤖 Bar binlerce olası dönemi deniyor…</p>';
+  setTimeout(()=>{av.bls=bls(av.veri.t,av.veri.f);karsilastir();$('aBar').disabled=false;},30);};
+let aSon='';
+function aCiz(){
+  const A=T.avci,K=T.katla;if(!A.w)return;const key=[A.w,K.w,av.h&&av.h.id,!!av.veri,av.isaret.length,!!av.bls,av.ham].join();if(key===aSon)return;aSon=key;
+  const x=A.x,w=A.w,h=A.h,p=44;x.fillStyle='#03040b';x.fillRect(0,0,w,h);
+  if(!av.veri){x.fillStyle='#99a2c4';x.font='15px system-ui';x.textAlign='center';x.fillText(av.yukleniyor?'NASA arşivinden indiriliyor…':'Sağdan bir yıldız seç',w/2,h/2);K.x.fillStyle='#03040b';K.x.fillRect(0,0,K.w,K.h);return;}
+  const v=av.veri,f=av.ham?v.ham:v.f,t0=v.t[0],t1=v.t[v.t.length-1];
+  const s=[...f].sort((a,b)=>a-b),lo=s[Math.floor(s.length*0.002)],hi=s[Math.floor(s.length*0.998)],pad=(hi-lo)*0.08;
+  const y0=lo-pad,y1=hi+pad,X=t=>p+(t-t0)/(t1-t0)*(w-p-10),Y=f=>30+(1-(f-y0)/(y1-y0))*(h-30-28);
+  aCer={t0,t1,p,w:w-p-10};
+  x.strokeStyle='#232a4a';x.strokeRect(p,30,w-p-10,h-58);
+  x.fillStyle='#99a2c4';x.font='11px system-ui';x.textAlign='center';for(let d=0;d<=t1-t0;d+=5)x.fillText(d+'. gün',X(t0+d),h-10);
+  x.textAlign='right';[y1-pad,(y0+y1)/2,y0+pad].forEach(q=>x.fillText(((q-1)*100).toFixed(q-1<-0.005||q-1>0.005?1:2)+'%',p-4,Y(q)+4));
+  // Bar'ın geçişleri
+  if(av.bls&&av.gecis)av.gecis.forEach(tc=>{x.fillStyle='rgba(242,193,78,.16)';x.fillRect(X(tc-av.bls.sure/2),30,Math.max(2,X(tc+av.bls.sure/2)-X(tc-av.bls.sure/2)),h-58);});
+  x.fillStyle='#c4d4ff';for(let i=0;i<v.t.length;i++)x.fillRect(X(v.t[i])-0.6,Y(f[i])-0.6,1.4,1.4);
+  // kullanıcının işaretleri
+  av.isaret.forEach(tm=>{x.strokeStyle='#6fd3ff';x.lineWidth=2;x.beginPath();x.moveTo(X(tm),32);x.lineTo(X(tm),h-30);x.stroke();x.fillStyle='#6fd3ff';x.beginPath();x.moveTo(X(tm)-6,30);x.lineTo(X(tm)+6,30);x.lineTo(X(tm),40);x.fill();});
+  $('aSay').textContent=av.bls?'Sarı: Bar\'ın bulduğu geçişler · Mavi: senin işaretlerin':'Düşüşe dokun: işaretle';
+  // katlanmış eğri
+  const kx=K.x,kw=K.w,kh=K.h;kx.fillStyle='#03040b';kx.fillRect(0,0,kw,kh);if(!av.bls)return;
+  const b=av.bls,ph=[],pf=[];const pen=Math.min(0.5,Math.max(b.sure*3/b.P,0.12));
+  for(let i=0;i<v.t.length;i++){let q=((v.t[i]-b.Tc)/b.P)%1;if(q<0)q+=1;if(q>0.5)q-=1;if(Math.abs(q)<=pen){ph.push(q*b.P*24);pf.push(v.f[i]);}}
+  const ss=[...pf].sort((a,c)=>a-c),klo=Math.min(1-b.derin*1.6,ss[Math.floor(ss.length*0.005)]),khi=ss[Math.floor(ss.length*0.995)];
+  const KX=q=>40+(q+pen*b.P*24)/(2*pen*b.P*24)*(kw-50),KY=f=>24+(1-(f-klo)/(khi-klo))*(kh-48);
+  kx.fillStyle='rgba(196,212,255,.55)';for(let i=0;i<ph.length;i++)kx.fillRect(KX(ph[i])-0.8,KY(pf[i])-0.8,1.6,1.6);
+  // ortalama (ikili kutular)
+  const NB=60,sb=new Float64Array(NB),nb=new Float64Array(NB);ph.forEach((q,i)=>{const k=Math.min(NB-1,Math.floor((q/(pen*b.P*24)+1)/2*NB));sb[k]+=pf[i];nb[k]++;});
+  kx.fillStyle='#ff7a6b';for(let k=0;k<NB;k++)if(nb[k]){const q=((k+0.5)/NB*2-1)*pen*b.P*24;kx.beginPath();kx.arc(KX(q),KY(sb[k]/nb[k]),2.6,0,7);kx.fill();}
+  // kutu modeli
+  kx.strokeStyle='#f2c14e';kx.lineWidth=2;const yd=KY(1),yb=KY(1-b.derin),hs=b.sure*24/2;kx.beginPath();kx.moveTo(KX(-pen*b.P*24),yd);kx.lineTo(KX(-hs),yd);kx.lineTo(KX(-hs),yb);kx.lineTo(KX(hs),yb);kx.lineTo(KX(hs),yd);kx.lineTo(KX(pen*b.P*24),yd);kx.stroke();
+  kx.fillStyle='#99a2c4';kx.font='11px system-ui';kx.textAlign='center';kx.fillText('Geçişin ortasından uzaklık (saat)',kw/2,kh-6);
+  $('kaUst').textContent='Bütün geçişler üst üste katlandı · geçiş süresi ≈ '+sayi(b.sure*24,1)+' saat';
+}
+
 // ---- Döngü ----
 let onceki=performance.now();
 function dongu(t){const dt=Math.min(60,t-onceki);onceki=t;
-  if(aktif==='yorunge')kCiz(dt);else if(aktif==='yildiz')yCiz(dt);else if(aktif==='mercek')mCiz();else hCiz(dt);
+  if(aktif==='yorunge')kCiz(dt);else if(aktif==='yildiz')yCiz(dt);else if(aktif==='mercek')mCiz();else if(aktif==='avci')aCiz();else hCiz(dt);
   requestAnimationFrame(dongu);}
 boyutla();requestAnimationFrame(dongu);
 try{if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});}catch(e){}
-window.__mul={k,y,m,hb,msNokta,sonu};
+window.__mul={k,y,m,hb,msNokta,sonu,av,bls,aSec,HEDEF};
 }
 </script>
 <script src="../yardimci/geri.js"></script>
