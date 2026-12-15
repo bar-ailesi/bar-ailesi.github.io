@@ -7,6 +7,21 @@ BURA = os.path.dirname(os.path.abspath(__file__))
 
 YAZILAR = [
   {
+    "ad": "gezegen-mi-cift-yildiz-mi",
+    "tarih": "2026-12-15", "tarih_yazi": "15 Aralık 2026",
+    "baslik": "Gezegen mi, çift yıldız mı? Bar artık kandırılmıyor",
+    "ozet": "Gezegen avcısına gezegeni olmayan bir yıldız ve gerçek bir tuzak eklendi. Bar her sinyali gökbilimcilerin kullandığı üç testten geçiriyor.",
+    "govde": """
+<p>Gezegen avlamanın en zor yanı düşüşü bulmak değil, <b>düşüşün gerçekten bir gezegenden gelip gelmediğini</b> anlamak. TESS'in duyurduğu gezegen adaylarının önemli bir kısmı sonradan başka bir şey çıkıyor; en sık rastlanan sahtekâr da birbirinin önünden geçen iki yıldız, yani <b>örten çift yıldız</b>.</p>
+<h2>İki yeni yıldız</h2>
+<p><b>TIC 99738392:</b> sakin bir kırmızı cüce. TESS'in aday listesinde yok, bilinen bir gezegeni yok. Bar binlerce dönemi deniyor ama rastgele dalgalanmalardan ayırt edilebilecek bir sinyal bulamıyor ve bunu açıkça söylüyor. Çoğu yıldız böyledir.</p>
+<p><b>TOI-184:</b> TESS ekibinin bir zamanlar gezegen adayı olarak duyurduğu bir yıldız. Işık her 4,82 günde bir %2 azalıyor; ilk bakışta tam bir gaz devi. Ama Bar iki düşüşün tam ortasında ikinci, çok sığ bir tutulma buluyor. Bir gezegenin kendi ışığı olmadığı için böyle bir iz bırakamaz. Sonuç: çift yıldız. Gerçekte de sonraki gözlemler aynı sonuca vardı ve aday listeden çıkarıldı.</p>
+<h2>Üç test</h2>
+<p>Bar her sinyal için şunlara bakıyor: tek ve çift sıradaki düşüşler aynı derinlikte mi (değilse iki farklı yıldız sırayla örtüyor olabilir), iki düşüşün ortasında ikinci bir tutulma var mı, hesaplanan cisim gezegen olamayacak kadar büyük mü. Üç gerçek gezegen (WASP-126 b, LHS 3844 b, Pi Mensae c) üç testi de geçiyor; tuzak ise yakalanıyor.</p>
+<p><a href="/mul/#avci">Gezegen avcısını aç</a>, önce kendin karar ver, sonra Bar'a sor.</p>
+"""
+  },
+  {
     "ad": "gezegen-avcisi",
     "tarih": "2026-12-15", "tarih_yazi": "15 Aralık 2026",
     "baslik": "Gezegen avcısı: NASA'nın gerçek verisinde gezegen ara",

@@ -13,7 +13,7 @@ Adres: https://bar-ailesi.github.io/mul/
 3. **🕳️ Işığı büken kütle (kütleçekimsel mercek):** Nokta kütle mercek denklemi β = θ − θ_E²/θ ile her piksel gerçekten hesaplanır; merceği sürükle, Einstein halkasını ve çift görüntüyü gör. Arka plan: gökada, yıldız alanı ya da ızgara.
 4. **🌌 Genişleyen evren (Hubble yasası):** Gökadalar arasındaki uzay büyür; herhangi bir gökadadan bakınca diğerleri ondan uzaklaşır. Canlı v–d grafiği, H₀ ayarı ve 1/H₀ ile kaba evren yaşı.
 
-5. **🔭 Gezegen avcısı (gerçek NASA TESS verisi):** WASP-126, LHS 3844 ve Pi Mensae yıldızlarının TESS 1. sektör ışık eğrileri doğrudan NASA'nın MAST arşivinden (archive.stsci.edu) indirilir ve telefonda saklanır. Düşüşleri sen işaretlersin; Bar da yıldızın yavaş değişimini çıkarıp Kutu Biçimli En Küçük Kareler (BLS) yöntemiyle binlerce dönemi dener, geçişleri bulur, eğriyi katlar ve gezegenin yarıçapını hesaplar. Bulduğu dönemler yayımlanmış değerlerle karşılaştırılır (üçünde de birebir: 3,289 gün, 11,1 saat, 6,268 gün).
+5. **🔭 Gezegen avcısı (gerçek NASA TESS verisi):** WASP-126, LHS 3844 ve Pi Mensae yıldızlarının TESS 1. sektör ışık eğrileri doğrudan NASA'nın MAST arşivinden (archive.stsci.edu) indirilir ve telefonda saklanır. Düşüşleri sen işaretlersin; Bar da yıldızın yavaş değişimini çıkarıp Kutu Biçimli En Küçük Kareler (BLS) yöntemiyle binlerce dönemi dener, geçişleri bulur, eğriyi katlar ve gezegenin yarıçapını hesaplar. Bulduğu dönemler yayımlanmış değerlerle karşılaştırılır (üçünde de birebir: 3,289 gün, 11,1 saat, 6,268 gün). Bilinen gezegeni olmayan bir yıldız (TIC 99738392) ve bir çift yıldız tuzağı (TOI-184) da var. Bar her sinyali üç testten geçirir: tek ve çift sıradaki düşüşlerin derinliği aynı mı, iki düşüşün ortasında ikinci bir tutulma var mı, cisim gezegen olamayacak kadar büyük mü. Sinyal belirginliği (SDE) 8'in altındaysa "gezegen bulunamadı" der.
 
 ## Doğruluk
 
@@ -21,7 +21,7 @@ Bağıntılar ders kitabı yaklaşımlarıdır ve sayfada açıkça belirtilmiş
 
 ## Yol haritası
 
-- Gezegen avcısına daha çok yıldız ve sektör; bilinen gezegeni olmayan ve çift yıldız (tuzak) örnekleri
+- Gezegen avcısına daha çok yıldız ve sektör
 - Gök Tengri'ye astrofizik katmanı (yıldızların uzaklığı, türü, yaşı)
 - Türkçe astrofizik bülteni
 
