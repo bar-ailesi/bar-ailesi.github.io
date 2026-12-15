@@ -27,12 +27,21 @@
     }
   ],
   "share_target": {
-    "action": "./",
-    "method": "GET",
+    "action": "./paylas",
+    "method": "POST",
+    "enctype": "multipart/form-data",
     "params": {
       "title": "title",
       "text": "text",
-      "url": "url"
+      "url": "url",
+      "files": [
+        {
+          "name": "resim",
+          "accept": [
+            "image/*"
+          ]
+        }
+      ]
     }
   }
 }

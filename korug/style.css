@@ -42,3 +42,21 @@ ol{padding-left:20px;margin:6px 0}
 ol li{margin:6px 0}
 .note{color:var(--mu);font-size:13px;margin-top:22px;border-top:1px solid var(--line);padding-top:14px}
 footer{color:#6c7586;font-size:12px;text-align:center;margin-top:24px}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;font:inherit;border-radius:12px;padding:12px 16px;cursor:pointer}
+.arac .btn,.arac button{flex:1;min-width:150px}
+#ocr{margin-top:10px}
+#ocr .bar2{height:6px;background:#0006;border-radius:99px;overflow:hidden;margin-top:8px}
+#ocr .bar2 i{display:block;height:100%;width:0;background:var(--acc);transition:width .3s}
+.sonra{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.sonra button{flex:1;min-width:150px}
+.uyar{background:#e5484d;color:#fff;font-weight:700}
+#kart img{width:100%;border-radius:14px;border:1px solid var(--line);margin-top:12px;display:block}
+#kart .row a{color:var(--acc)}
+#big[aria-pressed="true"]{border-color:var(--acc);color:var(--acc)}
+body.buyuk{font-size:20px}
+body.buyuk textarea{font-size:20px;min-height:180px}
+body.buyuk .vt b{font-size:28px}
+body.buyuk .card small{font-size:17px}
+body.buyuk h2{font-size:17px}
+body.buyuk button,body.buyuk .btn{padding:16px 18px}

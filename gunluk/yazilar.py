@@ -7,6 +7,20 @@ BURA = os.path.dirname(os.path.abspath(__file__))
 
 YAZILAR = [
   {
+    "ad": "korug-2",
+    "tarih": "2026-12-15", "tarih_yazi": "15 Aralık 2026",
+    "baslik": "Körüg 2.0: ekran görüntüsü, QR kod ve aileme uyar kartı",
+    "ozet": "Körüg artık ekran görüntüsünden ve QR koddan okuyor, sahte mesaj için aile grubuna atılacak uyarı kartı hazırlıyor, sonucu sesli söylüyor.",
+    "govde": """
+<p><a href="/korug/">Körüg</a>'ün ikinci sürümü yayında. İlk sürümden sonra en çok şunu fark ettik: insanlar şüpheli mesajı kopyalamaz, ekran görüntüsünü alır. Şimdi Körüg ekran görüntüsünü de okuyor.</p>
+<h2>Yeni gelenler</h2>
+<p><b>📷 Ekran görüntüsü ve QR kod:</b> Mesajın ekran görüntüsünü ver, Körüg yazıyı okuyup kontrol etsin. Bir QR kodun fotoğrafını verirsen içindeki adresi çıkarıp bakar. Otopark makinelerine ve masalara yapıştırılan sahte QR etiketlerine karşı işe yarar. Okuma da telefonunda yapılır, görüntün hiçbir yere gitmez.</p>
+<p><b>👨‍👩‍👧 Aileme uyar kartı:</b> Sahte çıkan mesaj için "Dikkat: sahte mesaj" kartı hazırlıyor. Tek dokunuşla aile grubuna atabilirsin. Dolandırıcılar en çok büyüklerimizi hedef alıyor; bir kart bir kişiyi kurtarabilir.</p>
+<p><b>🔊 Sesli oku ve Aa Büyük yazı:</b> Sonucu yüksek sesle söylüyor, yazıları büyütüyor.</p>
+<p>Telefona kurduysan artık ekran görüntüsünü de <b>Paylaş → Körüg</b> ile doğrudan gönderebilirsin.</p>
+"""
+  },
+  {
     "ad": "korug-yayinda",
     "tarih": "2026-12-14", "tarih_yazi": "14 Aralık 2026",
     "baslik": "Körüg yayında: bu mesaj sahte mi?",

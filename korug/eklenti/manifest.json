@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Körüg — Sahte sayfa ve mesaj gözcüsü",
   "short_name": "Körüg",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "description": "Sahte virüs uyarılarını, sahte PDF/indirme reklamlarını, kurum taklidi sayfaları ve şüpheli linkleri kendiliğinden işaretler. Hiçbir veri dışarı gönderilmez.",
   "icons": {
     "16": "icons/icon-16.png",

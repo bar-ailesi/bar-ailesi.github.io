@@ -33,6 +33,12 @@
     <button class="ghost" id="clear">Temizle</button>
     <button class="ghost" id="install" hidden>📲 Telefona kur</button>
   </div>
+  <div class="row arac">
+    <label class="ghost btn" id="imgbtn" for="img">📷 Ekran görüntüsü / QR kod</label>
+    <input type="file" id="img" accept="image/*" hidden>
+    <button class="ghost" id="big" aria-pressed="false">Aa Büyük yazı</button>
+  </div>
+  <div id="ocr" class="card" hidden></div>
 
   <div class="ex">
     <p>Denemek için bir örneğe dokun:</p>
@@ -40,6 +46,7 @@
   </div>
 
   <div id="res" aria-live="polite"></div>
+  <div id="kart"></div>
 
   <p class="note">Körüg bir yardımcıdır, kesin hüküm vermez. "Düşük" çıksa bile emin değilsen göndereni <b>kendi bildiğin resmi numaradan</b> ara. Bankalar, devlet kurumları ve kargo firmaları şifreni ya da telefonuna gelen kodu asla istemez.</p>
   <p class="note"><b>Bilgisayarda otomatik koruma:</b> Körüg Chrome eklentisi sahte sayfaları, sahte "PDF indir" reklamlarını ve şüpheli linkleri sen gezerken kendiliğinden işaretler. <a href="Korug-Chrome-Eklentisi.zip" style="color:var(--acc)">Eklentiyi indir</a> · <a href="https://github.com/bar-ailesi/bar-ailesi.github.io/tree/main/korug" style="color:var(--acc)">Kaynak kod</a></p>

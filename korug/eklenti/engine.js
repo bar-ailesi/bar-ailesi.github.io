@@ -59,7 +59,7 @@
     { id: 'ucret', w: 18, title: 'Küçük bir ödeme istiyor',
       why: '"Gümrük ücreti", "adres eksik, 9,90 TL öde" gibi küçük ödemeler kart bilgini almak içindir.',
       p: ['gumruk', 'adres eksik', 'adres bilgi', 'teslim edilemedi', 'teslim edilemiyor', 'odenmemis', 'borcunuz', 'ceza',
-        'gecikme', 'hizmet bedeli', 'kucuk bir ucret', /\d+[.,]?\d*\s*(tl|₺|lira)\s*(odeme|ode|ucret)/, 'odeme yapmaniz', 'odemeniz gerek'] },
+        'gecikme', 'hizmet bedeli', 'kucuk bir ucret', /\d+[.,]?\d*\s*(tl|₺|lira)\s*(odeme|ode|ucret)/, 'odeme yapmaniz', 'odemeniz gerek', 'odeyin', 'ucretini ode', 'ucreti ode', 'park ucret', 'otopark ucret'] },
     { id: 'tehdit', w: 24, title: 'Kurum adıyla korkutuyor',
       why: 'Savcı, polis, MASAK gibi kurumlar telefonla/mesajla para ya da bilgi istemez, "kimseye söyleme" demez.',
       p: ['savci', 'teror', 'feto', 'sorusturma', 'hakkinizda', 'yakalama karari', 'gozalti', 'avukat', 'haciz', 'icra takibi',
@@ -172,6 +172,9 @@
     if (has('tehdit') && (has('gizli') || has('tanidik') || /para|hesap|iban/.test(t))) {
       score += 15; combos.push('Korkutup para ya da hesap bilgisi istiyor.');
     }
+    if (/qr kodun icindeki adres/.test(t) && links.length && !lf.every(function (l) { return l.official; })) {
+      score += 28; combos.push('QR kodun içinde tanımadık bir adres var. Sokaktaki ya da kağıttaki QR kodların üstüne sahte etiket yapıştırılabiliyor.');
+    }
     var kz = hits.filter(function (h) { return h.id === 'kazanc'; })[0];
     if (kz && kz.matches.length >= 3) { score += 15; combos.push('Birden çok "kolay para" kalıbı bir arada.'); }
     if (/(\+|00)\s?(?!90)\d{2,3}[\s\d]{6,}/.test(raw) && (has('kazanc') || has('tanidik') || has('odul'))) {
@@ -193,7 +196,7 @@
     return {
       score: score, level: level, hits: hits.sort(function (a, b) { return b.w - a.w; }),
       links: lf, brands: brandCats, combos: combos, safeHints: safeHints,
-      advice: advise(level, hits, lf, brandCats)
+      advice: advise(level, hits, lf, brandCats, raw)
     };
   }
 
@@ -202,6 +205,7 @@
     var has = function (id) { return hits.some(function (h) { return h.id === id; }); };
     if (level === 'yuksek' || level === 'orta') {
       if (links.length) a.push('Linke tıklama. Tıkladıysan açılan sayfaya hiçbir bilgi girme.');
+      if (/qr kodun icindeki adres/.test(norm(arguments[4] || ''))) a.push('QR ile ödeme isteniyorsa QR kodu okutma; kurumun resmi uygulamasını ya da sitesini kendin aç.');
       if (has('bilgi') || has('kod_paylas')) a.push('Şifre, kart bilgisi veya telefonuna gelen kodu kimseyle paylaşma.');
       if (brands.indexOf('banka') !== -1) a.push('Bankanı, kartının arkasındaki numaradan ya da resmi uygulamasından kendin ara.');
       if (brands.indexOf('kargo') !== -1) a.push('Kargonu, firmanın resmi sitesine adresi kendin yazarak takip numarasıyla sorgula.');
