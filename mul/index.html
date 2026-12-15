@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#070914">
+<title>MUL — Gök Laboratuvarı</title>
+<meta name="description" content="MUL (Sümercede 'yıldız'): Türkçe etkileşimli astrofizik laboratuvarı. Kepler yasaları, yıldızların yaşamı ve HR diyagramı, kütleçekimsel mercek ve Einstein halkası, Hubble genişlemesi. Derste ve evde. Bar Ailesi.">
+<link rel="canonical" href="https://bar-ailesi.github.io/mul/">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-32.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<style>
+:root{--bg:#070914;--panel:#10142a;--line:#232a4a;--tx:#e9ecf8;--mu:#99a2c4;--acc:#f2c14e;--cyan:#6fd3ff;--red:#ff7a6b}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+header{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line);max-width:1100px;margin:0 auto}
+.logo{font-size:34px;line-height:1;color:var(--acc);width:44px;text-align:center}
+header h1{margin:0;font-size:22px;letter-spacing:.5px}
+header p{margin:0;color:var(--mu);font-size:13px}
+header .sp{flex:1}
+button,select{font:inherit;color:var(--tx);background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:9px 14px;min-height:44px;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+nav{display:flex;gap:6px;overflow-x:auto;padding:10px 16px;max-width:1100px;margin:0 auto;scrollbar-width:none}
+nav button{white-space:nowrap;flex:none}
+nav button[aria-selected="true"]{background:var(--acc);color:#1a1300;border-color:var(--acc);font-weight:700}
+main{max-width:1100px;margin:0 auto;padding:0 16px 50px}
+.lab{display:none}.lab.aktif{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:820px){.lab.aktif{grid-template-columns:minmax(0,1fr)}}
+.sahne{background:#03040b;border:1px solid var(--line);border-radius:18px;overflow:hidden;position:relative;aspect-ratio:1/1;touch-action:none}
+.sahne canvas{width:100%;height:100%;display:block}
+.sahne .ust{position:absolute;left:10px;top:10px;right:10px;display:flex;justify-content:space-between;gap:8px;pointer-events:none;font-size:13px;color:var(--mu)}
+.sahne .ust b{color:var(--tx)}
+.panel h2{margin:0 0 6px;font-size:22px}
+.panel .giris{color:var(--mu);margin:0 0 12px}
+.kontrol{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:12px}
+.kontrol label{display:block;font-size:14px;color:var(--mu);margin-bottom:10px}
+.kontrol label b{color:var(--tx);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--acc);height:32px}
+.hazir{display:flex;flex-wrap:wrap;gap:6px}
+.hazir button{min-height:38px;padding:6px 10px;font-size:14px}
+.olcum{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.olcum div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 10px}
+.olcum small{display:block;color:var(--mu);font-size:12px}
+.olcum b{font-size:18px;font-variant-numeric:tabular-nums}
+.bilgi{background:#151a35;border-left:3px solid var(--acc);border-radius:10px;padding:10px 12px;font-size:15px;margin-bottom:12px}
+.bilgi p{margin:0 0 6px}.bilgi p:last-child{margin:0}
+.formul{font-family:ui-serif,Georgia,serif;font-size:18px;color:var(--acc);text-align:center;margin:6px 0}
+.r{display:flex;gap:8px;flex-wrap:wrap}.r>*{flex:1}
+.not{color:var(--mu);font-size:13px}
+.not a{color:var(--cyan)}
+footer{max-width:1100px;margin:0 auto;padding:0 16px 30px;color:var(--mu);font-size:13px}
+footer a{color:var(--cyan)}
+.tam .sahne{aspect-ratio:auto;height:calc(100vh - 140px)}
+</style>
+</head>
+<body>
+<header>
+  <img class="logo" src="icons/icon-192.png" alt="" width="44" height="44" style="border-radius:50%">
+  <div><h1>MUL · Gök Laboratuvarı</h1><p>"Mul" Sümercede yıldız demek · Bar Ailesi</p></div>
+  <div class="sp"></div>
+  <button id="tamBtn" aria-label="Derste tam ekran">⛶ Derste göster</button>
+</header>
+<nav role="tablist">
+  <button role="tab" data-lab="yorunge" aria-selected="true">🪐 Yörüngeler</button>
+  <button role="tab" data-lab="yildiz" aria-selected="false">⭐ Yıldızın yaşamı</button>
+  <button role="tab" data-lab="mercek" aria-selected="false">🕳️ Işığı büken kütle</button>
+  <button role="tab" data-lab="hubble" aria-selected="false">🌌 Genişleyen evren</button>
+</nav>
+
+<main>
+<!-- 1. KEPLER -->
+<section class="lab aktif" id="lab-yorunge">
+  <div class="sahne"><canvas id="cKepler"></canvas><div class="ust"><span id="kUst"></span><span id="kZaman"></span></div></div>
+  <div class="panel">
+    <h2>Gezegenler nasıl döner?</h2>
+    <p class="giris">Johannes Kepler 1609–1619 arasında üç yasa buldu. Yörüngeyi değiştir, gezegenin Güneş'e yaklaşınca nasıl hızlandığını izle.</p>
+    <div class="kontrol">
+      <label>Büyük yarı eksen (Güneş'e ortalama uzaklık): <b id="kAv">1,00 AB</b><input type="range" id="kA" min="0.3" max="20" step="0.01" value="1"></label>
+      <label>Basıklık (dış merkezlik): <b id="kEv">0,017</b><input type="range" id="kE" min="0" max="0.97" step="0.001" value="0.017"></label>
+      <label>Hız: <b id="kHv">1×</b><input type="range" id="kH" min="0.2" max="5" step="0.1" value="1"></label>
+      <div class="hazir" id="kHazir"></div>
+    </div>
+    <div class="olcum">
+      <div><small>Dolanma süresi</small><b id="kT"></b></div>
+      <div><small>Şu anki hız</small><b id="kV"></b></div>
+      <div><small>Güneş'e en yakın</small><b id="kPeri"></b></div>
+      <div><small>Güneş'e en uzak</small><b id="kApo"></b></div>
+    </div>
+    <div class="bilgi">
+      <p><b>1. yasa:</b> Yörüngeler elipstir; Güneş elipsin bir odağındadır (sarı nokta).</p>
+      <p><b>2. yasa:</b> Gezegeni Güneş'e bağlayan çizgi eşit sürelerde eşit alanlar tarar. Renkli dilimlerin her biri aynı sürede taranır; Güneş'e yakın olanlar kısa ve geniş, uzak olanlar uzun ve dardır, ama alanları eşittir.</p>
+      <p><b>3. yasa:</b> Dolanma süresinin karesi, büyük yarı eksenin küpüyle orantılıdır.</p>
+      <div class="formul">T² = a³ <span style="font-size:14px;color:var(--mu)">(T yıl, a astronomik birim)</span></div>
+    </div>
+    <div class="r"><button id="kDilim" aria-pressed="true">Eşit alan dilimleri: açık</button></div>
+  </div>
+</section>
+
+<!-- 2. YILDIZ -->
+<section class="lab" id="lab-yildiz">
+  <div class="sahne"><canvas id="cYildiz"></canvas><div class="ust"><span id="yUst"></span><span id="yYas"></span></div></div>
+  <div class="panel">
+    <h2>Bir yıldızın hayatı</h2>
+    <p class="giris">Bir yıldızın nasıl yaşayıp nasıl öleceğini büyük ölçüde doğduğundaki kütlesi belirler. Kütleyi seç, zamanı ilerlet; yıldızın Hertzsprung–Russell (HR) diyagramındaki yolculuğunu izle.</p>
+    <div class="kontrol">
+      <label>Başlangıç kütlesi: <b id="yMv">1,0 Güneş kütlesi</b><input type="range" id="yM" min="-1" max="1.6" step="0.01" value="0"></label>
+      <label>Hayatının neresinde: <b id="yZv">Ana dizi</b><input type="range" id="yZ" min="0" max="1" step="0.001" value="0.3"></label>
+      <div class="r"><button id="yOynat">▶ Hayatını oynat</button></div>
+      <div class="hazir" style="margin-top:8px" id="yHazir"></div>
+    </div>
+    <div class="olcum">
+      <div><small>Ana dizide kalma süresi</small><b id="yOmur"></b></div>
+      <div><small>Parlaklık (Güneş = 1)</small><b id="yL"></b></div>
+      <div><small>Yüzey sıcaklığı</small><b id="yT"></b></div>
+      <div><small>Sonu</small><b id="ySon"></b></div>
+    </div>
+    <div class="bilgi" id="yBilgi"></div>
+    <p class="not">Ana dizi süresi t ≈ 10 milyar yıl × M<sup>−2,5</sup> (10 Güneş kütlesinin üstünde ömür daha yavaş kısalır, bu da hesaba katılır), parlaklık L ≈ M<sup>3,5</sup> yaklaşık bağıntılarıyla hesaplanır. Dev evreleri ve son durum sınırları (yaklaşık 8 ve 20–25 Güneş kütlesi) şematiktir; gerçek yıldızlarda kimyasal yapı, dönme ve çift yıldız olmak sonucu değiştirir.</p>
+  </div>
+</section>
+
+<!-- 3. MERCEK -->
+<section class="lab" id="lab-mercek">
+  <div class="sahne"><canvas id="cMercek"></canvas><div class="ust"><span>Merceği parmağınla sürükle</span><span id="mUst"></span></div></div>
+  <div class="panel">
+    <h2>Işığı büken kütle</h2>
+    <p class="giris">Einstein'ın genel görelilik kuramına göre kütle uzay-zamanı büker, ışık da bu bükülmüş yolu izler. Arkadaki bir gökadanın önüne büyük bir kütle (bir gökada kümesi ya da kara delik) gelince, ışığı mercekten geçmiş gibi bükülür.</p>
+    <div class="kontrol">
+      <label>Merceğin kütlesi (Einstein yarıçapı): <b id="mKv"></b><input type="range" id="mK" min="0.02" max="0.3" step="0.005" value="0.12"></label>
+      <label>Arka plan: <select id="mArka"><option value="gokada">Uzak bir gökada</option><option value="yildizlar">Yıldız alanı</option><option value="izgara">Izgara (bükülmeyi gör)</option></select></label>
+      <div class="r"><button id="mOrta">Tam arkaya hizala (Einstein halkası)</button></div>
+    </div>
+    <div class="bilgi">
+      <p>Görünür bir görüntü noktası <b>θ</b>, kaynağın gerçek yeri <b>β</b> ve merceğin Einstein yarıçapı <b>θ<sub>E</sub></b> arasında nokta kütle için şu bağıntı vardır:</p>
+      <div class="formul">β = θ − θ<sub>E</sub>² / θ</div>
+      <p>Kaynak merceğin tam arkasına gelince (β = 0) ışık her yönden eşit bükülür ve <b>Einstein halkası</b> oluşur. Biraz kayınca halka iki ayrı görüntüye bölünür. Bu ekrandaki her nokta bu denklemle gerçekten hesaplanıyor.</p>
+      <p>Gökbilimciler bu etkiyle görünmeyen karanlık maddenin haritasını çıkarır, çok uzak gökadaları büyüterek görür ve ötegezegen bulur.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 4. HUBBLE -->
+<section class="lab" id="lab-hubble">
+  <div class="sahne"><canvas id="cHubble"></canvas><div class="ust"><span>Bir gökadaya dokun: oradan bak</span><span id="hUst"></span></div></div>
+  <div class="panel">
+    <h2>Genişleyen evren</h2>
+    <p class="giris">1929'da Edwin Hubble, gökadaların bizden uzaklaştığını ve uzaktakilerin daha hızlı uzaklaştığını gösterdi. Evren genişliyor: gökadalar uzayda koşmuyor, aralarındaki uzay büyüyor.</p>
+    <div class="kontrol">
+      <label>Hubble sabiti H₀: <b id="hHv">70 km/s/Mpc</b><input type="range" id="hH" min="50" max="90" step="1" value="70"></label>
+      <div class="r"><button id="hOynat">▶ Genişlet</button><button id="hSifirla">↺ Baştan</button></div>
+    </div>
+    <div class="sahne" style="aspect-ratio:16/10;margin-bottom:12px"><canvas id="cGrafik"></canvas></div>
+    <div class="bilgi">
+      <div class="formul">v = H₀ × d</div>
+      <p>Bir gökadanın uzaklaşma hızı (v) uzaklığıyla (d) doğru orantılıdır. Grafikte her nokta bir gökada; hepsi aynı doğru üstüne dizilir.</p>
+      <p>Başka bir gökadaya dokun: oradan bakınca da herkes ondan uzaklaşıyor gibi görünür. Evrenin bir merkezi yok; her yer kendini merkez sanır, tıpkı şişen bir kek hamurundaki üzümler gibi.</p>
+      <p>Hızın uzaklığa oranı H₀'ı verir. 1/H₀ evrenin yaşı için kaba bir tahmindir: H₀ = 70 için yaklaşık <b id="hYas">14</b> milyar yıl.</p>
+    </div>
+  </div>
+</section>
+</main>
+<footer>MUL, Bar Ailesi'nin ücretsiz ve açık kaynak gök laboratuvarıdır. Derste, okulda, evde serbestçe kullanılabilir. Bir hata görürsen <a href="https://github.com/bar-ailesi/bar-ailesi.github.io/issues/new?title=MUL%3A%20">buradan yaz</a> · <a href="https://github.com/bar-ailesi/bar-ailesi.github.io/tree/main/mul">Kaynak kod</a> · Gökyüzünü telefonla görmek için <a href="../gok/">Gök Tengri</a></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const sayi=(x,d=2)=>x.toLocaleString('tr-TR',{maximumFractionDigits:d,minimumFractionDigits:d});
+const azalt=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// ---- Sekmeler ----
+let aktif='yorunge';
+document.querySelectorAll('nav [data-lab]').forEach(b=>b.onclick=()=>{aktif=b.dataset.lab;
+  document.querySelectorAll('nav [data-lab]').forEach(x=>x.setAttribute('aria-selected',x===b));
+  document.querySelectorAll('.lab').forEach(l=>l.classList.toggle('aktif',l.id==='lab-'+aktif));
+  try{history.replaceState(null,'','#'+aktif);}catch(e){}boyutla();});
+if(location.hash&&document.querySelector('[data-lab="'+location.hash.slice(1)+'"]'))document.querySelector('[data-lab="'+location.hash.slice(1)+'"]').click();
+$('tamBtn').onclick=()=>{const d=document.documentElement;if(document.fullscreenElement)document.exitFullscreen();else (d.requestFullscreen?d.requestFullscreen():Promise.reject()).catch(()=>{});};
+document.addEventListener('fullscreenchange',()=>{document.body.classList.toggle('tam',!!document.fullscreenElement);setTimeout(boyutla,50);});
+
+function hazirla(id){const c=$(id),x=c.getContext('2d');return {c,x,w:0,h:0};}
+const T={kepler:hazirla('cKepler'),yildiz:hazirla('cYildiz'),mercek:hazirla('cMercek'),hubble:hazirla('cHubble'),grafik:hazirla('cGrafik')};
+function boyutla(){const d=Math.min(2,devicePixelRatio||1);for(const k in T){const t=T[k],r=t.c.getBoundingClientRect();if(!r.width)continue;t.w=r.width;t.h=r.height;t.c.width=r.width*d;t.c.height=r.height*d;t.x.setTransform(d,0,0,d,0,0);}mercekTampon=null;}
+addEventListener('resize',boyutla);
+
+// ===================== 1. KEPLER =====================
+const GEZ=[['Merkür',0.387,0.206],['Venüs',0.723,0.007],['Dünya',1,0.017],['Mars',1.524,0.093],['Jüpiter',5.203,0.049],['Satürn',9.537,0.054],['Halley kuyruklu yıldızı',17.83,0.967]];
+const k={a:1,e:0.017,hiz:1,M:0,dilim:true,ad:'Dünya'};
+const kHz=$('kHazir');GEZ.forEach(g=>{const b=document.createElement('button');b.textContent=g[0];b.onclick=()=>{k.a=g[1];k.e=g[2];k.ad=g[0];$('kA').value=g[1];$('kE').value=g[2];k.M=0;kYaz();};kHz.appendChild(b);});
+$('kA').oninput=e=>{k.a=+e.target.value;k.ad='';kYaz();};$('kE').oninput=e=>{k.e=+e.target.value;k.ad='';kYaz();};$('kH').oninput=e=>{k.hiz=+e.target.value;$('kHv').textContent=sayi(k.hiz,1)+'×';};
+$('kDilim').onclick=()=>{k.dilim=!k.dilim;$('kDilim').setAttribute('aria-pressed',k.dilim);$('kDilim').textContent='Eşit alan dilimleri: '+(k.dilim?'açık':'kapalı');};
+const kAnom=(M,e)=>{let E=e<0.8?M:Math.PI;for(let i=0;i<30;i++){const d=(E-e*Math.sin(E)-M)/(1-e*Math.cos(E));E-=d;if(Math.abs(d)<1e-10)break;}return E;};
+const kPoz=(M,a,e)=>{const E=kAnom(M,e);return [a*(Math.cos(E)-e),a*Math.sqrt(1-e*e)*Math.sin(E)];};
+function sureYaz(T){if(T<1)return sayi(T*365.25,0)+' gün';return sayi(T,T<10?2:1)+' yıl';}
+function kYaz(){
+  const T=Math.pow(k.a,1.5);$('kAv').textContent=sayi(k.a,2)+' AB';$('kEv').textContent=sayi(k.e,3);
+  $('kT').textContent=sureYaz(T);$('kPeri').textContent=sayi(k.a*(1-k.e),2)+' AB';$('kApo').textContent=sayi(k.a*(1+k.e),2)+' AB';
+  $('kUst').innerHTML=(k.ad?'<b>'+k.ad+'</b> · ':'')+'a = '+sayi(k.a,2)+' AB, e = '+sayi(k.e,3);
+}
+kYaz();
+function kCiz(dt){
+  const {x,w,h}=T.kepler;if(!w)return;
+  const T_=Math.pow(k.a,1.5); // yıl
+  // Ekranda bir dolanım ~ 8 saniye (×hız), uzun yörüngelerde de akıcı
+  if(!azalt)k.M=(k.M+dt/1000*2*Math.PI/8*k.hiz)%(2*Math.PI);
+  const ap=k.a*(1+k.e),s=Math.min(w,h)*0.44/Math.max(ap,k.a);
+  const cx_=w/2+ (k.a*k.e)*s*0, cy=h/2;
+  // Elipsin merkezi ekranın ortasında olsun: Güneş odakta (merkezden a·e kadar sağda)
+  const ox=w/2+k.a*k.e*s;
+  x.fillStyle='#03040b';x.fillRect(0,0,w,h);
+  // arka yıldızlar
+  x.fillStyle='rgba(255,255,255,.35)';for(let i=0;i<80;i++){const px=(i*97.13)%w,py=(i*57.71+i*i)%h;x.fillRect(px,py,1,1);}
+  // eşit alan dilimleri: 12 eşit zaman aralığı
+  if(k.dilim){const n=12;for(let i=0;i<n;i++){if(i%2)continue;x.beginPath();x.moveTo(ox,cy);for(let j=0;j<=24;j++){const M=(i+j/24)/n*2*Math.PI;const [px,py]=kPoz(M,k.a,k.e);x.lineTo(ox+px*s,cy-py*s);}x.closePath();x.fillStyle='rgba(111,211,255,.13)';x.fill();}}
+  // yörünge
+  x.strokeStyle='rgba(242,193,78,.55)';x.lineWidth=1.5;x.beginPath();for(let j=0;j<=200;j++){const [px,py]=kPoz(j/200*2*Math.PI,k.a,k.e);j?x.lineTo(ox+px*s,cy-py*s):x.moveTo(ox+px*s,cy-py*s);}x.stroke();
+  // boş odak
+  x.fillStyle='rgba(153,162,196,.5)';x.beginPath();x.arc(ox-2*k.a*k.e*s,cy,2.5,0,7);x.fill();
+  // Güneş
+  const g=x.createRadialGradient(ox,cy,0,ox,cy,16);g.addColorStop(0,'#fff6c8');g.addColorStop(.4,'#ffd25e');g.addColorStop(1,'rgba(255,180,60,0)');x.fillStyle=g;x.beginPath();x.arc(ox,cy,16,0,7);x.fill();
+  // gezegen + Güneş'e çizgi
+  const [px,py]=kPoz(k.M,k.a,k.e),X=ox+px*s,Y=cy-py*s;
+  x.strokeStyle='rgba(111,211,255,.6)';x.lineWidth=1;x.beginPath();x.moveTo(ox,cy);x.lineTo(X,Y);x.stroke();
+  x.fillStyle='#6fd3ff';x.beginPath();x.arc(X,Y,6,0,7);x.fill();
+  // hız (vis-viva): v = 29,78 km/s × sqrt(2/r − 1/a)
+  const r=Math.hypot(px,py),v=29.78*Math.sqrt(Math.max(0,2/r-1/k.a));
+  $('kV').textContent=sayi(v,1)+' km/s';
+  // ölçek
+  x.fillStyle='rgba(153,162,196,.8)';x.font='12px system-ui';const birim=k.a>6?5:1;x.fillRect(12,h-18,birim*s,2);x.fillText(birim+' AB',12,h-24);
+  $('kZaman').textContent='1 dolanım = '+sureYaz(T_);
+}
+
+// ===================== 2. YILDIZ =====================
+const y={m:1,z:0.3,oyna:false};
+const mKut=()=>Math.pow(10,+$('yM').value);
+[['Kırmızı cüce',0.2],['Güneş',1],['Sirius A',2.1],['Rigel benzeri',20],['Çok büyük yıldız',35]].forEach(([ad,m])=>{const b=document.createElement('button');b.textContent=ad;b.onclick=()=>{$('yM').value=Math.log10(m);y.z=0.2;$('yZ').value=0.2;yGuncel();};$('yHazir').appendChild(b);});
+function sonu(m){if(m<0.5)return ['Beyaz cüce','Bu kütledeki kırmızı cüceler o kadar yavaş yakar ki ömürleri evrenin şimdiki yaşından (13,8 milyar yıl) çok uzundur; henüz hiçbiri ölmedi. Sonunda yavaşça soğuyup beyaz cüceye dönecekleri düşünülüyor.'];
+  if(m<8)return ['Beyaz cüce','Çekirdekteki hidrojen bitince kırmızı deve dönüşür, dış katmanlarını uzaya saçarak bir gezegenimsi bulutsu oluşturur. Geriye Dünya büyüklüğünde, çok sıcak ve yoğun bir beyaz cüce kalır. Güneş de 5 milyar yıl kadar sonra böyle bitecek.'];
+  if(m<22)return ['Nötron yıldızı','Kırmızı süperdeve dönüşür, çekirdeği demire kadar yanar ve çöker. Süpernova patlamasıyla bir gökadanın tamamı kadar parlar; geriye yalnızca 20 km çapında, bir çay kaşığı kadarı milyarlarca ton gelen bir nötron yıldızı kalır.'];
+  return ['Kara delik','Çok büyük kütleli yıldızlar süpernova olurken çekirdekleri o kadar çöker ki ışığın bile kaçamadığı bir kara delik oluşur. (Kesin sınır yıldızın yapısına göre değişir; yaklaşık 20–25 Güneş kütlesinin üstü.)'];}
+// HR diyagramında konum: x = log T (sağdan sola artar), y = log L
+function msNokta(m){const L=Math.pow(m,3.5),R=Math.pow(m,m<1?0.8:0.57),T=5778*Math.pow(L/(R*R),0.25);return {L,T};}
+function iz(m){
+  const ms=msNokta(m),pts=[];const son=sonu(m)[0];
+  if(m<0.5){pts.push([ms.T,ms.L,'Ana dizi'],[ms.T*1.05,ms.L*1.4,'Ana dizi (yaşlı)'],[ms.T*1.1,ms.L*1.8,'Ana dizi (çok yaşlı)']);return pts;}
+  pts.push([ms.T,ms.L,'Ana dizi'],[ms.T*0.97,ms.L*1.8,'Ana dizi sonu']);
+  if(m<8){pts.push([5000,ms.L*3,'Altdev'],[4300,ms.L*60,'Kırmızı dev'],[3600,Math.max(ms.L*800,1500),'Kırmızı dev (tepe)'],[4800,ms.L*50,'Yatay kol'],[3300,Math.max(ms.L*3000,4000),'Asimptotik dev kolu'],[60000,Math.max(ms.L*2000,3000),'Gezegenimsi bulutsu'],[40000,1,'Beyaz cüce (genç)'],[15000,0.003,'Beyaz cüce']);}
+  else{pts.push([ms.T*0.6,ms.L*1.2,'Mavi süperdev'],[8000,ms.L*1.25,'Sarı süperdev'],[3500,ms.L*1.3,'Kırmızı süperdev'],[3400,ms.L*1.35,'Süpernova öncesi']);}
+  return pts;
+}
+function yGuncel(){
+  const m=mKut();y.m=m;y.z=+$('yZ').value;
+  const omur=m<=10?1e10*Math.pow(m,-2.5):1e10*Math.pow(10,-2.5)*Math.pow(m/10,-1.5);const ms=msNokta(m);
+  $('yMv').textContent=sayi(m,m<1?2:1)+' Güneş kütlesi';
+  $('yOmur').textContent=omur>1e12?'trilyonlarca yıl':omur>=1e9?sayi(omur/1e9,1)+' milyar yıl':sayi(omur/1e6,0)+' milyon yıl';
+  const [son,acik]=sonu(m);$('ySon').textContent=son;
+  const p=izNokta();$('yL').textContent=p.L>=100?sayi(p.L,0):p.L>=1?sayi(p.L,1):sayi(p.L,3);$('yT').textContent=sayi(Math.round(p.T/100)*100,0)+' K';
+  $('yZv').textContent=y.z>=0.999&&m>=8?(son==='Kara delik'?'Kara delik':'Süpernova → nötron yıldızı'):p.ad;
+  $('yBilgi').innerHTML='<p><b>Sonu: '+son+'.</b> '+acik+'</p><p>Ana dizi, yıldızın çekirdeğinde hidrojeni helyuma çevirdiği uzun ve sakin dönemdir. Kütle arttıkça yıldız çok daha parlak yanar ve yakıtını çok daha hızlı bitirir: 10 kat kütleli bir yıldız yaklaşık 300 kat daha kısa yaşar.</p>';
+  $('yUst').innerHTML='<b>'+sayi(m,m<1?2:1)+' M☉</b> · ana dizide L ≈ '+(ms.L>=1?sayi(ms.L,ms.L<10?1:0):sayi(ms.L,3))+' L☉';
+}
+function izNokta(){
+  const pts=iz(y.m),z=y.z;
+  // ömrün %90'ı ana dizide geçer
+  let ad,T,L;
+  if(z<0.9||pts.length<3){const f=Math.min(1,z/0.9);const a=pts[0],b=pts[1];T=a[0]+(b[0]-a[0])*f;L=a[1]*Math.pow(b[1]/a[1],f);ad=f<0.98?'Ana dizi':b[2];}
+  else{const f=(z-0.9)/0.1*(pts.length-2);const i=Math.min(pts.length-2,1+Math.floor(f));const t=f-Math.floor(f);const a=pts[i],b=pts[Math.min(pts.length-1,i+1)];
+    T=Math.exp(Math.log(a[0])+(Math.log(b[0])-Math.log(a[0]))*t);L=Math.exp(Math.log(a[1])+(Math.log(b[1])-Math.log(a[1]))*t);ad=t<0.5?a[2]:b[2];}
+  return {T,L,ad};
+}
+['yM','yZ'].forEach(i=>$(i).oninput=()=>{y.oyna=false;$('yOynat').textContent='▶ Hayatını oynat';yGuncel();});
+$('yOynat').onclick=()=>{y.oyna=!y.oyna;if(y.oyna&&+$('yZ').value>=0.999)$('yZ').value=0;$('yOynat').textContent=y.oyna?'⏸ Durdur':'▶ Hayatını oynat';};
+yGuncel();
+function renkT(T){const t=Math.log10(T);if(t>4.3)return '#9bb8ff';if(t>4)return '#c4d4ff';if(t>3.85)return '#f2f4ff';if(t>3.75)return '#fff4d6';if(t>3.65)return '#ffd9a0';if(t>3.55)return '#ffb070';return '#ff8a5c';}
+function yCiz(dt){
+  const {x,w,h}=T.yildiz;if(!w)return;
+  if(y.oyna&&!azalt){let z=+$('yZ').value+dt/1000/14;if(z>=1){z=1;y.oyna=false;$('yOynat').textContent='▶ Hayatını oynat';}$('yZ').value=z;yGuncel();}
+  x.fillStyle='#03040b';x.fillRect(0,0,w,h);
+  const L0=-4.5,L1=6.5,T0=Math.log10(45000),T1=Math.log10(2500),pad=42;
+  const X=T=>pad+(Math.log10(T)-T0)/(T1-T0)*(w-pad-12),Y=L=>h-pad-(Math.log10(L)-L0)/(L1-L0)*(h-pad-30);
+  // eksenler
+  x.strokeStyle='#232a4a';x.lineWidth=1;x.strokeRect(pad,30,w-pad-12,h-pad-30);
+  x.fillStyle='#99a2c4';x.font='11px system-ui';x.textAlign='center';
+  [40000,20000,10000,6000,4000,3000].forEach(t=>{const px=X(t);x.fillText(t>=10000?(t/1000)+'bin K':t+' K',px,h-pad+16);x.fillStyle='rgba(35,42,74,.6)';x.fillRect(px,30,1,h-pad-30);x.fillStyle='#99a2c4';});
+  x.textAlign='right';[-4,-2,0,2,4,6].forEach(l=>{const py=Y(Math.pow(10,l));x.fillText(l===0?'1':'10'+(l<0?'⁻':'')+['⁰','¹','²','³','⁴','⁵','⁶'][Math.abs(l)],pad-6,py+4);});
+  x.save();x.translate(12,h/2);x.rotate(-Math.PI/2);x.textAlign='center';x.fillText('Parlaklık (Güneş = 1)',0,0);x.restore();
+  x.textAlign='center';x.fillText('← sıcak     Yüzey sıcaklığı     soğuk →',pad+(w-pad)/2,h-8);
+  // ana dizi bandı
+  x.strokeStyle='rgba(111,211,255,.25)';x.lineWidth=14;x.lineCap='round';x.beginPath();
+  for(let lm=-1;lm<=1.8;lm+=0.05){const p=msNokta(Math.pow(10,lm));lm>-1?x.lineTo(X(p.T),Y(p.L)):x.moveTo(X(p.T),Y(p.L));}x.stroke();
+  x.fillStyle='rgba(111,211,255,.7)';x.font='12px system-ui';const ml=msNokta(3);x.textAlign='left';x.fillText('Ana dizi',X(ml.T)+12,Y(ml.L)+18);
+  x.fillStyle='rgba(255,176,112,.6)';x.fillText('Devler',X(4200)-30,Y(300));x.fillText('Süperdevler',X(5000)-40,Y(2e5));x.fillStyle='rgba(196,212,255,.6)';x.fillText('Beyaz cüceler',X(25000)-20,Y(0.002));
+  // izlenen yol
+  const pts=iz(y.m);x.strokeStyle='rgba(242,193,78,.45)';x.lineWidth=2;x.setLineDash([4,4]);x.beginPath();pts.forEach((p,i)=>i?x.lineTo(X(p[0]),Y(p[1])):x.moveTo(X(p[0]),Y(p[1])));x.stroke();x.setLineDash([]);
+  // Güneş referansı
+  x.strokeStyle='#ffd25e';x.lineWidth=1;x.beginPath();x.arc(X(5778),Y(1),5,0,7);x.stroke();x.fillStyle='#ffd25e';x.font='11px system-ui';x.fillText('Güneş',X(5778)+8,Y(1)+4);
+  // yıldız
+  const p=izNokta();const r=Math.max(4,Math.min(26,4+Math.log10(p.L+1)*3));
+  const son=y.z>=0.999&&y.m>=8;
+  if(son){const bh=sonu(y.m)[0]==='Kara delik';x.fillStyle=bh?'#000':'#cfe0ff';x.strokeStyle=bh?'#f2c14e':'#9bb8ff';x.lineWidth=2;x.beginPath();x.arc(X(p.T),Y(p.L),bh?10:4,0,7);x.fill();x.stroke();
+    x.fillStyle='#f2c14e';x.font='700 14px system-ui';x.textAlign='center';x.fillText('💥 Süpernova → '+(bh?'kara delik':'nötron yıldızı'),w/2,24);}
+  else{const g=x.createRadialGradient(X(p.T),Y(p.L),0,X(p.T),Y(p.L),r*1.8);g.addColorStop(0,'#fff');g.addColorStop(.35,renkT(p.T));g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.beginPath();x.arc(X(p.T),Y(p.L),r*1.8,0,7);x.fill();}
+  $('yYas').textContent=y.z<0.9?'Ömrünün %'+Math.round(y.z/0.9*90)+'\'i':'Son evreler';
+}
+
+// ===================== 3. MERCEK =====================
+const m={lx:0.58,ly:0.47,thE:0.12,arka:'gokada'};
+let mercekTampon=null,kaynak=null,KN=0;
+function kaynakYap(){
+  // Arka plan dokusu (0..1 kare koordinat), 512 piksel
+  KN=512;const c=document.createElement('canvas');c.width=c.height=KN;const x=c.getContext('2d');
+  x.fillStyle='#03040b';x.fillRect(0,0,KN,KN);
+  if(m.arka==='izgara'){x.strokeStyle='#6fd3ff';x.lineWidth=2;for(let i=0;i<=KN;i+=32){x.beginPath();x.moveTo(i,0);x.lineTo(i,KN);x.stroke();x.beginPath();x.moveTo(0,i);x.lineTo(KN,i);x.stroke();}}
+  else{let s=7;const rnd=()=>(s=(s*16807)%2147483647)/2147483647;
+    for(let i=0;i<(m.arka==='yildizlar'?900:350);i++){const b=rnd();x.fillStyle=b>0.97?'#ffd9a0':b>0.9?'#c4d4ff':'#ffffff';x.globalAlpha=0.3+rnd()*0.7;x.beginPath();x.arc(rnd()*KN,rnd()*KN,rnd()*1.6+0.3,0,7);x.fill();}
+    x.globalAlpha=1;
+    if(m.arka==='gokada'){x.save();x.translate(KN/2,KN/2);x.rotate(-0.5);for(let r=60;r>0;r-=2){x.fillStyle=`rgba(${180+r},${150+r},${255-r},${0.05+0.02*(60-r)/60})`;x.beginPath();x.ellipse(0,0,r*1.25,r*0.55,0,0,7);x.fill();}
+      x.fillStyle='rgba(255,240,220,.9)';x.beginPath();x.ellipse(0,0,10,6,0,0,7);x.fill();x.restore();}}
+  kaynak=x.getImageData(0,0,KN,KN).data;mercekTampon=null;
+}
+kaynakYap();
+$('mArka').onchange=e=>{m.arka=e.target.value;kaynakYap();};
+$('mK').oninput=e=>{m.thE=+e.target.value;mKYaz();};
+function mKYaz(){$('mKv').textContent=sayi(m.thE*100,1)+' (ekranın %'+sayi(m.thE*100,0)+'\'i)';}mKYaz();
+$('mOrta').onclick=()=>{m.lx=0.5;m.ly=0.5;};
+(function(){const c=T.mercek.c;let tut=false;const yer=e=>{const r=c.getBoundingClientRect();m.lx=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width));m.ly=Math.max(0,Math.min(1,(e.clientY-r.top)/r.height));};
+  c.addEventListener('pointerdown',e=>{tut=true;c.setPointerCapture(e.pointerId);yer(e);});c.addEventListener('pointermove',e=>{if(tut)yer(e);});c.addEventListener('pointerup',()=>tut=false);c.addEventListener('pointercancel',()=>tut=false);})();
+let mSon='';
+function mCiz(){
+  const {x,w,h}=T.mercek;if(!w||!kaynak)return;
+  const anahtar=[m.lx,m.ly,m.thE,m.arka,w].join(',');if(anahtar===mSon)return;mSon=anahtar;
+  const N=Math.min(360,Math.round(w));if(!mercekTampon||mercekTampon.width!==N)mercekTampon=new ImageData(N,N);
+  const d=mercekTampon.data,t2=m.thE*m.thE;
+  for(let j=0;j<N;j++)for(let i=0;i<N;i++){
+    // görüntü düzlemi θ (merceğe göre); kaynak düzlemi β = θ − θE² θ/|θ|²
+    const tx=i/N-m.lx,ty=j/N-m.ly,r2=tx*tx+ty*ty+1e-9;
+    let bx=tx-t2*tx/r2+m.lx,by=ty-t2*ty/r2+m.ly;
+    // kaynak gökada ekranın ortasında: β koordinatını doku koordinatına çevir
+    const sx=Math.floor(((bx-0.5)*1.0+0.5)*KN),sy=Math.floor(((by-0.5)*1.0+0.5)*KN);
+    const o=(j*N+i)*4;
+    if(sx<0||sy<0||sx>=KN||sy>=KN){d[o]=3;d[o+1]=4;d[o+2]=11;d[o+3]=255;continue;}
+    const q=(sy*KN+sx)*4;d[o]=kaynak[q];d[o+1]=kaynak[q+1];d[o+2]=kaynak[q+2];d[o+3]=255;
+  }
+  const tmp=mCiz.tmp||(mCiz.tmp=document.createElement('canvas'));tmp.width=N;tmp.height=N;tmp.getContext('2d').putImageData(mercekTampon,0,0);
+  x.imageSmoothingEnabled=true;x.drawImage(tmp,0,0,w,h);
+  // mercek ve Einstein yarıçapı
+  const Lx=m.lx*w,Ly=m.ly*h;x.strokeStyle='rgba(242,193,78,.45)';x.setLineDash([5,5]);x.beginPath();x.arc(Lx,Ly,m.thE*w,0,7);x.stroke();x.setLineDash([]);
+  x.fillStyle='rgba(0,0,0,.85)';x.strokeStyle='#f2c14e';x.lineWidth=2;x.beginPath();x.arc(Lx,Ly,6,0,7);x.fill();x.stroke();
+  const bx=(m.lx-0.5),by=(m.ly-0.5),beta=Math.hypot(bx,by);
+  $('mUst').textContent=beta<0.01?'Tam hizalı: Einstein halkası':beta<m.thE?'Kaynak halkanın içinde: güçlü bükülme':'Zayıf bükülme';
+}
+
+// ===================== 4. HUBBLE =====================
+const hb={H0:70,a:1,oyna:false,merkez:0,gal:[]};
+function hYap(){let s=11;const rnd=()=>(s=(s*16807)%2147483647)/2147483647;hb.gal=[];
+  for(let i=0;i<46;i++)hb.gal.push({x:(rnd()-0.5)*0.9,y:(rnd()-0.5)*0.9,r:2+rnd()*3,c:rnd()<0.3?'#ffd9a0':rnd()<0.6?'#c4d4ff':'#f2f4ff'});
+  hb.gal[0].x=0;hb.gal[0].y=0;hb.merkez=0;hb.a=1;}
+hYap();
+$('hH').oninput=e=>{hb.H0=+e.target.value;$('hHv').textContent=hb.H0+' km/s/Mpc';$('hYas').textContent=sayi(977.8/hb.H0,1);};
+$('hOynat').onclick=()=>{hb.oyna=!hb.oyna;$('hOynat').textContent=hb.oyna?'⏸ Durdur':'▶ Genişlet';};
+$('hSifirla').onclick=()=>{const mz=hb.merkez;hb.a=1;hb.merkez=mz;};
+T.hubble.c.addEventListener('pointerdown',e=>{const r=T.hubble.c.getBoundingClientRect(),w=r.width,h=r.height;const mx=e.clientX-r.left,my=e.clientY-r.top;
+  const c=hb.gal[hb.merkez];let en=hb.merkez,ed=26;hb.gal.forEach((g,i)=>{const X=w/2+(g.x-c.x)*hb.a*w,Y=h/2+(g.y-c.y)*hb.a*h;const d=Math.hypot(X-mx,Y-my);if(d<ed){ed=d;en=i;}});hb.merkez=en;});
+const MPC=400; // sahnenin yarı genişliği ≈ 200 Mpc
+function hCiz(dt){
+  const {x,w,h}=T.hubble;if(!w)return;
+  if(hb.oyna&&!azalt){hb.a+=dt/1000*0.06*(hb.H0/70);if(hb.a>2.2){hb.a=2.2;hb.oyna=false;$('hOynat').textContent='▶ Genişlet';}}
+  x.fillStyle='#03040b';x.fillRect(0,0,w,h);
+  const c=hb.gal[hb.merkez];const pts=[];
+  hb.gal.forEach((g,i)=>{const dx=(g.x-c.x)*hb.a,dy=(g.y-c.y)*hb.a,X=w/2+dx*w,Y=h/2+dy*h;
+    if(X<-20||X>w+20||Y<-20||Y>h+20)return;
+    const dMpc=Math.hypot(dx,dy)*MPC,v=hb.H0*dMpc;
+    if(i!==hb.merkez){pts.push([dMpc,v]);const L=Math.min(40,dMpc/MPC*60);const ux=dx/Math.hypot(dx,dy),uy=dy/Math.hypot(dx,dy);
+      x.strokeStyle='rgba(255,122,107,.55)';x.lineWidth=1.5;x.beginPath();x.moveTo(X,Y);x.lineTo(X+ux*L,Y+uy*L);x.stroke();}
+    x.fillStyle=i===hb.merkez?'#f2c14e':g.c;x.beginPath();x.ellipse(X,Y,g.r*(i===hb.merkez?1.8:1),g.r*0.6*(i===hb.merkez?1.8:1),i,0,7);x.fill();});
+  x.fillStyle='#f2c14e';x.font='700 13px system-ui';x.textAlign='center';x.fillText(hb.merkez===0?'Biz (Samanyolu)':'Buradan bakıyorsun',w/2,h/2-14);
+  $('hUst').textContent='Ölçek: ×'+sayi(hb.a,2);
+  // grafik
+  const G=T.grafik;if(!G.w)return;const g=G.x,gw=G.w,gh=G.h,p=40;
+  g.fillStyle='#03040b';g.fillRect(0,0,gw,gh);g.strokeStyle='#232a4a';g.strokeRect(p,10,gw-p-10,gh-p-10);
+  const dMax=MPC*1.0,vMax=90*dMax;
+  g.fillStyle='#99a2c4';g.font='11px system-ui';g.textAlign='center';g.fillText('Uzaklık (milyon parsek)',p+(gw-p)/2,gh-6);
+  [0,100,200,300,400].forEach(d=>{const X=p+d/dMax*(gw-p-10);g.fillText(d,X,gh-p+14);});
+  g.save();g.translate(11,gh/2-10);g.rotate(-Math.PI/2);g.fillText('Uzaklaşma hızı (km/s)',0,0);g.restore();
+  g.textAlign='right';[0,10000,20000,30000].forEach(v=>{const Y=gh-p-v/vMax*(gh-p-20);g.fillText(v.toLocaleString('tr-TR'),p-4,Y+4);});
+  g.strokeStyle='rgba(242,193,78,.6)';g.beginPath();g.moveTo(p,gh-p);g.lineTo(p+(gw-p-10),gh-p-hb.H0*dMax/vMax*(gh-p-20));g.stroke();
+  g.fillStyle='#ff7a6b';pts.forEach(([d,v])=>{if(d>dMax)return;g.beginPath();g.arc(p+d/dMax*(gw-p-10),gh-p-v/vMax*(gh-p-20),3,0,7);g.fill();});
+  g.fillStyle='#f2c14e';g.textAlign='left';g.fillText('eğim = H₀ = '+hb.H0,p+8,24);
+}
+
+// ---- Döngü ----
+let onceki=performance.now();
+function dongu(t){const dt=Math.min(60,t-onceki);onceki=t;
+  if(aktif==='yorunge')kCiz(dt);else if(aktif==='yildiz')yCiz(dt);else if(aktif==='mercek')mCiz();else hCiz(dt);
+  requestAnimationFrame(dongu);}
+boyutla();requestAnimationFrame(dongu);
+try{if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});}catch(e){}
+window.__mul={k,y,m,hb,msNokta,sonu};
+}
+</script>
+<script src="../yardimci/geri.js"></script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+# MUL 𒀯 — Gök Laboratuvarı
+
+"Mul" Sümercede **yıldız** demektir; çivi yazısında üç "gök" işaretinin üst üste konmasıyla yazılır: 𒀯. Babillilerin bilinen en eski yıldız kataloğunun adı da MUL.APIN'dir.
+
+MUL, Türkçe, ücretsiz ve açık kaynak bir etkileşimli astrofizik laboratuvarıdır. Derste projeksiyonla gösterilebilir (⛶ Derste göster), öğrenciler telefonlarından oynayabilir. İnternetsiz çalışır. Bar Ailesi'nin bir parçasıdır.
+
+Adres: https://bar-ailesi.github.io/mul/
+
+## Laboratuvarlar
+
+1. **🪐 Yörüngeler (Kepler yasaları):** Büyük yarı ekseni ve basıklığı değiştir; eşit alan dilimleri, T² = a³, anlık hız (vis-viva). Merkür'den Halley kuyruklu yıldızına gerçek yörünge değerleri.
+2. **⭐ Yıldızın yaşamı (HR diyagramı):** Başlangıç kütlesini seç; ana dizi ömrü (t ≈ 10 milyar yıl × M⁻²·⁵), parlaklık (L ≈ M³·⁵), dev/süperdev evreleri ve sonu: beyaz cüce, nötron yıldızı ya da kara delik. Dev evreleri ve son durum sınırları şematiktir.
+3. **🕳️ Işığı büken kütle (kütleçekimsel mercek):** Nokta kütle mercek denklemi β = θ − θ_E²/θ ile her piksel gerçekten hesaplanır; merceği sürükle, Einstein halkasını ve çift görüntüyü gör. Arka plan: gökada, yıldız alanı ya da ızgara.
+4. **🌌 Genişleyen evren (Hubble yasası):** Gökadalar arasındaki uzay büyür; herhangi bir gökadadan bakınca diğerleri ondan uzaklaşır. Canlı v–d grafiği, H₀ ayarı ve 1/H₀ ile kaba evren yaşı.
+
+## Doğruluk
+
+Bağıntılar ders kitabı yaklaşımlarıdır ve sayfada açıkça belirtilmiştir. Bir hata ya da daha iyi bir anlatım önerin varsa [buradan yaz](https://github.com/bar-ailesi/bar-ailesi.github.io/issues/new?title=MUL%3A%20).
+
+## Yol haritası
+
+- Gezegen Avcısı: NASA TESS/Kepler açık verisinden gerçek ışık eğrilerinde ötegezegen geçişi arama
+- Gök Tengri'ye astrofizik katmanı (yıldızların uzaklığı, türü, yaşı)
+- Türkçe astrofizik bülteni
+
+Lisans: MIT

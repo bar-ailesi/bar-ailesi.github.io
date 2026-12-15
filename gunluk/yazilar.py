@@ -7,6 +7,22 @@ BURA = os.path.dirname(os.path.abspath(__file__))
 
 YAZILAR = [
   {
+    "ad": "mul-gok-laboratuvari",
+    "tarih": "2026-12-15", "tarih_yazi": "15 Aralık 2026",
+    "baslik": "MUL: Türkçe gök laboratuvarı",
+    "ozet": "Kepler yasaları, yıldızların yaşamı, ışığı büken kütle ve genişleyen evren: dokunarak öğrenilen, derste de kullanılabilen Türkçe astrofizik laboratuvarı.",
+    "govde": """
+<p>Gök Tengri ile gökyüzüne baktık. Şimdi bir adım öteye geçiyoruz: <a href="/mul/">MUL</a>, yani göğün nasıl işlediğini dokunarak öğrenebileceğin bir laboratuvar.</p>
+<p>Adı 5000 yıllık bir kelimeden geliyor: <b>mul</b>, Sümercede "yıldız" demek. Babillilerin bilinen en eski yıldız kataloğunun adı da MUL.APIN.</p>
+<h2>Dört laboratuvar</h2>
+<p><b>🪐 Yörüngeler:</b> Bir gezegenin yörüngesini basıklaştır, Güneş'e yaklaşınca nasıl hızlandığını izle. Kepler'in eşit alanlar yasasını renkli dilimlerle, T² = a³ bağıntısını Merkür'den Halley kuyruklu yıldızına gerçek değerlerle gör.</p>
+<p><b>⭐ Yıldızın yaşamı:</b> Bir yıldızın kütlesini seç, hayatını oynat. Hertzsprung–Russell diyagramında ana diziden kırmızı deve, oradan beyaz cüceye; ya da süperdevden süpernovaya, nötron yıldızına ve kara deliğe giden yolu izle. 10 kat kütleli bir yıldızın neden yüzlerce kat kısa yaşadığını gör.</p>
+<p><b>🕳️ Işığı büken kütle:</b> Einstein'ın kütleçekimsel mercek denklemi ekrandaki her noktada gerçekten hesaplanıyor. Merceği arkadaki gökadanın tam önüne getirince <b>Einstein halkası</b> beliriyor.</p>
+<p><b>🌌 Genişleyen evren:</b> Gökadalar arasındaki uzay büyüyor; hangi gökadadan bakarsan bak, ötekiler senden uzaklaşıyor. Hubble yasasının grafiği canlı çiziliyor, H₀'dan evrenin yaşı kabaca hesaplanıyor.</p>
+<p>MUL ücretsiz, Türkçe ve internetsiz çalışıyor. <b>⛶ Derste göster</b> düğmesiyle tam ekran olup projeksiyona yansıtılabiliyor. Öğretmenler ve öğrenciler için yapıldı; bir hata görürsen ya da yeni bir laboratuvar istersen <a href="https://github.com/bar-ailesi/bar-ailesi.github.io/issues/new?title=MUL%3A%20">buradan yaz</a>.</p>
+"""
+  },
+  {
     "ad": "gok-tengri-yayinda",
     "tarih": "2026-12-15", "tarih_yazi": "15 Aralık 2026",
     "baslik": "Gök Tengri: telefonunu göğe tut",
