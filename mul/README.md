@@ -13,13 +13,15 @@ Adres: https://bar-ailesi.github.io/mul/
 3. **🕳️ Işığı büken kütle (kütleçekimsel mercek):** Nokta kütle mercek denklemi β = θ − θ_E²/θ ile her piksel gerçekten hesaplanır; merceği sürükle, Einstein halkasını ve çift görüntüyü gör. Arka plan: gökada, yıldız alanı ya da ızgara.
 4. **🌌 Genişleyen evren (Hubble yasası):** Gökadalar arasındaki uzay büyür; herhangi bir gökadadan bakınca diğerleri ondan uzaklaşır. Canlı v–d grafiği, H₀ ayarı ve 1/H₀ ile kaba evren yaşı.
 
+5. **🔭 Gezegen avcısı (gerçek NASA TESS verisi):** WASP-126, LHS 3844 ve Pi Mensae yıldızlarının TESS 1. sektör ışık eğrileri doğrudan NASA'nın MAST arşivinden (archive.stsci.edu) indirilir ve telefonda saklanır. Düşüşleri sen işaretlersin; Bar da yıldızın yavaş değişimini çıkarıp Kutu Biçimli En Küçük Kareler (BLS) yöntemiyle binlerce dönemi dener, geçişleri bulur, eğriyi katlar ve gezegenin yarıçapını hesaplar. Bulduğu dönemler yayımlanmış değerlerle karşılaştırılır (üçünde de birebir: 3,289 gün, 11,1 saat, 6,268 gün).
+
 ## Doğruluk
 
 Bağıntılar ders kitabı yaklaşımlarıdır ve sayfada açıkça belirtilmiştir. Bir hata ya da daha iyi bir anlatım önerin varsa [buradan yaz](https://github.com/bar-ailesi/bar-ailesi.github.io/issues/new?title=MUL%3A%20).
 
 ## Yol haritası
 
-- Gezegen Avcısı: NASA TESS/Kepler açık verisinden gerçek ışık eğrilerinde ötegezegen geçişi arama
+- Gezegen avcısına daha çok yıldız ve sektör; bilinen gezegeni olmayan ve çift yıldız (tuzak) örnekleri
 - Gök Tengri'ye astrofizik katmanı (yıldızların uzaklığı, türü, yaşı)
 - Türkçe astrofizik bülteni
 

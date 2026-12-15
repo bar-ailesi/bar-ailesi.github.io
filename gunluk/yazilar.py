@@ -7,6 +7,20 @@ BURA = os.path.dirname(os.path.abspath(__file__))
 
 YAZILAR = [
   {
+    "ad": "gezegen-avcisi",
+    "tarih": "2026-12-15", "tarih_yazi": "15 Aralık 2026",
+    "baslik": "Gezegen avcısı: NASA'nın gerçek verisinde gezegen ara",
+    "ozet": "MUL'un beşinci laboratuvarı: TESS uydusunun gerçek ölçümlerinde ötegezegen geçişlerini sen bul, Bar da bulsun, sonuçları bilimsel yayınlarla karşılaştır.",
+    "govde": """
+<p><a href="/mul/#avci">MUL'un yeni laboratuvarı</a> bu sefer benzetim değil, <b>gerçek bilim</b>. NASA'nın gezegen avlayan TESS uydusunun 2018 yazında ölçtüğü üç yıldızın ışığı, doğrudan NASA'nın arşivinden telefonuna iniyor.</p>
+<h2>Düşüşleri bul</h2>
+<p>Bir gezegen yıldızının önünden geçerken yıldızın ışığı biraz azalır. Grafikte bu kısa düşüşleri arıyor, üstlerine dokunarak işaretliyorsun. Sonra <b>🤖 Bar da arasın</b> diyorsun: Bar yıldızın kendi dalgalanmalarını çıkarıyor, binlerce olası dönemi tek tek deniyor ve geçişleri buluyor. İşaretlerin ne kadar doğru, hemen görüyorsun.</p>
+<h2>Sonuçlar gerçek</h2>
+<p>Bar üç gezegenin de dönemini bilimsel yayınlardaki değerle birebir aynı buldu: <b>WASP-126 b</b> 3,289 günde bir dönen bir gaz devi (Jüpiter büyüklüğünde), <b>LHS 3844 b</b> bir kırmızı cücenin çevresinde 11 saatte bir dönen kayalık bir gezegen (Dünya'nın 1,2 katı), <b>Pi Mensae c</b> ise TESS'in bulduğu ilk gezegen (Dünya'nın 2 katı). Işıktaki azalmadan gezegenin büyüklüğünü de hesaplıyor; değerler yayınlanmış olanlarla birkaç yüzde içinde örtüşüyor.</p>
+<p>Pi Mensae c'nin düşüşü o kadar sığ ki (yalnızca on binde 2,5) çıplak gözle bulmak gerçekten zor. Dene bakalım, bulabilecek misin?</p>
+"""
+  },
+  {
     "ad": "mul-gok-laboratuvari",
     "tarih": "2026-12-15", "tarih_yazi": "15 Aralık 2026",
     "baslik": "MUL: Türkçe gök laboratuvarı",

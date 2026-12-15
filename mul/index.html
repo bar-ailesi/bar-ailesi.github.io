@@ -448,7 +448,7 @@ function duzelt(t,f){const out=new Array(f.length);let j0=0,j1=0;const W=0.375;
 async function aSec(h,btn){
   if(av.yukleniyor)return;av.h=h;av.isaret=[];av.bls=null;av.veri=null;kartlar().forEach(b=>b.style.borderColor=b===btn?'var(--acc)':'');
   $('aBar').disabled=true;$('aP').textContent=$('aD').textContent=$('aR').textContent='—';$('aSen').textContent='0';
-  $('aYildiz').textContent=h.not;$('aUst').textContent=h.ad+' · TIC '+h.tic;
+  $('aYildiz').textContent=h.not;$('aUst').textContent=h.ad;
   $('aSonuc').innerHTML='<p>NASA arşivinden veri indiriliyor…</p>';av.yukleniyor=true;
   try{
     const url='https://archive.stsci.edu/missions/tess/tid/s0001/'+h.yol+'/tess2018206045859-s0001-'+h.tic.padStart(16,'0')+'-0120-s_lc.fits';
@@ -505,7 +505,7 @@ function karsilastir(){
   const rStar=v.rad||1,k=Math.sqrt(b.derin),rpDunya=k*rStar*109.1,rpJup=k*rStar*9.73;
   $('aP').textContent=b.P<1?sayi(b.P*24,1)+' saat':sayi(b.P,2)+' gün';
   $('aD').textContent=b.derin>=0.001?'%'+sayi(b.derin*100,2):sayi(b.derin*1e6,0)+' ppm';
-  $('aR').textContent=rpDunya>15?sayi(rpJup,2)+' Jüpiter':sayi(rpDunya,1)+' Dünya';
+  $('aR').textContent=rpDunya>6?sayi(rpJup,2)+' Jüpiter':sayi(rpDunya,1)+' Dünya';
   const fark=Math.abs(b.P-h.bilP)/h.bilP;
   let html='<p><b>Bar '+gercek.length+' geçiş buldu.</b> ';
   if(av.isaret.length){
@@ -514,8 +514,8 @@ function karsilastir(){
     html+='. ';
     if(dogru===gercek.length&&!yanlis)html+='Mükemmel, gerçek bir gezegen avcısısın! 🎉';
   }else html+='İşaret koymadın; istersen grafikteki düşüşlere dokunup tekrar dene.';
-  html+='</p><p>Bulunan dönem <b>'+(b.P<1?sayi(b.P*24,2)+' saat':sayi(b.P,3)+' gün')+'</b>; bilimsel yayınlardaki değer <b>'+(h.bilP<1?sayi(h.bilP*24,2)+' saat':sayi(h.bilP,3)+' gün')+'</b>'+(fark<0.01?' ✓ aynı!':fark<0.05?' (çok yakın)':' (farklı: bu sefer Bar yanılmış olabilir)')+'.</p>';
-  html+='<p>Işık %'+sayi(b.derin*100,3)+' azalıyor. Yıldızın yarıçapı '+sayi(rStar,2)+' Güneş olduğuna göre gezegenin yarıçapı yaklaşık <b>'+(rpDunya>15?sayi(rpJup,2)+' Jüpiter':sayi(rpDunya,1)+' Dünya')+'</b>. Yayınlanmış değer: '+h.bilR+'. Bu gezegen: <b>'+h.gez+'</b>.</p>';
+  html+='</p><p>Bulunan dönem <b>'+(b.P<1?sayi(b.P*24,2)+' saat':sayi(b.P,3)+' gün')+'</b>; bilimsel yayınlardaki değer <b>'+(h.bilP<1?sayi(h.bilP*24,2)+' saat':sayi(h.bilP,3)+' gün')+'</b>'+(fark<0.01?' ✓ aynı!':fark<0.05?' (çok yakın).':' (farklı: bu sefer Bar yanılmış olabilir).')+'</p>';
+  html+='<p>Işık %'+sayi(b.derin*100,3)+' azalıyor. Yıldızın yarıçapı '+sayi(rStar,2)+' Güneş olduğuna göre gezegenin yarıçapı yaklaşık <b>'+(rpDunya>6?sayi(rpJup,2)+' Jüpiter ('+sayi(rpDunya,1)+' Dünya)':sayi(rpDunya,1)+' Dünya')+'</b>. Yayınlanmış değer: '+h.bilR+'. Bu gezegen: <b>'+h.gez+'</b>.</p>';
   if(b.sde<6)html+='<p class="not">Sinyal zayıf (belirginlik '+sayi(b.sde,1)+'). Gökbilimciler böyle bir adayı ancak başka ölçümlerle doğrulayınca gezegen sayar.</p>';
   $('aSonuc').innerHTML=html;aSon='';
 }
@@ -538,7 +538,7 @@ function aCiz(){
   x.fillStyle='#c4d4ff';for(let i=0;i<v.t.length;i++)x.fillRect(X(v.t[i])-0.6,Y(f[i])-0.6,1.4,1.4);
   // kullanıcının işaretleri
   av.isaret.forEach(tm=>{x.strokeStyle='#6fd3ff';x.lineWidth=2;x.beginPath();x.moveTo(X(tm),32);x.lineTo(X(tm),h-30);x.stroke();x.fillStyle='#6fd3ff';x.beginPath();x.moveTo(X(tm)-6,30);x.lineTo(X(tm)+6,30);x.lineTo(X(tm),40);x.fill();});
-  $('aSay').textContent=av.bls?'Sarı: Bar\'ın bulduğu geçişler · Mavi: senin işaretlerin':'Düşüşe dokun: işaretle';
+  $('aSay').textContent=av.bls?'Sarı: Bar · Mavi: sen':'Düşüşe dokun: işaretle';
   // katlanmış eğri
   const kx=K.x,kw=K.w,kh=K.h;kx.fillStyle='#03040b';kx.fillRect(0,0,kw,kh);if(!av.bls)return;
   const b=av.bls,ph=[],pf=[];const pen=Math.min(0.5,Math.max(b.sure*3/b.P,0.12));
