@@ -7,6 +7,19 @@ BURA = os.path.dirname(os.path.abspath(__file__))
 
 YAZILAR = [
   {
+    "ad": "yultuz-gok-bulteni",
+    "tarih": "2026-12-15", "tarih_yazi": "15 Aralık 2026",
+    "baslik": "Yultuz: her hafta kendiliğinden yazılan gök bülteni",
+    "ozet": "Bu hafta gökte ne var? Ay, gezegenler, buluşmalar, meteor yağmurları ve tutulmalar; telefonunun hesapladığı Türkçe haftalık gök bülteni.",
+    "govde": """
+<p>Yeni bir şey: <a href="/yultuz/">Yultuz</a>, haftalık Türkçe gök bülteni. Adı Eski Türkçede "yıldız" demek.</p>
+<h2>Kimse yazmıyor, kendisi hesaplıyor</h2>
+<p>Yultuz bir sunucudan haber çekmiyor. Sayfayı açtığında telefonun o haftanın gökyüzünü baştan hesaplıyor: Ay'ın evrelerini, gezegenlerin akşam mı sabah mı, hangi yönde görüleceğini, haftanın her saatini tarayarak Ay ile gezegenlerin ve parlak yıldızların (Ülker, Aldebaran, Antares…) yan yana geleceği anları. Meteor yağmurları, Ay ve Güneş tutulmaları, ekinoks ve gündönümleri, süper Ay, gezegenlerin karşı konumları da bulunduğun yere göre listeleniyor. Her olayın altında "nasıl görülür" notu var: saat, yön, ufkun kaç derece üstünde.</p>
+<h2>Paylaşmak için yapıldı</h2>
+<p><b>📤 Bülteni paylaş</b> düğmesi haftanın özetini tek dokunuşla WhatsApp'a gönderiyor. Büyük yazı seçeneği ve yazdırma desteği de var; ‹ › ile gelecek haftalara bakabilirsin. Bu hafta Geminid meteor yağmuru ve kış gündönümü var; bir göz at.</p>
+"""
+  },
+  {
     "ad": "gok-tengri-yildiz-kimligi",
     "tarih": "2026-12-15", "tarih_yazi": "15 Aralık 2026",
     "baslik": "Gök Tengri: her yıldızın bir kimliği var",
