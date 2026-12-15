@@ -336,7 +336,7 @@ function fizikHtml(n){
   const Mv=pc?n.mag-5*Math.log10(pc/10):Mv0;
   const harf=(sp.match(/[OBAFGKMCS]/)||[''])[0];const [ev,aciklama]=evre(sp,Mv,T);
   h+='<dt>Türü</dt><dd>'+(harf?harf+' türü, '+(SINIF[harf]||'')+' ':'')+ev+(sp?' <span class="mu">('+esc(sp.split(/\s/)[0])+')</span>':'')+'</dd>';
-  h+='<dt>Yüzey sıcaklığı</dt><dd>yaklaşık '+bicim(Math.round(T/100)*100,0)+' °C <span class="mu">(Güneş: 5.500 °C)</span></dd>';
+  h+='<dt>Yüzey sıcaklığı</dt><dd>yaklaşık '+bicim(Math.round((T-273)/100)*100,0)+' °C <span class="mu">(Güneş: 5.500 °C)</span></dd>';
   if(L&&ev!=='beyaz cüce'){const R=Math.sqrt(L)*(5772/T)**2;
     h+='<dt>Işık gücü</dt><dd>'+(L>=1?'Güneş\'ten '+kat(L)+' kat parlak':'Güneş\'in '+kat(1/L)+'\'de biri kadar')+'</dd>';
     h+='<dt>Büyüklüğü</dt><dd>'+(R>=1.15?'Güneş\'ten yaklaşık '+kat(R)+' kat büyük':R<=0.87?'Güneş\'in yaklaşık '+kat(R*100)+'%\'si kadar':'Güneş\'le hemen hemen aynı')+(R>150?' (Güneş\'in yerinde olsaydı '+(R>215?'Dünya\'yı da yutardı':'Merkür ve Venüs\'ü yutardı')+')':'')+'</dd>';
