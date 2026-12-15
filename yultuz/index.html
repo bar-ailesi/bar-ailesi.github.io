@@ -155,8 +155,8 @@ function hesapla(){
   const gezH=GOZ.map(b=>{const t=A.MakeTime(orta),il=A.Illumination(b,t),gs=A.AngleFromSun(b,t);const ak=new Date(bat.getTime()+45*60e3),sb=new Date(dog.getTime()-45*60e3);
     const ha=ufuk(b,ak),hs=ufuk(b,sb);let ne;
     if(gs<12)ne='Güneş\'e çok yakın, bu hafta görülmüyor.';
-    else if(ha.altitude>5){const bt=riseSet(b,ak,-1,1);ne='Akşam '+yon(ha.azimuth)+' gökyüzünde'+(bt?', '+saat(bt)+' civarında batıyor':', gece boyunca gökte')+'.';}
-    else if(hs.altitude>5){const dg=riseSet(b,new Date(sb.getTime()-12*36e5),+1,1);ne='Sabah '+yon(hs.azimuth)+' gökyüzünde'+(dg?', '+saat(dg)+' civarında doğuyor':'')+'.';}
+    else if(ha.altitude>5){const bt=riseSet(b,ak,-1,1);ne='Akşam '+yon(ha.azimuth)+' gökyüzünde'+(bt?'; '+saat(bt)+' civarında batıyor':'; gece boyunca gökte')+'.';}
+    else if(hs.altitude>5){const dg=riseSet(b,new Date(sb.getTime()-12*36e5),+1,1);const hh=dg?dg.getHours():5;ne=(dg?(hh>=17||hh<2?'Gece ':'Sabah ')+saat(dg)+' civarında doğuyor; ':'')+'gün ağarırken '+yon(hs.azimuth)+' gökyüzünde.';}
     else {const dg=riseSet(b,ak,+1,1);ne=dg&&dg<sb?'Gece '+saat(dg)+' civarında doğuyor.':'Bu hafta görmek zor.';}
     const mag=il.mag;const p=mag<-3?'Gökteki en parlak nokta':mag<-1.5?'Çok parlak':mag<0.5?'Parlak':mag<1.5?'Kolay görülür':'Sönükçe';
     return '<div class="kart"><span class="nok" style="background:'+RENK[b]+'"></span><div><b>'+GEZ[b]+'</b>'+ne+' <span class="mu">'+p+' ('+mag.toLocaleString('tr-TR',{maximumFractionDigits:1})+' kadir) · '+esc(takimAd(b,orta))+' takımyıldızında</span></div></div>';}).join('');
