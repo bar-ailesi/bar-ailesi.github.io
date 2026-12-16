@@ -360,8 +360,8 @@ $('yedekDosya').onchange=async()=>{const f=$('yedekDosya').files[0];if(!f)return
 
 async function paylasimAl(){
   try{const q=new URLSearchParams(location.search);if(!q.has('paylasim')||!('caches' in window))return;history.replaceState(null,'',location.pathname);
-    const c=await caches.open('kulkak-paylasim');const r=await c.match('ses');if(!r)return;const n=await c.match('ses-ad');
-    const blob=await r.blob();const ad=n?await n.text():'Paylaşılan ses kaydı';await c.delete('ses');await c.delete('ses-ad');
+    const c=await caches.open('kulkak-paylasim');const r=await c.match('/kulkak/ses');if(!r)return;const n=await c.match('/kulkak/ses-ad');
+    const blob=await r.blob();const ad=n?await n.text():'Paylaşılan ses kaydı';await c.delete('/kulkak/ses');await c.delete('/kulkak/ses-ad');
     let s=0;try{const AC=window.AudioContext||window.webkitAudioContext;const x=new AC();const ab=await x.decodeAudioData(await blob.arrayBuffer());s=ab.duration;x.close();}catch(e){}
     const o={id:'a'+Date.now().toString(36),tarih:Date.now(),kat:'Paylaşılan',soru:'',baslik:ad.replace(/\.[a-z0-9]+$/i,'')||'Paylaşılan ses kaydı',sure:s,ses:blob,tur:blob.type||'audio/ogg',metin:''};
     await koy(o);await listele();aniAc(o.id,true);
