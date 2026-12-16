@@ -7,6 +7,17 @@ BURA = os.path.dirname(os.path.abspath(__file__))
 
 YAZILAR = [
   {
+    "ad": "yultuz-gokte-goster",
+    "tarih": "2026-12-16", "tarih_yazi": "16 Aralık 2026",
+    "baslik": "Bültenden göğe tek dokunuş: Gökte göster",
+    "ozet": "Yultuz'daki her olayın altında artık bir düğme var: Gök Tengri tam o saatte açılıyor ve yeşil ok seni o gezegene, yıldıza ya da Ay'a götürüyor.",
+    "govde": """
+<p><a href="/yultuz/">Yultuz</a> bülteninde "22 Aralık akşamı Ay ile Ülker yan yana" yazıyorsa, şimdi altındaki <b>🔭 Gökte göster</b> düğmesine dokunabilirsin. <a href="/gok/">Gök Tengri</a> o akşamın 18:39'unda açılıyor, bakışı doğuya çeviriyor, Ülker'i işaretliyor; Ay da hemen yanında duruyor. Telefonu göğe tutarsan yeşil ok seni oraya götürüyor.</p>
+<p>Bülten "ne olacak" diyor, Gök Tengri "nereye bakacağını" gösteriyor. Gök Tengri'nin Bul listesine de bu haftanın olaylarına giden bir bağlantı eklendi.</p>
+<p>Bu arada Gök Tengri'deki Ay çizimi de düzeltildi: hilal, yarım Ay ve dolunay artık gökteki gibi görünüyor.</p>
+"""
+  },
+  {
     "ad": "yultuz-gok-bulteni",
     "tarih": "2026-12-15", "tarih_yazi": "15 Aralık 2026",
     "baslik": "Yultuz: her hafta kendiliğinden yazılan gök bülteni",
