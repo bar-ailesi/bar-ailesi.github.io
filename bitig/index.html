@@ -73,7 +73,7 @@ body.acik .uyari{background:#fde8e1}
 #kitap .bolum .tarih{font-size:15px;color:var(--mu);margin-bottom:8px;font-family:system-ui,sans-serif}
 #kitap .bolum p{margin:0 0 10px;font-size:20px;line-height:1.7}
 @media print{
-  header,.yazdirma,#bar-yardimci-geri{display:none!important}
+  header,footer,.yazdirma,#bar-yardimci-geri{display:none!important}
   body{background:#fff!important;color:#000!important;--acc:#7a4b0a;--mu:#555}
   main{max-width:none;padding:0}
   .gorunum{display:none!important}#gKitap{display:block!important}
@@ -157,7 +157,7 @@ body.acik .uyari{background:#fde8e1}
   <label class="alan">Anıları anlatan kişinin adı (kitabın kapağında yazar)<input type="text" id="ayAd" placeholder="Örn. Leman Panya"></label>
   <label class="alan">Kitabın adı<input type="text" id="ayKitap" placeholder="Hayatımdan anılar"></label>
   <label class="alan">Yazıya çevirme kalitesi
-    <select id="ayKalite"><option value="onnx-community/whisper-base">Hızlı (daha küçük indirme)</option><option value="onnx-community/whisper-small">Daha doğru (daha büyük indirme, yavaş)</option></select></label>
+    <select id="ayKalite"><option value="onnx-community/whisper-small">Daha doğru (önerilen; ilk seferde büyük indirme)</option><option value="onnx-community/whisper-base">Hızlı (daha az doğru)</option></select></label>
   <div class="r" style="margin-bottom:12px"><button id="yaziBtn">🔠 Yazı boyu</button><button id="renkBtn">🌓 Açık / koyu</button></div>
   <div class="kart">
     <b>Yedek</b>
@@ -188,7 +188,7 @@ const SORULAR={
  'Unutulmayanlar':['Hayatının en mutlu günü hangisiydi?','Seni çok güldüren bir anını anlat.','Tarihte tanık olduğun önemli bir olay var mı? Nerede, nasıl duydun?','Hiç unutamadığın bir insan var mı? Onu anlat.']
 };
 const KAT=Object.keys(SORULAR);
-const ay={ad:'',kitap:'',kalite:'onnx-community/whisper-base',fs:20,acik:false};
+const ay={ad:'',kitap:'',kalite:'onnx-community/whisper-small',fs:20,acik:false};
 try{Object.assign(ay,JSON.parse(localStorage.getItem('bitig-ayar')||'{}'));}catch(e){}
 const sakla=()=>{try{localStorage.setItem('bitig-ayar',JSON.stringify(ay));}catch(e){}};
 function stilUygula(){document.documentElement.style.setProperty('--fs',ay.fs+'px');document.body.style.setProperty('--fs',ay.fs+'px');document.body.classList.toggle('acik',!!ay.acik);}
