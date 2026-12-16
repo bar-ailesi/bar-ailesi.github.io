@@ -7,7 +7,7 @@
 <title>Gök Tengri — Telefonla gökyüzü</title>
 <meta name="description" content="Gök Tengri: telefonunu gökyüzüne tut; yıldızları, gezegenleri, Ay'ı ve takımyıldızları Türkçe adlarıyla ve Eski Türk efsaneleriyle göster. İnternetsiz çalışır. Bar Ailesi.">
 <link rel="canonical" href="https://bar-ailesi.github.io/gok/">
-<link rel="manifest" href="manifest.webmanifest">
+<link rel="manifest" href="/mul/manifest.webmanifest">
 <link rel="icon" href="icons/icon-32.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <style>
@@ -55,13 +55,14 @@ button[aria-pressed="true"]{border-color:var(--acc);color:var(--acc)}
 .hr{width:100%;max-width:320px;display:block;margin:6px 0;background:#0b0f1e;border-radius:8px}
 </style>
 </head>
-<body>
+<body class="gok-sayfa">
 <canvas id="gok" aria-label="Gökyüzü haritası"></canvas>
 
 <div class="ust">
   <div class="logo" aria-hidden="true"></div>
   <div><h1>Gök Tengri</h1><p id="yer">İstanbul</p></div>
   <div class="sp"></div>
+  <span data-mul-menu></span>
   <button id="bulBtn" aria-label="Şu an görülebilenler">🔭 Bul</button>
   <button id="kirmiziBtn" aria-pressed="false" aria-label="Gece görüşü kırmızı ekran">🔴</button>
 </div>
@@ -124,6 +125,7 @@ const ESKI={
 // ---- Durum ----
 const ay={lat:41.01,lon:28.97,yer:'İstanbul',kirmizi:false};
 try{Object.assign(ay,JSON.parse(localStorage.getItem('gok-tengri')||'{}'));}catch(e){}
+try{const g=localStorage.getItem('mul-gece');if(g!==null)ay.kirmizi=g==='1';}catch(e){}
 const sakla=()=>{try{localStorage.setItem('gok-tengri',JSON.stringify(ay));}catch(e){}};
 let zamanFark=0, canli=true;
 const kam={az:180,alt:35,fov:90};   // elle bakış
@@ -451,7 +453,7 @@ $('telBtn').onclick=()=>tel?telKapat():telAc();
 
 // ---- Gece görüşü ----
 const kirmiziUygula=()=>{document.body.classList.toggle('kirmizi',ay.kirmizi);$('kirmiziBtn').setAttribute('aria-pressed',ay.kirmizi);};
-$('kirmiziBtn').onclick=()=>{ay.kirmizi=!ay.kirmizi;kirmiziUygula();sakla();};
+$('kirmiziBtn').onclick=()=>{ay.kirmizi=!ay.kirmizi;kirmiziUygula();sakla();try{localStorage.setItem('mul-gece',ay.kirmizi?'1':'0');}catch(e){}};
 
 yerYaz();kirmiziUygula();hesapla();
 // Açılışta en ilginç yöne bak: ufkun üstündeki en parlak gezegen ya da Ay
@@ -468,6 +470,7 @@ try{if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serv
 window.__gok={nesneler:()=>nesneler,hesapla,kam,ay,sec,altAz,yon};
 }
 </script>
+<script src="/mul/mul-menu.js" data-bolum="gok"></script>
 <script src="../yardimci/geri.js"></script>
 </body>
 </html>

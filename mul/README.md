@@ -1,4 +1,14 @@
-# MUL 𒀯 — Gök Laboratuvarı
+# MUL — Bar'ın gök evi
+
+MUL üç bölümlü tek bir uygulamadır; hepsi aynı "☰ MUL" menüsünü ve aynı ayarları (gece modu, büyük yazı, konum) paylaşır, telefona tek uygulama olarak kurulur ve internetsiz çalışır:
+
+- **🔭 Gök Tengri** (`/gok/`): telefonla gökyüzü haritası, yıldız kimlik kartları, Eski Türk gök bilgisi.
+- **📰 Yultuz** (`/yultuz/`): her hafta kendiliğinden hesaplanan Türkçe gök bülteni.
+- **🧪 Laboratuvarlar** (`/mul/#yorunge` …): aşağıda.
+
+Ortak menü `mul-menu.js` dosyasındadır; tek uygulama bildirimi `manifest.webmanifest` (kapsam `/`). Eski bağlantılar (`/gok/`, `/yultuz/`, `/mul/#avci`) aynen çalışır.
+
+## Laboratuvarlar
 
 "Mul" Sümercede **yıldız** demektir; çivi yazısında üç "gök" işaretinin üst üste konmasıyla yazılır: 𒀯. Babillilerin bilinen en eski yıldız kataloğunun adı da MUL.APIN'dir.
 

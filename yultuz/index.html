@@ -7,7 +7,7 @@
 <title>Yultuz — Haftalık Türkçe gök bülteni</title>
 <meta name="description" content="Yultuz: bu hafta gökte ne var? Ay evreleri, gezegenler, Ay ile gezegenlerin buluşmaları, meteor yağmurları ve tutulmalar. Her hafta kendiliğinden güncellenen Türkçe gök bülteni. Bar Ailesi.">
 <link rel="canonical" href="https://bar-ailesi.github.io/yultuz/">
-<link rel="manifest" href="manifest.webmanifest">
+<link rel="manifest" href="/mul/manifest.webmanifest">
 <link rel="icon" href="icons/icon-32.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <style>
@@ -56,7 +56,7 @@ footer a{color:var(--mavi)}
 </head>
 <body>
 <main>
-<header><div class="logo" aria-hidden="true"></div><h1>Yultuz<small>Haftalık Türkçe gök bülteni · <i>yultuz</i>, Eski Türkçede "yıldız"</small></h1></header>
+<header><div class="logo" aria-hidden="true"></div><h1>Yultuz<small>MUL · haftalık Türkçe gök bülteni · <i>yultuz</i>, Eski Türkçede "yıldız"</small></h1><span style="margin-left:auto" data-mul-menu></span></header>
 <div class="hafta"><button id="once" aria-label="Önceki hafta">‹ Önceki</button><b id="aralik">…</b><button id="sonra" aria-label="Sonraki hafta">Sonraki ›</button></div>
 <p class="yer"><span id="yerAd">İstanbul</span> için hesaplandı · <button id="konum">📍 Konumum</button></p>
 <div id="icerik"><p class="yuk">Gökyüzü hesaplanıyor…</p></div>
@@ -64,6 +64,7 @@ footer a{color:var(--mavi)}
   <button id="paylas">📤 Bülteni paylaş</button>
   <button id="buyut" aria-pressed="false">🔠 Büyük yazı</button>
   <a class="dug" href="/gok/">🔭 Gök Tengri'de gör</a>
+  <a class="dug" href="/mul/#yorunge">🧪 MUL laboratuvarları</a>
 </div>
 <footer>
 <p>Bu bülten bir sunucudan gelmiyor: her açılışta telefonun gökyüzünü kendisi hesaplıyor, bu yüzden her hafta kendiliğinden yenileniyor ve internetsiz de çalışıyor. Konumlar <a href="https://github.com/cosinekitty/astronomy">Astronomy Engine</a> (MIT) ile hesaplanır. Meteor yağmuru tarihleri Uluslararası Meteor Örgütü'nün (IMO) yıllık takviminden yaklaşık değerlerdir. Saatler telefonunun saat dilimindedir.</p>
@@ -84,7 +85,7 @@ const YILDIZ=[['Ülker (Pleiades)',56.75,24.12,17702],['Aldebaran',68.98,16.51,2
 const METEOR=[['Kuadrantidler',1,3,110,'Çoban'],['Liridler',4,22,18,'Çalgı (Lir)'],['Eta Akuaridler',5,6,50,'Kova'],['Güney Delta Akuaridler',7,30,25,'Kova'],['Perseidler',8,12,100,'Kahraman (Perseus)'],['Drakonidler',10,8,10,'Ejderha'],['Orionidler',10,21,20,'Avcı'],['Leonidler',11,17,15,'Aslan'],['Geminidler',12,14,150,'İkizler'],['Ursidler',12,22,10,'Küçük Ayı']];
 let yer={lat:41.01,lon:28.98,yer:'İstanbul'};
 try{const g=JSON.parse(localStorage.getItem('gok-tengri')||'{}');if(typeof g.lat==='number'){yer.lat=g.lat;yer.lon=g.lon;yer.yer=g.yer||'Konumun';}}catch(e){}
-let ofs=0;try{if(localStorage.getItem('yultuz-buyuk')==='1')document.body.classList.add('buyuk');}catch(e){}
+let ofs=0;
 const gozlemci=()=>new A.Observer(yer.lat,yer.lon,0);
 const gun=d=>d.toLocaleDateString('tr-TR',{day:'numeric',month:'long',weekday:'long'});
 const kisaGun=d=>d.toLocaleDateString('tr-TR',{day:'numeric',month:'long'});
@@ -179,8 +180,8 @@ function hesapla(){
 }
 function ciz(){$('icerik').innerHTML='<p class="yuk">Gökyüzü hesaplanıyor…</p>';setTimeout(()=>{try{hesapla();}catch(e){$('icerik').innerHTML='<div class="kart">Hesaplamada bir sorun çıktı: '+esc(e.message)+'</div>';}},30);}
 $('once').onclick=()=>{ofs--;ciz();};$('sonra').onclick=()=>{ofs++;ciz();};
-$('buyut').onclick=()=>{const b=document.body.classList.toggle('buyuk');$('buyut').setAttribute('aria-pressed',b);try{localStorage.setItem('yultuz-buyuk',b?'1':'0');}catch(e){}};
-$('buyut').setAttribute('aria-pressed',document.body.classList.contains('buyuk'));
+$('buyut').onclick=()=>{let b=false;try{b=localStorage.getItem('mul-buyuk')!=='1';localStorage.setItem('mul-buyuk',b?'1':'0');}catch(e){}if(window.mulAyarUygula)mulAyarUygula();$('buyut').setAttribute('aria-pressed',b);};
+setTimeout(()=>$('buyut').setAttribute('aria-pressed',document.body.classList.contains('buyuk')),0);
 $('konum').onclick=()=>{if(!navigator.geolocation)return;$('konum').textContent='⏳';navigator.geolocation.getCurrentPosition(p=>{yer={lat:p.coords.latitude,lon:p.coords.longitude,yer:'Konumun'};
   try{const g=JSON.parse(localStorage.getItem('gok-tengri')||'{}');Object.assign(g,yer);localStorage.setItem('gok-tengri',JSON.stringify(g));}catch(e){}$('konum').textContent='📍 Konumum';ciz();},()=>{$('konum').textContent='📍 Konumum';},{timeout:15000});};
 $('paylas').onclick=async()=>{const y=window.__yultuz;if(!y)return;let t='🌌 Yultuz gök bülteni · '+$('aralik').textContent+'\n\n';
@@ -189,9 +190,9 @@ $('paylas').onclick=async()=>{const y=window.__yultuz;if(!y)return;let t='🌌 Y
   try{await navigator.clipboard.writeText(t);$('paylas').textContent='✅ Kopyalandı';setTimeout(()=>$('paylas').textContent='📤 Bülteni paylaş',2000);}catch(e){}};
 const p=new URLSearchParams(location.search);if(p.get('hafta'))ofs=parseInt(p.get('hafta'))||0;
 ciz();
-if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 </script>
+<script src="/mul/mul-menu.js" data-bolum="yultuz"></script>
 <script src="../yardimci/geri.js"></script>
 </body>
 </html>

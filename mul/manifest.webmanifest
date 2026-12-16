@@ -1,16 +1,66 @@
 {
-  "name": "MUL — Gök Laboratuvarı",
+  "id": "/mul/",
+  "name": "MUL — Bar'ın gök evi",
   "short_name": "MUL",
-  "description": "Türkçe etkileşimli astrofizik laboratuvarı: Kepler yasaları, yıldızların yaşamı, kütleçekimsel mercek, genişleyen evren.",
+  "description": "Gök Tengri ile göğe bak, Yultuz ile bu hafta gökte ne var öğren, laboratuvarlarda göğün nasıl işlediğini keşfet. Türkçe, ücretsiz, internetsiz.",
   "lang": "tr",
-  "start_url": "./",
-  "scope": "./",
+  "start_url": "/mul/",
+  "scope": "/",
   "display": "standalone",
   "background_color": "#070914",
   "theme_color": "#070914",
   "icons": [
-    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png"},
-    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png"},
-    {"src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+    {
+      "src": "/mul/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/mul/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/mul/icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Gök Tengri",
+      "short_name": "Gök Tengri",
+      "description": "Telefonu göğe tut",
+      "url": "/gok/",
+      "icons": [
+        {
+          "src": "/gok/icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Yultuz: bu hafta gökte",
+      "short_name": "Yultuz",
+      "url": "/yultuz/",
+      "icons": [
+        {
+          "src": "/yultuz/icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Gezegen avcısı",
+      "short_name": "Gezegen avı",
+      "url": "/mul/#avci",
+      "icons": [
+        {
+          "src": "/mul/icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    }
   ]
 }

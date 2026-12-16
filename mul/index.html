@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#070914">
-<title>MUL — Gök Laboratuvarı</title>
+<title>MUL — Bar'ın gök evi: Gök Tengri, Yultuz ve laboratuvarlar</title>
 <meta name="description" content="MUL (Sümercede 'yıldız'): Türkçe etkileşimli astrofizik laboratuvarı. Kepler yasaları, yıldızların yaşamı ve HR diyagramı, kütleçekimsel mercek ve Einstein halkası, Hubble genişlemesi. Derste ve evde. Bar Ailesi.">
 <link rel="canonical" href="https://bar-ailesi.github.io/mul/">
-<link rel="manifest" href="manifest.webmanifest">
+<link rel="manifest" href="/mul/manifest.webmanifest">
 <link rel="icon" href="icons/icon-32.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <style>
@@ -53,15 +53,63 @@ input[type=range]{width:100%;accent-color:var(--acc);height:32px}
 footer{max-width:1100px;margin:0 auto;padding:0 16px 30px;color:var(--mu);font-size:13px}
 footer a{color:var(--cyan)}
 .tam .sahne{aspect-ratio:auto;height:calc(100vh - 140px)}
+#ana{display:none;max-width:900px;margin:0 auto;padding:10px 16px 40px}
+body.ana-gorunum #ana{display:block}
+body.ana-gorunum nav,body.ana-gorunum main,body.ana-gorunum #tamBtn{display:none}
+.kahraman{text-align:center;padding:26px 0 18px}
+.kahraman .ust-yazi{color:var(--acc);font-size:13px;letter-spacing:1px;margin:0 0 6px}
+.kahraman h2{font-size:30px;margin:0 0 10px;line-height:1.15}
+.kahraman p{color:var(--mu);max-width:620px;margin:0 auto}
+.bolumler{display:grid;gap:12px}
+.bolum{display:flex;gap:14px;align-items:flex-start;text-decoration:none;color:inherit;background:linear-gradient(135deg,#171d40,#10142a);border:1px solid var(--line);border-radius:20px;padding:18px}
+a.bolum:hover,a.bolum:focus-visible{border-color:var(--acc)}
+a.bolum:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.bolum .ik{font-size:40px;line-height:1}
+.bolum b{display:block;font-size:20px;margin-bottom:2px}
+.bolum small{display:block;color:var(--mu);font-size:15px}
+.lab-liste{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.lab-liste a{color:var(--tx);text-decoration:none;background:#0b0f22;border:1px solid var(--line);border-radius:999px;padding:8px 12px;font-size:14px;min-height:40px;display:inline-flex;align-items:center;gap:6px}
+.lab-liste a:hover,.lab-liste a:focus-visible{border-color:var(--acc)}
+.lab-liste em{font-style:normal;font-size:11px;color:#1a1300;background:var(--acc);border-radius:6px;padding:1px 5px}
+body.buyuk .panel,body.buyuk .bilgi,body.buyuk .bolum small{font-size:19px}
+body.buyuk .kontrol label{font-size:17px}
+
 </style>
 </head>
 <body>
 <header>
-  <img class="logo" src="icons/icon-192.png" alt="" width="44" height="44" style="border-radius:50%">
-  <div><h1>MUL · Gök Laboratuvarı</h1><p>"Mul" Sümercede yıldız demek · Bar Ailesi</p></div>
+  <a href="#ana" id="evLink" style="display:contents;color:inherit;text-decoration:none"><img class="logo" src="icons/icon-192.png" alt="" width="44" height="44" style="border-radius:50%">
+  <div><h1 id="baslik">MUL</h1><p>"Mul" Sümercede yıldız demek · Bar'ın gök evi</p></div></a>
   <div class="sp"></div>
   <button id="tamBtn" aria-label="Derste tam ekran">⛶ Derste göster</button>
+  <span data-mul-menu></span>
 </header>
+<section id="ana" aria-label="MUL ana ekranı">
+  <div class="kahraman">
+    <p class="ust-yazi">Bar Ailesi · ücretsiz · Türkçe · internetsiz</p>
+    <h2>Göğe bak, göğü anla.</h2>
+    <p>MUL, Bar'ın gök evi. Telefonunu göğe tutup yıldızları tanı, bu hafta gökte ne olduğunu öğren, sonra laboratuvarlarda göğün nasıl işlediğini dokunarak keşfet.</p>
+  </div>
+  <div class="bolumler">
+    <a class="bolum" href="/gok/">
+      <span class="ik" aria-hidden="true">🔭</span>
+      <span><b>Gök Tengri</b><small>Telefonunu göğe tut: yıldızlar, gezegenler ve takımyıldızlar Türkçe adlarıyla. Her yıldızın kimlik kartı, Eski Türk gök efsaneleri.</small></span>
+    </a>
+    <a class="bolum" href="/yultuz/">
+      <span class="ik" aria-hidden="true">📰</span>
+      <span><b>Yultuz</b><small>Bu hafta gökte ne var? Ay, gezegenler, buluşmalar, meteor yağmurları ve tutulmalar. Her hafta kendiliğinden yenilenir.</small></span>
+    </a>
+    <div class="bolum lab-bolum">
+      <span class="ik" aria-hidden="true">🧪</span>
+      <span><b>Laboratuvarlar</b><small>Göğün nasıl işlediğini dokunarak öğren. Derste projeksiyonla, evde telefonla.</small>
+        <span class="lab-liste">
+          <a href="#yorunge">🪐 Yörüngeler</a><a href="#yildiz">⭐ Yıldızın yaşamı</a><a href="#mercek">🕳️ Işığı büken kütle</a><a href="#hubble">🌌 Genişleyen evren</a><a href="#avci">🔭 Gezegen avcısı <em>NASA verisi</em></a>
+        </span>
+      </span>
+    </div>
+  </div>
+  <p class="not" style="text-align:center;margin-top:18px">Ana ekrana ekle: tarayıcı menüsünden "Uygulamayı yükle" ya da "Ana ekrana ekle". MUL'un üç bölümü tek uygulama olarak kurulur.</p>
+</section>
 <nav role="tablist">
   <button role="tab" data-lab="yorunge" aria-selected="true">🪐 Yörüngeler</button>
   <button role="tab" data-lab="yildiz" aria-selected="false">⭐ Yıldızın yaşamı</button>
@@ -206,7 +254,12 @@ document.querySelectorAll('nav [data-lab]').forEach(b=>b.onclick=()=>{aktif=b.da
   document.querySelectorAll('nav [data-lab]').forEach(x=>x.setAttribute('aria-selected',x===b));
   document.querySelectorAll('.lab').forEach(l=>l.classList.toggle('aktif',l.id==='lab-'+aktif));
   try{history.replaceState(null,'','#'+aktif);}catch(e){}try{boyutla();}catch(e){}});
-if(location.hash&&document.querySelector('[data-lab="'+location.hash.slice(1)+'"]'))document.querySelector('[data-lab="'+location.hash.slice(1)+'"]').click();
+// ---- Ana ekran / laboratuvar görünümü ----
+function gorunum(){const h=location.hash.slice(1);const lab=h&&document.querySelector('[data-lab="'+h+'"]');
+  document.body.classList.toggle('ana-gorunum',!lab);$('baslik').textContent=lab?'MUL · Laboratuvar':'MUL';
+  document.title=lab?'MUL — '+lab.textContent.replace(/^\S+\s/,'')+' laboratuvarı':'MUL — Bar\'ın gök evi: Gök Tengri, Yultuz ve laboratuvarlar';
+  if(lab&&aktif!==h)lab.click();else if(lab){try{boyutla();}catch(e){}}scrollTo(0,0);}
+addEventListener('hashchange',gorunum);gorunum();
 $('tamBtn').onclick=()=>{const d=document.documentElement;if(document.fullscreenElement)document.exitFullscreen();else (d.requestFullscreen?d.requestFullscreen():Promise.reject()).catch(()=>{});};
 document.addEventListener('fullscreenchange',()=>{document.body.classList.toggle('tam',!!document.fullscreenElement);setTimeout(boyutla,50);});
 
@@ -593,13 +646,14 @@ function aCiz(){
 // ---- Döngü ----
 let onceki=performance.now();
 function dongu(t){const dt=Math.min(60,t-onceki);onceki=t;
-  if(aktif==='yorunge')kCiz(dt);else if(aktif==='yildiz')yCiz(dt);else if(aktif==='mercek')mCiz();else if(aktif==='avci')aCiz();else hCiz(dt);
+  if(document.body.classList.contains('ana-gorunum')){}else if(aktif==='yorunge')kCiz(dt);else if(aktif==='yildiz')yCiz(dt);else if(aktif==='mercek')mCiz();else if(aktif==='avci')aCiz();else hCiz(dt);
   requestAnimationFrame(dongu);}
 boyutla();requestAnimationFrame(dongu);
-try{if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});}catch(e){}
+
 window.__mul={k,y,m,hb,msNokta,sonu,av,bls,aSec,HEDEF,denetle,karsilastir};
 }
 </script>
 <script src="../yardimci/geri.js"></script>
+<script src="/mul/mul-menu.js" data-bolum="lab"></script>
 </body>
 </html>

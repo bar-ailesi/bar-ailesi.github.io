@@ -7,6 +7,21 @@ BURA = os.path.dirname(os.path.abspath(__file__))
 
 YAZILAR = [
   {
+    "ad": "mul-gok-evi",
+    "tarih": "2026-12-16", "tarih_yazi": "16 Aralık 2026",
+    "baslik": "MUL artık Bar'ın gök evi: üç bölüm, tek uygulama",
+    "ozet": "Gök Tengri, Yultuz ve gök laboratuvarları MUL çatısı altında toplandı: ortak menü, ortak ayarlar, telefona tek uygulama.",
+    "govde": """
+<p>Gökyüzü için yaptığımız üç aracı tek çatı altında topladık. Çatının adı <a href="/mul/">MUL</a>: Sümercede "yıldız", insanlığın bilinen en eski yıldız kelimelerinden biri. Altında da Türk gök geleneğinden iki ad var.</p>
+<h2>Üç bölüm</h2>
+<p><b>🔭 Gök Tengri:</b> Telefonunu göğe tut; yıldızlar, gezegenler ve takımyıldızlar Türkçe adlarıyla belirsin. Her yıldızın kimlik kartında uzaklığı, ışığının hangi yıl yola çıktığı ve ne tür bir yıldız olduğu var.</p>
+<p><b>📰 Yultuz:</b> Bu hafta gökte ne var? Her olayın altındaki "Gökte göster" düğmesi seni Gök Tengri'de tam o ana ve o yöne götürüyor.</p>
+<p><b>🧪 Laboratuvarlar:</b> Yörüngeler, yıldızların yaşamı, ışığı büken kütle, genişleyen evren ve NASA'nın gerçek verisinde gezegen avı.</p>
+<h2>Tek uygulama</h2>
+<p>Her bölümün sağ üstündeki <b>☰ MUL</b> düğmesi aynı menüyü açıyor; gece modu ve büyük yazı ayarları üç bölümde ortak. Telefona MUL'u bir kez kurman yeterli: üç bölüm de tek simgeden açılıyor ve internetsiz çalışıyor. Eski bağlantılar da aynen çalışıyor.</p>
+"""
+  },
+  {
     "ad": "yultuz-gokte-goster",
     "tarih": "2026-12-16", "tarih_yazi": "16 Aralık 2026",
     "baslik": "Bültenden göğe tek dokunuş: Gökte göster",

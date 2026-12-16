@@ -1,6 +1,6 @@
 // Yultuz — internetsiz çalışır; bülten telefonda hesaplanır
-const C='yultuz-1.1.0';
-const F=['./','index.html','manifest.webmanifest','icons/icon-192.png','../gok/astronomy.min.js','../yardimci/geri.js'];
+const C='yultuz-1.2.0';
+const F=['./','index.html','manifest.webmanifest','icons/icon-192.png','../gok/astronomy.min.js','../yardimci/geri.js','/mul/mul-menu.js','/mul/manifest.webmanifest'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(F)));self.skipWaiting();});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('yultuz')&&x!==C).map(x=>caches.delete(x)))));self.clients.claim();});
 self.addEventListener('fetch',e=>{
