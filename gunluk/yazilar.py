@@ -7,6 +7,21 @@ BURA = os.path.dirname(os.path.abspath(__file__))
 
 YAZILAR = [
   {
+    "ad": "bitig-ani-defteri",
+    "tarih": "2026-12-16", "tarih_yazi": "16 Aralık 2026",
+    "baslik": "Bitig: büyüklerimizin anıları kendi sesleriyle",
+    "ozet": "Soru soran, kaydeden, telefonda yazıya çeviren ve anı kitabı yapan ücretsiz sesli anı defteri. Kayıtlar telefondan çıkmaz.",
+    "govde": """
+<p>Büyüklerimizin anlattıkları bir gün yalnızca hatırladıklarımız kadar kalıyor. <a href="/bitig/">Bitig</a> bunun için: büyüklerimiz anılarını kendi sesleriyle anlatsın, sesleri de sözleri de kalsın.</p>
+<h2>Nasıl çalışır?</h2>
+<p>Bitig bir soru sorar: "Çocukluğunda oturduğun ev nasıldı?", "Eşinle nasıl tanıştınız?", "Annenin mutfağından aklında kalan bir koku var mı?", "Torunlarına ne söylemek istersin?" Büyük kırmızı düğmeye basılır ve anlatılır. Kayıt bittiğinde Bitig sesi telefonun içinde yazıya çevirir (Kulkak'ta kullandığımız yapay zekâyla); yazılı hali düzeltilebilir.</p>
+<h2>Anı kitabı</h2>
+<p>Bütün anılar kapaklı, bölümlü bir kitaba dönüşür; yazdırılabilir ya da PDF olarak saklanabilir. Tek bir anının sesi ve metni de WhatsApp'tan torunlara gönderilebilir.</p>
+<p>Kayıtlar yalnızca o telefonda tutulur, hiçbir sunucuya gönderilmez. Telefon değişirse kaybolmasın diye tek dosyalık yedek alınabilir. Bitig, Bar Yardımcı'nın içinden de açılıyor.</p>
+<p>Adı Orhun Yazıtları'ndan: <b>bitig</b>, yazıt ya da kitap demek. Taşa yazılan sözler 1300 yıl kaldı; bizimkiler de kalsın.</p>
+"""
+  },
+  {
     "ad": "mul-gok-evi",
     "tarih": "2026-12-16", "tarih_yazi": "16 Aralık 2026",
     "baslik": "MUL artık Bar'ın gök evi: üç bölüm, tek uygulama",

@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#16110b">
+<title>Bitig — Sesli Anı Defteri</title>
+<meta name="description" content="Bitig: büyüklerimizin anılarını kendi sesleriyle kaydeden, yazıya çeviren ve anı kitabına dönüştüren ücretsiz uygulama. Kayıtlar telefonda kalır, hiçbir yere gönderilmez. Bar Ailesi.">
+<link rel="canonical" href="https://bar-ailesi.github.io/bitig/">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<style>
+:root{--bg:#16110b;--card:#211a12;--line:#3a2f22;--tx:#f6efe3;--mu:#bfae95;--acc:#e8b75a;--kir:#e5484d;--ok:#4fd18b;--fs:20px}
+body.acik{--bg:#fbf6ec;--card:#f1e8d6;--line:#dccbae;--tx:#21180d;--mu:#6b5a41;--acc:#9a6212;--kir:#c62828;--ok:#0f7a45}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--tx);font:var(--fs)/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+header{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5}
+header img{width:42px;height:42px;border-radius:10px;flex:none}
+header h1{margin:0;font-size:22px;line-height:1.1}
+header p{margin:0;color:var(--mu);font-size:14px}
+header .sp{flex:1}
+main{max-width:720px;margin:0 auto;padding:14px 14px calc(40px + env(safe-area-inset-bottom))}
+button,.btn,input,textarea,select{font:inherit;color:var(--tx)}
+button,.btn{border:1px solid var(--line);background:var(--card);border-radius:16px;padding:12px 16px;cursor:pointer;min-height:56px;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;text-align:center}
+button:focus-visible,.btn:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button:disabled{opacity:.5;cursor:default}
+.ana{background:var(--acc);color:#1d1304;border:0;font-weight:800}
+.kirmizi{background:var(--kir);color:#fff;border:0;font-weight:800}
+.genis{width:100%}
+.r{display:flex;gap:10px;flex-wrap:wrap}.r>*{flex:1 1 150px}
+.gorunum{display:none}.gorunum.aktif{display:block}
+h2{font-size:24px;margin:6px 0 10px}
+.mu{color:var(--mu)}
+.kucuk{font-size:16px}
+.kart{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:12px}
+.giris{text-align:center;padding:10px 0 6px}
+.giris p{color:var(--mu);margin:6px 0 16px}
+.buyukDug{font-size:24px;min-height:76px;border-radius:22px}
+.ani{display:flex;gap:12px;align-items:center;text-align:left;width:100%;justify-content:flex-start;margin-bottom:10px}
+.ani .ik{font-size:30px}
+.ani b{display:block}
+.ani small{display:block;color:var(--mu);font-size:15px}
+.ani .yazili{color:var(--ok)}
+.soru{font-size:26px;line-height:1.35;font-family:Georgia,"Times New Roman",serif;margin:8px 0 14px}
+.kategori{color:var(--acc);font-size:15px;font-weight:700;letter-spacing:.5px;text-transform:uppercase}
+.kaydet{width:180px;height:180px;border-radius:50%;margin:16px auto 8px;display:flex;flex-direction:column;font-size:22px;font-weight:800;background:var(--kir);color:#fff;border:0;box-shadow:0 0 0 0 #e5484d88}
+.kaydet .ik{font-size:54px;line-height:1}
+.kaydet.durdur{background:#2a2016;color:var(--tx);border:3px solid var(--kir);animation:nabiz 1.6s infinite}
+@keyframes nabiz{0%{box-shadow:0 0 0 0 #e5484d88}70%{box-shadow:0 0 0 22px #e5484d00}100%{box-shadow:0 0 0 0 #e5484d00}}
+.sayac{font-size:34px;font-variant-numeric:tabular-nums;text-align:center;font-weight:700}
+.seviye{height:12px;background:var(--line);border-radius:6px;overflow:hidden;margin:10px auto;max-width:320px}
+.seviye i{display:block;height:100%;width:0;background:var(--ok);transition:width .1s}
+audio{width:100%;margin:8px 0}
+textarea{width:100%;min-height:220px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px;font-family:Georgia,"Times New Roman",serif;font-size:20px;line-height:1.6}
+input[type=text]{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px;min-height:52px}
+label.alan{display:grid;gap:4px;margin-bottom:12px;color:var(--mu);font-size:16px}
+.ilerle{margin:10px 0}
+.bar{height:12px;background:var(--line);border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--acc)}
+.bar.belirsiz i{width:35%;animation:kay 1.3s infinite ease-in-out}
+@keyframes kay{0%{margin-left:-35%}100%{margin-left:100%}}
+.uyari{background:#3a1d12;border-left:4px solid var(--kir);padding:10px 12px;border-radius:10px;font-size:17px}
+body.acik .uyari{background:#fde8e1}
+.bilgi{background:var(--card);border-left:4px solid var(--acc);padding:10px 12px;border-radius:10px;font-size:17px;color:var(--mu)}
+/* Kitap */
+#kitap{font-family:Georgia,"Times New Roman",serif}
+#kitap .kapak{text-align:center;padding:40px 10px;border:2px solid var(--acc);border-radius:18px;margin-bottom:20px}
+#kitap .kapak h1{font-size:34px;margin:10px 0}
+#kitap .bolum{margin:0 0 26px}
+#kitap .bolum h3{font-size:24px;margin:0 0 4px;color:var(--acc)}
+#kitap .bolum .tarih{font-size:15px;color:var(--mu);margin-bottom:8px;font-family:system-ui,sans-serif}
+#kitap .bolum p{margin:0 0 10px;font-size:20px;line-height:1.7}
+@media print{
+  header,.yazdirma,#bar-yardimci-geri{display:none!important}
+  body{background:#fff!important;color:#000!important;--acc:#7a4b0a;--mu:#555}
+  main{max-width:none;padding:0}
+  .gorunum{display:none!important}#gKitap{display:block!important}
+  #kitap .kapak{border:0;page-break-after:always;padding-top:30vh}
+  #kitap .bolum{page-break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<header>
+  <img src="icons/icon-192.png" alt="" width="42" height="42">
+  <div><h1>Bitig</h1><p>Sesli anı defteri · Bar Ailesi</p></div>
+  <div class="sp"></div>
+  <button id="ayarBtn" aria-label="Ayarlar" style="min-height:48px;padding:8px 12px">⚙️</button>
+</header>
+<main>
+
+<!-- ANA -->
+<section class="gorunum aktif" id="gAna" aria-label="Anılar">
+  <div class="giris">
+    <p>Anılarını kendi sesinle anlat. Bitig kaydeder, yazıya çevirir, sonunda torunlara bırakılacak bir anı kitabı olur.</p>
+    <button class="ana buyukDug genis" id="yeniBtn">🎙️ Yeni anı anlat</button>
+  </div>
+  <h2 id="aniBaslik">Anılar</h2>
+  <div id="liste"></div>
+  <div class="r" style="margin-top:10px">
+    <button id="kitapBtn">📖 Anı kitabı</button>
+  </div>
+  <p class="mu kucuk" style="margin-top:18px">🔒 Kayıtlar yalnızca bu telefonda saklanır, hiçbir yere gönderilmez. Telefon değişirse kaybolmasın diye ⚙️ Ayarlar'dan yedek al.</p>
+</section>
+
+<!-- KAYIT -->
+<section class="gorunum" id="gKayit" aria-label="Anı kaydı">
+  <div class="kart">
+    <div class="kategori" id="kategori">Çocukluk</div>
+    <div class="soru" id="soru">…</div>
+    <div class="r"><button id="baskaSoru">🔄 Başka soru</button><button id="serbest">💬 Kendi konumu anlatacağım</button></div>
+  </div>
+  <button class="kaydet" id="kaydetBtn"><span class="ik">🎙️</span><span id="kaydetYazi">Başla</span></button>
+  <div class="sayac" id="sayac" aria-live="polite">0:00</div>
+  <div class="seviye" aria-hidden="true"><i id="seviye"></i></div>
+  <p class="mu kucuk" style="text-align:center" id="kayitIpucu">Hazır olunca kırmızı düğmeye bas ve rahatça anlat. Bitirince yine bas.</p>
+  <div id="kayitHata"></div>
+  <button class="genis" id="kayitIptal" style="margin-top:10px">← Vazgeç</button>
+</section>
+
+<!-- ANI -->
+<section class="gorunum" id="gAni" aria-label="Anı">
+  <label class="alan">Başlık<input type="text" id="aBaslik"></label>
+  <div class="mu kucuk" id="aBilgi"></div>
+  <audio id="aSes" controls preload="metadata"></audio>
+  <div id="cevirAlan">
+    <button class="ana genis" id="cevirBtn">📝 Yazıya çevir</button>
+    <p class="mu kucuk" id="cevirNot">Yazıya çevirme bu telefonda yapılır. İlk seferde çeviri modeli indirilir (Wi-Fi'de yap); sonra internetsiz çalışır.</p>
+  </div>
+  <div class="ilerle" id="ilerle" hidden><div id="ilerleYazi">…</div><div class="bar belirsiz" id="bar"><i></i></div><div class="mu kucuk" id="ilerleAlt"></div></div>
+  <label class="alan">Yazılı hali (düzeltebilirsin)<textarea id="aMetin" placeholder="Henüz yazıya çevrilmedi. İstersen kendin de yazabilirsin."></textarea></label>
+  <div class="r">
+    <button id="paylasBtn">📤 Gönder</button>
+    <button id="tekrarCevir">🔁 Yeniden çevir</button>
+  </div>
+  <div class="r" style="margin-top:10px">
+    <button id="geriBtn">← Anılara dön</button>
+    <button class="kirmizi" id="silBtn">🗑️ Sil</button>
+  </div>
+</section>
+
+<!-- KİTAP -->
+<section class="gorunum" id="gKitap" aria-label="Anı kitabı">
+  <div class="r yazdirma" style="margin-bottom:14px">
+    <button id="kitapGeri">← Anılara dön</button>
+    <button class="ana" id="yazdirBtn">🖨️ Yazdır / PDF</button>
+    <button id="kitapPaylas">📤 Metni gönder</button>
+  </div>
+  <div id="kitap"></div>
+</section>
+
+<!-- AYARLAR -->
+<section class="gorunum" id="gAyar" aria-label="Ayarlar">
+  <h2>Ayarlar</h2>
+  <label class="alan">Anıları anlatan kişinin adı (kitabın kapağında yazar)<input type="text" id="ayAd" placeholder="Örn. Leman Panya"></label>
+  <label class="alan">Kitabın adı<input type="text" id="ayKitap" placeholder="Hayatımdan anılar"></label>
+  <label class="alan">Yazıya çevirme kalitesi
+    <select id="ayKalite"><option value="onnx-community/whisper-base">Hızlı (daha küçük indirme)</option><option value="onnx-community/whisper-small">Daha doğru (daha büyük indirme, yavaş)</option></select></label>
+  <div class="r" style="margin-bottom:12px"><button id="yaziBtn">🔠 Yazı boyu</button><button id="renkBtn">🌓 Açık / koyu</button></div>
+  <div class="kart">
+    <b>Yedek</b>
+    <p class="mu kucuk" style="margin:6px 0 10px">Bütün anılar (sesleriyle birlikte) tek bir dosyaya kaydedilir. Bu dosyayı Drive'a ya da başka bir telefona koyup geri yükleyebilirsin.</p>
+    <div class="r"><button id="yedekAl">💾 Yedek al</button><button id="yedekYukle">📂 Yedeği geri yükle</button></div>
+    <input type="file" id="yedekDosya" accept=".json,application/json" hidden>
+  </div>
+  <button class="genis" id="ayarGeri">← Anılara dön</button>
+</section>
+
+<footer class="mu kucuk" style="max-width:720px;margin:0 auto;padding:0 14px 30px">
+  Bitig, Eski Türkçede "yazıt, kitap" demek (Orhun Yazıtları'nda "bengü taş bitig"). Bar Ailesi'nin açık kaynak bir parçasıdır · <a href="https://github.com/bar-ailesi/bar-ailesi.github.io/tree/main/bitig" style="color:var(--acc)">Kaynak kodu</a> · <a href="/yardimci/" style="color:var(--acc)">Bar Yardımcı</a>
+</footer>
+</main>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const SORULAR={
+ 'Çocukluk':['Çocukluğunda oturduğun ev nasıldı? Odaları, bahçesi, kokusu…','En sevdiğin çocukluk oyunu neydi? Kimlerle oynardın?','Çocukken bayramlar nasıl geçerdi?','Okulun ilk günü aklında kalan ne var?','Çocukken seni en çok güldüren şey neydi?','Annenin ya da babanın sana öğrettiği unutamadığın bir şey var mı?'],
+ 'Gençlik':['Gençliğinde en büyük hayalin neydi?','İlk işin neydi? İlk maaşınla ne yaptın?','Gençken dinlediğin, sevdiğin şarkılar hangileriydi?','Gençliğinde en çok gittiğin yer neresiydi?','Arkadaşlarınla başından geçen komik bir olayı anlat.'],
+ 'Aile':['Eşinle nasıl tanıştınız?','Düğününüz nasıl geçti?','Çocukların doğduğu günü anlatır mısın?','Ailende anlatılan eski bir hikâye var mı?','Büyükannenden, büyükbabandan neler hatırlıyorsun?'],
+ 'Yaşadığın yerler':['Doğduğun yeri anlat. O zamanlar nasıl bir yerdi?','Oturduğun mahallede kimler vardı? Komşuluk nasıldı?','Hayatında yaptığın en uzun yolculuk hangisiydi?','Eskiden olup da şimdi olmayan bir yer, bir dükkân ya da bir alışkanlık var mı?'],
+ 'Meslek ve emek':['Hayatını nasıl kazandın? Bir iş gününü anlat.','İşinde en çok gurur duyduğun an hangisiydi?','Mesleğinde öğrendiğin en önemli şey ne oldu?'],
+ 'Mutfak':['Senin elinden çıkan, herkesin sevdiği bir yemeğin tarifini anlatır mısın?','Annenin mutfağından aklında kalan bir koku, bir yemek var mı?','Bayram sofralarında neler olurdu?'],
+ 'Öğütler':['Torunlarına hayat hakkında ne söylemek istersin?','Keşke daha önce bilseydim dediğin bir şey var mı?','Zor zamanlarda seni ayakta tutan ne oldu?','Hayatında en çok neye şükrediyorsun?'],
+ 'Unutulmayanlar':['Hayatının en mutlu günü hangisiydi?','Seni çok güldüren bir anını anlat.','Tarihte tanık olduğun önemli bir olay var mı? Nerede, nasıl duydun?','Hiç unutamadığın bir insan var mı? Onu anlat.']
+};
+const KAT=Object.keys(SORULAR);
+const ay={ad:'',kitap:'',kalite:'onnx-community/whisper-base',fs:20,acik:false};
+try{Object.assign(ay,JSON.parse(localStorage.getItem('bitig-ayar')||'{}'));}catch(e){}
+const sakla=()=>{try{localStorage.setItem('bitig-ayar',JSON.stringify(ay));}catch(e){}};
+function stilUygula(){document.documentElement.style.setProperty('--fs',ay.fs+'px');document.body.style.setProperty('--fs',ay.fs+'px');document.body.classList.toggle('acik',!!ay.acik);}
+stilUygula();
+
+// ---- IndexedDB ----
+let db=null;
+function ac(){return new Promise((ok,red)=>{const r=indexedDB.open('bitig',1);r.onupgradeneeded=()=>{r.result.createObjectStore('anilar',{keyPath:'id'});};r.onsuccess=()=>{db=r.result;ok();};r.onerror=()=>red(r.error);});}
+function tx(m){return db.transaction('anilar',m).objectStore('anilar');}
+const hepsi=()=>new Promise((ok,red)=>{const r=tx('readonly').getAll();r.onsuccess=()=>ok(r.result.sort((a,b)=>a.tarih-b.tarih));r.onerror=()=>red(r.error);});
+const getir=id=>new Promise((ok,red)=>{const r=tx('readonly').get(id);r.onsuccess=()=>ok(r.result);r.onerror=()=>red(r.error);});
+const koy=o=>new Promise((ok,red)=>{const r=tx('readwrite').put(o);r.onsuccess=()=>ok();r.onerror=()=>red(r.error);});
+const sil=id=>new Promise((ok,red)=>{const r=tx('readwrite').delete(id);r.onsuccess=()=>ok();r.onerror=()=>red(r.error);});
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist();}catch(e){}
+
+// ---- Görünümler ----
+function goster(id){document.querySelectorAll('.gorunum').forEach(g=>g.classList.toggle('aktif',g.id===id));scrollTo(0,0);}
+const sure=s=>{s=Math.round(s||0);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');};
+const tarihYaz=t=>new Date(t).toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric'});
+
+async function listele(){
+  const a=await hepsi();const l=$('liste');
+  $('aniBaslik').textContent=a.length?'Anılar ('+a.length+')':'Anılar';
+  $('kitapBtn').disabled=!a.length;
+  if(!a.length){l.innerHTML='<div class="bilgi">Henüz anı yok. "Yeni anı anlat" düğmesine bas; Bitig sana bir soru soracak, sen de anlatacaksın.</div>';return;}
+  l.innerHTML=a.slice().reverse().map(x=>'<button class="ani" data-id="'+x.id+'"><span class="ik" aria-hidden="true">'+(x.metin?'📜':'🎙️')+'</span><span><b>'+esc(x.baslik)+'</b><small>'+tarihYaz(x.tarih)+' · '+sure(x.sure)+(x.metin?' · <span class="yazili">yazıya çevrildi</span>':'')+'</small></span></button>').join('');
+  l.querySelectorAll('.ani').forEach(b=>b.onclick=()=>aniAc(b.dataset.id));
+}
+
+// ---- Soru ----
+let soru={kat:KAT[0],s:''};
+function soruSec(){const kat=KAT[Math.floor(Math.random()*KAT.length)],L=SORULAR[kat];let s;do{s=L[Math.floor(Math.random()*L.length)];}while(s===soru.s&&L.length>1);soru={kat,s};$('kategori').textContent=kat;$('soru').textContent=s;}
+$('baskaSoru').onclick=soruSec;
+$('serbest').onclick=()=>{soru={kat:'Serbest',s:''};$('kategori').textContent='Serbest';$('soru').textContent='Aklına gelen bir anıyı anlat. Başlığını sonra yazarsın.';};
+
+// ---- Kayıt ----
+let kaydedici=null,parcalar=[],akis=null,baslangic=0,sayacT=null,analiz=null,actx=null,rafId=0;
+function turSec(){const T=['audio/webm;codecs=opus','audio/mp4','audio/webm','audio/ogg;codecs=opus'];for(const t of T){try{if(MediaRecorder.isTypeSupported(t))return t;}catch(e){}}return '';}
+async function kayitBasla(){
+  $('kayitHata').innerHTML='';
+  if(!navigator.mediaDevices||!window.MediaRecorder){$('kayitHata').innerHTML='<div class="uyari">Bu tarayıcı ses kaydını desteklemiyor. Chrome ya da Safari\'nin güncel sürümünü dene.</div>';return;}
+  try{akis=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}});}
+  catch(e){$('kayitHata').innerHTML='<div class="uyari">Mikrofona izin verilmedi. Tarayıcının adres çubuğundaki kilit simgesinden mikrofon iznini açıp tekrar dene.</div>';return;}
+  const tur=turSec();parcalar=[];
+  kaydedici=new MediaRecorder(akis,tur?{mimeType:tur,audioBitsPerSecond:48000}:undefined);
+  kaydedici.ondataavailable=e=>{if(e.data&&e.data.size)parcalar.push(e.data);};
+  kaydedici.onstop=kayitBitti;
+  kaydedici.start(1000);baslangic=Date.now();
+  $('kaydetBtn').classList.add('durdur');$('kaydetYazi').textContent='Bitir';$('kaydetBtn').querySelector('.ik').textContent='⏹️';
+  $('kayitIpucu').textContent='Dinliyorum… Acele etme. Bitirince düğmeye bas.';
+  sayacT=setInterval(()=>{const s=(Date.now()-baslangic)/1000;$('sayac').textContent=sure(s);if(s>=3600)kaydedici.state==='recording'&&kaydedici.stop();},500);
+  try{const AC=window.AudioContext||window.webkitAudioContext;actx=new AC();const src=actx.createMediaStreamSource(akis);analiz=actx.createAnalyser();analiz.fftSize=512;src.connect(analiz);const d=new Uint8Array(analiz.fftSize);
+    const ciz=()=>{analiz.getByteTimeDomainData(d);let m=0;for(const v of d)m=Math.max(m,Math.abs(v-128));$('seviye').style.width=Math.min(100,m/90*100)+'%';rafId=requestAnimationFrame(ciz);};ciz();}catch(e){}
+  try{if(navigator.wakeLock)navigator.wakeLock.request('screen').then(w=>{kilit=w;}).catch(()=>{});}catch(e){}
+}
+let kilit=null;
+function temizle(){clearInterval(sayacT);cancelAnimationFrame(rafId);$('seviye').style.width='0';try{akis&&akis.getTracks().forEach(t=>t.stop());}catch(e){}try{actx&&actx.close();}catch(e){}try{kilit&&kilit.release();}catch(e){}kilit=null;
+  $('kaydetBtn').classList.remove('durdur');$('kaydetYazi').textContent='Başla';$('kaydetBtn').querySelector('.ik').textContent='🎙️';$('sayac').textContent='0:00';
+  $('kayitIpucu').textContent='Hazır olunca kırmızı düğmeye bas ve rahatça anlat. Bitirince yine bas.';}
+let iptal=false;
+async function kayitBitti(){
+  const s=(Date.now()-baslangic)/1000;const tur=(kaydedici&&kaydedici.mimeType)||'audio/webm';temizle();
+  if(iptal){iptal=false;return;}
+  if(s<2){$('kayitHata').innerHTML='<div class="uyari">Kayıt çok kısa oldu. Tekrar dene.</div>';return;}
+  const blob=new Blob(parcalar,{type:tur});
+  const o={id:'a'+Date.now().toString(36),tarih:Date.now(),kat:soru.kat,soru:soru.s,baslik:soru.s?soru.s.split(/[?.…]/)[0].trim()+(soru.s.includes('?')?'?':''):'Bir anı',sure:s,ses:blob,tur,metin:''};
+  await koy(o);await listele();aniAc(o.id,true);
+}
+$('kaydetBtn').onclick=()=>{if(kaydedici&&kaydedici.state==='recording')kaydedici.stop();else kayitBasla();};
+$('yeniBtn').onclick=()=>{soruSec();$('kayitHata').innerHTML='';goster('gKayit');};
+$('kayitIptal').onclick=()=>{if(kaydedici&&kaydedici.state==='recording'){if(!confirm('Kayıt silinsin mi?'))return;iptal=true;kaydedici.stop();}goster('gAna');};
+
+// ---- Anı ----
+let acik=null,sesUrl=null;
+async function aniAc(id,yeni){
+  acik=await getir(id);if(!acik)return;
+  $('aBaslik').value=acik.baslik;$('aBilgi').textContent=tarihYaz(acik.tarih)+' · '+sure(acik.sure)+(acik.soru?' · Soru: '+acik.soru:'');
+  if(sesUrl)URL.revokeObjectURL(sesUrl);sesUrl=URL.createObjectURL(acik.ses);$('aSes').src=sesUrl;
+  $('aMetin').value=acik.metin||'';$('cevirAlan').hidden=!!acik.metin;$('tekrarCevir').hidden=!acik.metin;$('ilerle').hidden=true;
+  goster('gAni');
+  if(yeni)$('cevirNot').textContent='Anı kaydedildi ✓. Şimdi istersen yazıya çevir. İlk seferde çeviri modeli indirilir (Wi-Fi\'de yap); sonra internetsiz çalışır.';
+  else $('cevirNot').textContent='Yazıya çevirme bu telefonda yapılır. İlk seferde çeviri modeli indirilir (Wi-Fi\'de yap); sonra internetsiz çalışır.';
+}
+let yazT=null;
+const metinSakla=()=>{clearTimeout(yazT);yazT=setTimeout(async()=>{if(!acik)return;acik.baslik=$('aBaslik').value.trim()||'Bir anı';acik.metin=$('aMetin').value;await koy(acik);listele();},400);};
+$('aBaslik').oninput=metinSakla;$('aMetin').oninput=metinSakla;
+$('geriBtn').onclick=()=>{$('aSes').pause();goster('gAna');};
+$('silBtn').onclick=async()=>{if(!acik)return;if(!confirm('"'+acik.baslik+'" anısı ses kaydıyla birlikte kalıcı olarak silinsin mi? Bu geri alınamaz.'))return;await sil(acik.id);acik=null;$('aSes').pause();await listele();goster('gAna');};
+$('paylasBtn').onclick=async()=>{
+  if(!acik)return;const uz=(acik.tur||'').includes('mp4')?'m4a':(acik.tur||'').includes('ogg')?'ogg':'webm';
+  const ad=(acik.baslik||'ani').replace(/[^\p{L}\p{N} _-]/gu,'').trim().slice(0,40)||'ani';
+  const dosya=new File([acik.ses],ad+'.'+uz,{type:acik.tur||'audio/webm'});
+  const metin=(ay.ad?ay.ad+' anlatıyor: ':'')+acik.baslik+(acik.metin?'\n\n'+acik.metin:'');
+  try{if(navigator.canShare&&navigator.canShare({files:[dosya]})){await navigator.share({files:[dosya],title:acik.baslik,text:metin});return;}}catch(e){if(e.name==='AbortError')return;}
+  try{if(navigator.share){await navigator.share({title:acik.baslik,text:metin});return;}}catch(e){if(e.name==='AbortError')return;}
+  const a=document.createElement('a');a.href=URL.createObjectURL(dosya);a.download=dosya.name;a.click();
+};
+
+// ---- Yazıya çevirme (Kulkak'ın cihaz içi işçisi) ----
+let isci=null,calisiyor=false,sayac2=null;
+function ilerle(y,alt,oran){$('ilerle').hidden=false;$('ilerleYazi').textContent=y;$('ilerleAlt').textContent=alt||'';const b=$('bar');b.classList.toggle('belirsiz',oran==null);b.firstElementChild.style.width=oran==null?'':Math.round(oran*100)+'%';}
+const mb=n=>(n/1048576).toFixed(0);
+async function coz(blob){const buf=await blob.arrayBuffer();const AC=window.AudioContext||window.webkitAudioContext;const c=new AC({sampleRate:16000});
+  try{const ab=await c.decodeAudioData(buf);let s=ab.getChannelData(0);if(ab.numberOfChannels>1){const t=new Float32Array(ab.length);for(let k=0;k<ab.numberOfChannels;k++){const d=ab.getChannelData(k);for(let i=0;i<d.length;i++)t[i]+=d[i]/ab.numberOfChannels;}s=t;}return {s,sure:ab.duration};}finally{try{c.close();}catch(e){}}}
+async function cihaz(){try{if(navigator.gpu){const a=await navigator.gpu.requestAdapter();if(a)return 'webgpu';}}catch(e){}return 'wasm';}
+function paragrafla(out){const ch=(out.chunks||[]).map(x=>x.text.trim()).filter(Boolean);if(!ch.length)return (out.text||'').trim();
+  const p=[];let cur='';ch.forEach(t=>{cur+=(cur?' ':'')+t;if(cur.length>350&&/[.!?…]$/.test(t)){p.push(cur);cur='';}});if(cur)p.push(cur);return p.join('\n\n');}
+async function cevir(){
+  if(!acik||calisiyor)return;calisiyor=true;const hedef=acik;
+  $('cevirBtn').disabled=true;$('tekrarCevir').disabled=true;
+  try{
+    ilerle('Ses kaydı hazırlanıyor…','',null);
+    let c;try{c=await coz(hedef.ses);}catch(e){ilerle('Bu kayıt açılamadı','',0);calisiyor=false;$('cevirBtn').disabled=false;$('tekrarCevir').disabled=false;return;}
+    const dev=await cihaz();if(!isci)isci=new Worker('../kulkak/ses-isci.js',{type:'module'});
+    const dosyalar={};let bas=0;
+    isci.onmessage=async e=>{const m=e.data;
+      if(m.t==='yukle'){const p=m.p||{};if(p.status==='progress'&&p.file)dosyalar[p.file]={l:p.loaded||0,t:p.total||0};if(p.status==='done'&&p.file&&dosyalar[p.file])dosyalar[p.file].l=dosyalar[p.file].t;
+        let l=0,t=0;for(const k in dosyalar){l+=dosyalar[k].l;t+=dosyalar[k].t;}
+        if(t>0&&l<t)ilerle('Çeviri modeli indiriliyor…',mb(l)+' / '+mb(t)+' MB · yalnızca ilk seferde',l/t);else ilerle('Çeviri modeli hazırlanıyor…','',null);}
+      else if(m.t==='not')ilerle($('ilerleYazi').textContent,m.m,null);
+      else if(m.t==='basla'){bas=Date.now();const tik=()=>ilerle('Yazıya çevriliyor…',sure(c.sure)+' uzunluğunda kayıt · '+sure((Date.now()-bas)/1000)+' geçti. Ekranı açık tut.',null);tik();clearInterval(sayac2);sayac2=setInterval(tik,1000);}
+      else if(m.t==='bitti'){clearInterval(sayac2);calisiyor=false;$('ilerle').hidden=true;$('cevirBtn').disabled=false;$('tekrarCevir').disabled=false;
+        hedef.metin=paragrafla(m.out)||'(Anlaşılır konuşma bulunamadı)';await koy(hedef);await listele();if(acik&&acik.id===hedef.id){acik=hedef;$('aMetin').value=hedef.metin;$('cevirAlan').hidden=true;$('tekrarCevir').hidden=false;}}
+      else if(m.t==='hata'){clearInterval(sayac2);calisiyor=false;$('cevirBtn').disabled=false;$('tekrarCevir').disabled=false;
+        ilerle('Yazıya çevrilemedi',/fetch|network|load/i.test(m.m)?'Çeviri modeli indirilemedi. İlk kullanımda internet gerekiyor.':m.m,0);}
+    };
+    ilerle('Çeviri modeli hazırlanıyor…','',null);
+    const k=new Float32Array(c.s);isci.postMessage({audio:k,model:ay.kalite,lang:'turkish',device:dev},[k.buffer]);
+  }catch(e){calisiyor=false;$('cevirBtn').disabled=false;$('tekrarCevir').disabled=false;ilerle('Bir şeyler ters gitti',String(e&&e.message||e),0);}
+}
+$('cevirBtn').onclick=cevir;
+$('tekrarCevir').onclick=()=>{if(confirm('Yazılı hali yeniden oluşturulsun mu? Elle yaptığın düzeltmeler kaybolur.'))cevir();};
+
+// ---- Kitap ----
+async function kitapYap(){
+  const a=await hepsi();const ad=ay.ad||'',kad=ay.kitap||'Hayatımdan anılar';
+  let h='<div class="kapak"><div class="mu">Bitig · sesli anı defteri</div><h1>'+esc(kad)+'</h1>'+(ad?'<div style="font-size:22px">'+esc(ad)+'</div>':'')+'<div class="mu" style="margin-top:14px">'+new Date().getFullYear()+'</div></div>';
+  a.forEach((x,i)=>{h+='<div class="bolum"><h3>'+(i+1)+'. '+esc(x.baslik)+'</h3><div class="tarih">'+tarihYaz(x.tarih)+' tarihinde anlatıldı</div>'+(x.metin?x.metin.split(/\n\s*\n/).map(p=>'<p>'+esc(p.trim())+'</p>').join(''):'<p class="mu"><i>(Bu anı henüz yazıya çevrilmedi; sesli kaydı uygulamada.)</i></p>')+'</div>';});
+  $('kitap').innerHTML=h;goster('gKitap');
+  return {kad,ad,a};
+}
+$('kitapBtn').onclick=kitapYap;
+$('kitapGeri').onclick=()=>goster('gAna');
+$('yazdirBtn').onclick=()=>print();
+$('kitapPaylas').onclick=async()=>{const {kad,ad,a}=await kitapYap();let t=kad+(ad?' — '+ad:'')+'\n\n';a.forEach((x,i)=>{t+=(i+1)+'. '+x.baslik+'\n\n'+(x.metin||'(sesli kayıt)')+'\n\n';});
+  try{if(navigator.share){await navigator.share({title:kad,text:t});return;}}catch(e){if(e.name==='AbortError')return;}
+  try{await navigator.clipboard.writeText(t);alert('Kitabın metni kopyalandı.');}catch(e){}};
+
+// ---- Ayarlar ----
+$('ayarBtn').onclick=()=>{$('ayAd').value=ay.ad;$('ayKitap').value=ay.kitap;$('ayKalite').value=ay.kalite;goster('gAyar');};
+$('ayAd').oninput=()=>{ay.ad=$('ayAd').value.trim();sakla();};
+$('ayKitap').oninput=()=>{ay.kitap=$('ayKitap').value.trim();sakla();};
+$('ayKalite').onchange=()=>{ay.kalite=$('ayKalite').value;sakla();};
+$('yaziBtn').onclick=()=>{ay.fs=ay.fs>=26?18:ay.fs+4;sakla();stilUygula();};
+$('renkBtn').onclick=()=>{ay.acik=!ay.acik;sakla();stilUygula();};
+$('ayarGeri').onclick=()=>goster('gAna');
+const b64=blob=>new Promise(ok=>{const r=new FileReader();r.onload=()=>ok(r.result);r.readAsDataURL(blob);});
+$('yedekAl').onclick=async()=>{const a=await hepsi();const v={uygulama:'bitig',surum:1,ayar:{ad:ay.ad,kitap:ay.kitap},anilar:[]};
+  for(const x of a){const c=Object.assign({},x);c.ses=await b64(x.ses);v.anilar.push(c);}
+  const blob=new Blob([JSON.stringify(v)],{type:'application/json'});const el=document.createElement('a');el.href=URL.createObjectURL(blob);el.download='bitig-yedek-'+new Date().toISOString().slice(0,10)+'.json';el.click();};
+$('yedekYukle').onclick=()=>$('yedekDosya').click();
+$('yedekDosya').onchange=async()=>{const f=$('yedekDosya').files[0];if(!f)return;
+  try{const v=JSON.parse(await f.text());if(v.uygulama!=='bitig')throw 0;let n=0;
+    for(const x of v.anilar||[]){const r=await fetch(x.ses);x.ses=await r.blob();await koy(x);n++;}
+    if(v.ayar){if(!ay.ad)ay.ad=v.ayar.ad||'';if(!ay.kitap)ay.kitap=v.ayar.kitap||'';sakla();}
+    alert(n+' anı geri yüklendi.');await listele();goster('gAna');}
+  catch(e){alert('Bu dosya bir Bitig yedeği değil ya da bozuk.');}
+  $('yedekDosya').value='';};
+
+ac().then(listele).catch(()=>{$('liste').innerHTML='<div class="uyari">Bu tarayıcıda anılar saklanamıyor (gizli sekme olabilir).</div>';});
+try{if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});}catch(e){}
+window.__bitig={hepsi,koy,sil,soruSec,kitapYap,aniAc};
+}
+</script>
+<script src="../yardimci/geri.js"></script>
+</body>
+</html>
