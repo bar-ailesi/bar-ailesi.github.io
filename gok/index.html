@@ -246,7 +246,9 @@ function aySekli(p,r){
     const ph=A.MoonPhase(A.MakeTime(hesaplandi)); // 0 yeni ay, 180 dolunay
     const buyuyen=ph<180, k=1-2*f;
     // Gölge: basit yaklaşım (yarım daire + elips)
-    cx.save();cx.beginPath();cx.arc(p[0],p[1],r,Math.PI/2,-Math.PI/2,buyuyen);cx.ellipse(p[0],p[1],Math.abs(k)*r,r,0,-Math.PI/2,Math.PI/2,k>0?!buyuyen:buyuyen);cx.fill();cx.restore();
+    // Karanlık taraf: büyürken solda, küçülürken sağda (kuzey yarımküreden bakış). Önce karanlık kenar, sonra gölge sınırı.
+    cx.save();cx.beginPath();cx.arc(p[0],p[1],r,-Math.PI/2,Math.PI/2,buyuyen);
+    cx.ellipse(p[0],p[1],Math.max(0.01,Math.abs(k)*r),r,0,Math.PI/2,-Math.PI/2,buyuyen?f<0.5:f>=0.5);cx.closePath();cx.fill();cx.restore();
   }catch(e){}
 }
 function ok(n){
