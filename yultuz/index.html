@@ -34,6 +34,7 @@ button:focus-visible,.dug:focus-visible{outline:3px solid var(--acc);outline-off
 .olay .zm{color:var(--mavi);font-size:.9em;font-weight:600}
 .olay h3{margin:0;font-size:1.02em}
 .olay p{margin:3px 0 0;color:#cdd5ea}
+.gost{margin-top:8px;min-height:40px;padding:6px 12px;font-size:.92em}
 .olay .nas{color:var(--yesil);font-size:.92em}
 .ozel{border-color:#6b5a1d;background:linear-gradient(135deg,#2a2410,#0f1530 60%)}
 .aylar{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
@@ -79,7 +80,7 @@ const TAKIM={"And":"Andromeda","Ant":"Pompa","Aps":"Cennetkuşu","Aqr":"Kova","A
 const GEZ={Moon:'Ay',Mercury:'Merkür',Venus:'Venüs',Mars:'Mars',Jupiter:'Jüpiter',Saturn:'Satürn',Uranus:'Uranüs',Neptune:'Neptün'};
 const GOZ=['Mercury','Venus','Mars','Jupiter','Saturn'];
 const RENK={Mercury:'#b9b2a6',Venus:'#fff2c4',Mars:'#ff8a5c',Jupiter:'#f2d7a8',Saturn:'#e8cf8a',Uranus:'#9fe3e8',Neptune:'#7d9cff'};
-const YILDIZ=[['Ülker (Pleiades)',56.75,24.12],['Aldebaran',68.98,16.51],['Regulus',152.09,11.97],['Spika',201.30,-11.16],['Antares',247.35,-26.43],['Pollux',116.33,28.03]];
+const YILDIZ=[['Ülker (Pleiades)',56.75,24.12,17702],['Aldebaran',68.98,16.51,21421],['Regulus',152.09,11.97,49669],['Spika',201.30,-11.16,65474],['Antares',247.35,-26.43,80763],['Pollux',116.33,28.03,37826]];
 const METEOR=[['Kuadrantidler',1,3,110,'Çoban'],['Liridler',4,22,18,'Çalgı (Lir)'],['Eta Akuaridler',5,6,50,'Kova'],['Güney Delta Akuaridler',7,30,25,'Kova'],['Perseidler',8,12,100,'Kahraman (Perseus)'],['Drakonidler',10,8,10,'Ejderha'],['Orionidler',10,21,20,'Avcı'],['Leonidler',11,17,15,'Aslan'],['Geminidler',12,14,150,'İkizler'],['Ursidler',12,22,10,'Küçük Ayı']];
 let yer={lat:41.01,lon:28.98,yer:'İstanbul'};
 try{const g=JSON.parse(localStorage.getItem('gok-tengri')||'{}');if(typeof g.lat==='number'){yer.lat=g.lat;yer.lon=g.lon;yer.yer=g.yer||'Konumun';}}catch(e){}
@@ -109,7 +110,9 @@ function hesapla(){
   const bas=haftaBasi(ofs),son=new Date(bas.getTime()+7*864e5);
   $('aralik').textContent=kisaGun(bas)+' – '+kisaGun(new Date(son-1))+' '+new Date(son-1).getFullYear();
   $('yerAd').textContent=yer.yer;
-  const olaylar=[];const ekle=(t,ik,baslik,metin,nas,ozel)=>{if(t>=bas&&t<son)olaylar.push({t,ik,baslik,metin,nas,ozel});};
+  const olaylar=[];const ekle=(t,ik,baslik,metin,nas,ozel,hd,gt)=>{if(t>=bas&&t<son)olaylar.push({t,ik,baslik,metin,nas,ozel,hd,gt});};
+  // Gökte görmek için uygun an: olay anı karanlıksa o an, değilse o günün akşamı (ya da sabahı)
+  const gozZaman=(t,sabah)=>{const g=ufuk('Sun',t).altitude;if(g<-8)return t;if(sabah){const d=gunDogumu(new Date(t.getTime()+(t.getHours()>12?864e5/2:0)));return d?new Date(d.getTime()-60*60e3):t;}const b=gunBatimi(t);return b?new Date(b.getTime()+75*60e3):t;};
   // Ay evreleri (hafta + kenarlar)
   const evreler=[];let q=A.SearchMoonQuarter(A.MakeTime(new Date(bas.getTime()-9*864e5)));
   for(let i=0;i<8;i++){if(q.time.date>=new Date(bas.getTime()-3*864e5)&&q.time.date<new Date(son.getTime()+4*864e5))evreler.push(q);q=A.NextMoonQuarter(q);}
@@ -117,21 +120,21 @@ function hesapla(){
   let ap=A.SearchLunarApsis(A.MakeTime(new Date(bas.getTime()-20*864e5)));
   const yerberiler=[];for(let i=0;i<4;i++){if(ap.kind===0)yerberiler.push(ap);ap=A.NextLunarApsis(ap);}
   evreler.forEach(e=>{if(e.quarter===2){const yb=yerberiler.find(p=>Math.abs(p.time.date-e.time.date)<1.6*864e5);
-     ekle(e.time.date,'🌕',yb?'Süper Ay: Dolunay':'Dolunay',yb?'Ay, Dünya\'ya en yakın olduğu noktaya ('+Math.round(yb.dist_km).toLocaleString('tr-TR')+' km) dolunay sırasında geliyor; her zamankinden biraz daha büyük ve parlak görünecek.':'Ay\'ın tamamı aydınlık. Gece boyunca gökte; sönük yıldızları ve meteorları görmek bu gecelerde zorlaşır.','Akşam '+(saat(riseSet('Moon',new Date(e.time.date.getTime()-864e5/2),+1)||e.time.date))+' civarında doğudan doğar.',!!yb);}
-    else if(e.quarter===0)ekle(e.time.date,'🌑','Yeni Ay','Ay Güneş\'le aynı yönde, görünmüyor. Gökyüzü en karanlık haftasına giriyor: yıldız ve Samanyolu gözlemi için en iyi zaman.','Şehir ışıklarından uzaklaşabilirsen Samanyolu\'nu ara.');});
+     ekle(e.time.date,'🌕',yb?'Süper Ay: Dolunay':'Dolunay',yb?'Ay, Dünya\'ya en yakın olduğu noktaya ('+Math.round(yb.dist_km).toLocaleString('tr-TR')+' km) dolunay sırasında geliyor; her zamankinden biraz daha büyük ve parlak görünecek.':'Ay\'ın tamamı aydınlık. Gece boyunca gökte; sönük yıldızları ve meteorları görmek bu gecelerde zorlaşır.','Akşam '+(saat(riseSet('Moon',new Date(e.time.date.getTime()-864e5/2),+1)||e.time.date))+' civarında doğudan doğar.',!!yb,'Moon',gozZaman(e.time.date));}
+    else if(e.quarter===0)ekle(e.time.date,'🌑','Yeni Ay','Ay Güneş\'le aynı yönde, görünmüyor. Gökyüzü en karanlık haftasına giriyor: yıldız ve Samanyolu gözlemi için en iyi zaman.','Şehir ışıklarından uzaklaşabilirsen Samanyolu\'nu ara.',false,null,null);});
   // Mevsimler
   try{const s=A.Seasons(bas.getFullYear());[[s.mar_equinox,'🌱','İlkbahar ekinoksu','Gece ile gündüz neredeyse eşit. Kuzey yarımkürede ilkbahar başlıyor.'],[s.jun_solstice,'☀️','Yaz gündönümü','Yılın en uzun gündüzü. Güneş öğlen gökte en yüksek noktasında.'],[s.sep_equinox,'🍂','Sonbahar ekinoksu','Gece ile gündüz neredeyse eşit. Kuzey yarımkürede sonbahar başlıyor.'],[s.dec_solstice,'❄️','Kış gündönümü','Yılın en uzun gecesi. Bundan sonra günler uzamaya başlıyor. Bazı Türk geleneklerinde bu gece Nardugan, yani Güneş\'in yeniden doğuşu olarak anılır.']].forEach(x=>ekle(x[0].date,x[1],x[2],x[3],''));}catch(e){}
   // Ay tutulmaları
   try{let lt=A.SearchLunarEclipse(A.MakeTime(new Date(bas.getTime()-864e5)));for(let i=0;i<3&&lt.peak.date<son;i++){const tur={penumbral:'Yarıgölge',partial:'Parçalı',total:'Tam'}[lt.kind]||'';const h=ufuk('Moon',lt.peak.date);
-    ekle(lt.peak.date,'🌘',tur+' Ay tutulması','Dünya\'nın gölgesi Ay\'ın üstüne düşüyor.'+(lt.kind==='total'?' Tam tutulmada Ay bakır kırmızısına bürünür (Kanlı Ay).':''),h.altitude>0?'Bulunduğun yerden görülür: en dolgun anı '+saat(lt.peak.date)+', Ay '+yon(h.azimuth)+' yönünde. Çıplak gözle güvenle bakılır.':'Tutulma anında Ay ufkun altında; bulunduğun yerden görülmüyor.',h.altitude>0);lt=A.NextLunarEclipse(lt.peak);}}catch(e){}
+    ekle(lt.peak.date,'🌘',tur+' Ay tutulması','Dünya\'nın gölgesi Ay\'ın üstüne düşüyor.'+(lt.kind==='total'?' Tam tutulmada Ay bakır kırmızısına bürünür (Kanlı Ay).':''),h.altitude>0?'Bulunduğun yerden görülür: en dolgun anı '+saat(lt.peak.date)+', Ay '+yon(h.azimuth)+' yönünde. Çıplak gözle güvenle bakılır.':'Tutulma anında Ay ufkun altında; bulunduğun yerden görülmüyor.',h.altitude>0,h.altitude>0?'Moon':null,lt.peak.date);lt=A.NextLunarEclipse(lt.peak);}}catch(e){}
   // Güneş tutulmaları (yerel)
-  try{let st=A.SearchLocalSolarEclipse(A.MakeTime(new Date(bas.getTime()-864e5)),gozlemci());for(let i=0;i<3&&st.peak.time.date<son;i++){if(st.peak.altitude>0)ekle(st.peak.time.date,'🌒','Güneş tutulması','Ay Güneş\'in önünden geçiyor; bulunduğun yerden Güneş\'in %'+Math.round(st.obscuration*100)+'\'i kapanacak.','En dolgun anı '+saat(st.peak.time.date)+'. ⚠️ Yalnızca tutulma gözlüğüyle bak!',true);st=A.NextLocalSolarEclipse(st.peak.time,gozlemci());}}catch(e){}
+  try{let st=A.SearchLocalSolarEclipse(A.MakeTime(new Date(bas.getTime()-864e5)),gozlemci());for(let i=0;i<3&&st.peak.time.date<son;i++){if(st.peak.altitude>0)ekle(st.peak.time.date,'🌒','Güneş tutulması','Ay Güneş\'in önünden geçiyor; bulunduğun yerden Güneş\'in %'+Math.round(st.obscuration*100)+'\'i kapanacak.','En dolgun anı '+saat(st.peak.time.date)+'. ⚠️ Yalnızca tutulma gözlüğüyle bak!',true,'Sun',st.peak.time.date);st=A.NextLocalSolarEclipse(st.peak.time,gozlemci());}}catch(e){}
   // En büyük uzanım (Merkür, Venüs)
   ['Mercury','Venus'].forEach(b=>{try{const e=A.SearchMaxElongation(b,A.MakeTime(new Date(bas.getTime()-864e5)));const ak=e.visibility==='evening';
-    ekle(e.time.date,'✨',GEZ[b]+' Güneş\'ten en uzak konumda',GEZ[b]+' Güneş\'ten '+Math.round(e.elongation)+'° uzaklaşıyor; '+(b==='Mercury'?'zor yakalanan bu gezegeni görmek için yılın en iyi günlerinden biri.':'gökte en göze çarpan zamanlarından biri.'),(ak?'Akşam, gün batımından sonra batı ufkunun üstünde':'Sabah, gün doğmadan önce doğu ufkunun üstünde')+' parlak bir yıldız gibi.');}catch(e){}});
+    ekle(e.time.date,'✨',GEZ[b]+' Güneş\'ten en uzak konumda',GEZ[b]+' Güneş\'ten '+Math.round(e.elongation)+'° uzaklaşıyor; '+(b==='Mercury'?'zor yakalanan bu gezegeni görmek için yılın en iyi günlerinden biri.':'gökte en göze çarpan zamanlarından biri.'),(ak?'Akşam, gün batımından sonra batı ufkunun üstünde':'Sabah, gün doğmadan önce doğu ufkunun üstünde')+' parlak bir yıldız gibi.',false,b,gozZaman(e.time.date,!ak));}catch(e){}});
   // Karşı konum
   ['Mars','Jupiter','Saturn','Uranus','Neptune'].forEach(b=>{try{const t=A.SearchRelativeLongitude(b,0,A.MakeTime(new Date(bas.getTime()-864e5)));
-    ekle(t.date,'🪐',GEZ[b]+' karşı konumda',GEZ[b]+' Güneş\'in tam karşısında: bütün gece gökte, yıl boyunca en parlak ve en yakın olduğu günler.',(['Uranus','Neptune'].includes(b)?'Görmek için dürbün ya da teleskop gerekir. ':'')+'Gün batarken doğudan doğar, sabaha kadar gökte kalır.',b!=='Uranus'&&b!=='Neptune');}catch(e){}});
+    ekle(t.date,'🪐',GEZ[b]+' karşı konumda',GEZ[b]+' Güneş\'in tam karşısında: bütün gece gökte, yıl boyunca en parlak ve en yakın olduğu günler.',(['Uranus','Neptune'].includes(b)?'Görmek için dürbün ya da teleskop gerekir. ':'')+'Gün batarken doğudan doğar, sabaha kadar gökte kalır.',b!=='Uranus'&&b!=='Neptune',b,(()=>{const g=gunBatimi(t.date);return g?new Date(g.getTime()+3*36e5):t.date;})());}catch(e){}});
   // Meteor yağmurları
   METEOR.forEach(m=>{[bas.getFullYear(),son.getFullYear()].forEach(y=>{const t=new Date(y,m[1]-1,m[2],3,0);if(t<bas||t>=son||olaylar.some(o=>o.baslik.startsWith(m[0])))return;
     const f=A.Illumination('Moon',A.MakeTime(t)).phase_fraction;const kosul=f<0.3?'Ay ışığı az; koşullar çok iyi.':f<0.7?'Ay ışığı biraz rahatsız edebilir.':'Parlak Ay sönük meteorları gizleyecek; yine de parlak olanlar görülür.';
@@ -146,9 +149,9 @@ function hesapla(){
       // en iyi görülme: gün batımı+1 sa ya da doğumu-1 sa
       const ak=new Date((gunBatimi(t)||t).getTime()+36e5),sb=new Date((gunDogumu(new Date(t.getTime()+864e5/2))||t).getTime()-36e5);
       const ha=ufuk(Array.isArray(a)?'Moon':a,ak),hs=ufuk(Array.isArray(a)?'Moon':a,sb);
-      let nas='';if(ha.altitude>8)nas='Akşam '+saat(ak)+' sularında '+yon(ha.azimuth)+' gökyüzünde, ufkun '+Math.round(ha.altitude)+'° üstünde.';else if(hs.altitude>8)nas='Sabah '+saat(sb)+' sularında '+yon(hs.azimuth)+' gökyüzünde, ufkun '+Math.round(hs.altitude)+'° üstünde.';else continue;
+      let nas='',gz=null;if(ha.altitude>8){gz=ak;nas='Akşam '+saat(ak)+' sularında '+yon(ha.azimuth)+' gökyüzünde, ufkun '+Math.round(ha.altitude)+'° üstünde.';}else if(hs.altitude>8){gz=sb;nas='Sabah '+saat(sb)+' sularında '+yon(hs.azimuth)+' gökyüzünde, ufkun '+Math.round(hs.altitude)+'° üstünde.';}else continue;
       const yildizMi=Array.isArray(b);const ayli=a==='Moon';
-      ekle(t,ayli?'🌙':'💫',ad(a)+' ile '+ad(b)+' yan yana',ad(a)+' ile '+ad(b)+' gökte birbirine yaklaşıyor; aralarında yalnızca '+ds[h].toLocaleString('tr-TR',{maximumFractionDigits:1})+'° var'+(ds[h]<1.5?' (bir parmak genişliğinden az).':ds[h]<3?' (iki parmak genişliği kadar).':'.')+(yildizMi?'':' Gerçekte aralarında milyonlarca kilometre var; yalnızca aynı yönde görünüyorlar.'),nas+' Çıplak gözle görülür.',!ayli||ds[h]<1.5);}}});
+      ekle(t,ayli?'🌙':'💫',ad(a)+' ile '+ad(b)+' yan yana',ad(a)+' ile '+ad(b)+' gökte birbirine yaklaşıyor; aralarında yalnızca '+ds[h].toLocaleString('tr-TR',{maximumFractionDigits:1})+'° var'+(ds[h]<1.5?' (bir parmak genişliğinden az).':ds[h]<3?' (iki parmak genişliği kadar).':'.')+(yildizMi?'':' Gerçekte aralarında milyonlarca kilometre var; yalnızca aynı yönde görünüyorlar.'),nas+' Çıplak gözle görülür.',!ayli||ds[h]<1.5,Array.isArray(b)?'hip:'+b[3]:b,gz);}}});
   olaylar.sort((x,y)=>x.t-y.t);
   // Gezegen özeti (haftanın ortası)
   const orta=new Date(bas.getTime()+3.5*864e5);const bat=gunBatimi(orta),dog=gunDogumu(new Date(orta.getTime()+864e5/2));
@@ -167,7 +170,7 @@ function hesapla(){
     buAksam='<div class="kart">'+ayEvreSvg(ph).replace('class="ay"','class="ay" style="float:left;margin:0 12px 0 0"')+'<b>Bu gece Ay</b><div>%'+Math.round(f*100)+' aydınlık, '+(ph<180?'büyüyor':'küçülüyor')+'. '+(f<0.25?'Gökyüzü karanlık: yıldız gözlemine uygun.':f>0.85?'Gökyüzü aydınlık; sönük yıldızlar zor görülür.':'')+'</div><div style="clear:both"></div></div>';}
   let h=buAksam;
   h+='<h2>📅 Bu haftanın olayları</h2>';
-  h+=olaylar.length?olaylar.map(o=>'<div class="kart olay'+(o.ozel?' ozel':'')+'"><div class="ik" aria-hidden="true">'+o.ik+'</div><div><div class="zm">'+gun(o.t)+' · '+saat(o.t)+'</div><h3>'+esc(o.baslik)+'</h3><p>'+esc(o.metin)+'</p>'+(o.nas?'<p class="nas">👀 '+esc(o.nas)+'</p>':'')+'</div></div>').join(''):'<div class="kart">Bu hafta özel bir olay yok; gezegenleri ve yıldızları izlemek için güzel, sakin bir hafta.</div>';
+  h+=olaylar.length?olaylar.map(o=>'<div class="kart olay'+(o.ozel?' ozel':'')+'"><div class="ik" aria-hidden="true">'+o.ik+'</div><div><div class="zm">'+gun(o.t)+' · '+saat(o.t)+'</div><h3>'+esc(o.baslik)+'</h3><p>'+esc(o.metin)+'</p>'+(o.nas?'<p class="nas">👀 '+esc(o.nas)+'</p>':'')+(o.hd&&o.gt?'<a class="dug gost" href="/gok/?t='+o.gt.getTime()+'&hedef='+encodeURIComponent(o.hd)+'">🔭 Gökte göster</a>':'')+'</div></div>').join(''):'<div class="kart">Bu hafta özel bir olay yok; gezegenleri ve yıldızları izlemek için güzel, sakin bir hafta.</div>';
   h+='<h2>🌙 Ay\'ın evreleri</h2><div class="aylar">'+ayK+'</div>';
   h+='<h2>🪐 Gezegenler bu hafta</h2><div class="gez">'+gezH+'</div>';
   h+='<p class="mu" style="font-size:.88em">Gün batımı '+saat(bat)+', gün doğumu '+saat(dog)+' ('+kisaGun(orta)+', '+esc(yer.yer)+').</p>';

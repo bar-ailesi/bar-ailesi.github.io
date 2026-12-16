@@ -401,6 +401,7 @@ $('bulBtn').onclick=()=>{
     h+='<button class="oge" data-i="'+i+'"><span style="font-size:26px">'+(n.tip==='gezegen'?(n.b==='Moon'?'🌙':n.b==='Sun'?'☀️':'🪐'):'⭐')+'</span><span><span class="nm">'+esc(adi(n))+(e&&e[0]!==adi(n)?' · '+esc(e[0]):'')+'</span><small>'+yonAd(az)+', ufkun '+Math.round(alt)+'° üstünde</small></span></button>';});
   const gun=nesneler.find(n=>n.b==='Sun');
   if(gun&&gun.alt>-6)h+='<p class="mu">Şu an gökyüzü aydınlık; yıldızlar Güneş battıktan sonra görünür. Güneş\'in batışı: '+zamanBul('Sun',-1)+'</p>';
+  h+='<p><a href="/yultuz/" style="color:var(--acc)">📰 Bu haftanın gök olayları (Yultuz bülteni) →</a></p>';
   l.innerHTML=h;l.classList.add('acik');
   $('listeKapat').onclick=()=>l.classList.remove('acik');
   l.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{const n=gor[+b.dataset.i];hedef=n;secili=n;l.classList.remove('acik');
@@ -454,6 +455,12 @@ yerYaz();kirmiziUygula();hesapla();
 // Açılışta en ilginç yöne bak: ufkun üstündeki en parlak gezegen ya da Ay
 const ilk=nesneler.filter(n=>n.tip==='gezegen'&&n.b!=='Sun'&&n.alt>5).sort((a,b)=>a.mag-b.mag)[0];
 if(ilk){kam.az=ilk.az;kam.alt=Math.min(60,Math.max(15,ilk.alt));}
+// Başka bir sayfadan (ör. Yultuz) gelen bağlantı: ?t=zaman(ms)&hedef=Jupiter ya da hip:17702
+try{const q=new URLSearchParams(location.search);const tq=+q.get('t');
+  if(tq>0){zamanFark=tq-Date.now();hesapla();}
+  const hq=q.get('hedef');if(hq){const n=hq.startsWith('hip:')?nesneler.find(x=>x.tip==='yildiz'&&x.hip===+hq.slice(4)):nesneler.find(x=>x.tip==='gezegen'&&x.b===hq);
+    if(n){hedef=n;secili=n;const {alt,az}=yukseklik(n);kam.az=az;kam.alt=Math.max(-10,Math.min(70,alt));kartAc(n);}}
+}catch(e){}
 requestAnimationFrame(dongu);
 try{if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});}catch(e){}
 window.__gok={nesneler:()=>nesneler,hesapla,kam,ay,sec,altAz,yon};
