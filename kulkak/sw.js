@@ -1,5 +1,5 @@
 // Kulkak — uygulama dosyalarını saklar, internet yokken de açılır; Paylaş menüsünden gelen sesli mesajı alır
-const C='kulkak-1.1.0';
+const C='kulkak-1.1.1';
 const F=['./','index.html','ses.html','ses-isci.js','manifest.webmanifest','icons/icon-32.png','icons/icon-192.png','icons/icon-512.png','icons/maskable-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(F)));self.skipWaiting();});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C&&x!=='kulkak-paylasim').map(x=>caches.delete(x)))));self.clients.claim();});

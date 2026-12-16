@@ -1,6 +1,6 @@
 // Bitig — internetsiz çalışır. Kulkak'ın cihaz içi çeviri dosyaları da önbelleğe alınır.
-const C='bitig-1.0.1';
-const F=['./','index.html','manifest.webmanifest','icons/icon-192.png','../yardimci/geri.js','../kulkak/ses-isci.js'];
+const C='bitig-1.1.0';
+const F=['./','index.html','manifest.webmanifest','icons/icon-192.png','../yardimci/geri.js?v=2','../kulkak/ses-isci.js'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(F)));self.skipWaiting();});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('bitig')&&x!==C).map(x=>caches.delete(x)))));self.clients.claim();});
 self.addEventListener('fetch',e=>{

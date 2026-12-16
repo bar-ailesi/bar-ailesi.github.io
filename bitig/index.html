@@ -7,7 +7,7 @@
 <title>Bitig — Sesli Anı Defteri</title>
 <meta name="description" content="Bitig: büyüklerimizin anılarını kendi sesleriyle kaydeden, yazıya çeviren ve anı kitabına dönüştüren ücretsiz uygulama. Kayıtlar telefonda kalır, hiçbir yere gönderilmez. Bar Ailesi.">
 <link rel="canonical" href="https://bar-ailesi.github.io/bitig/">
-<link rel="manifest" href="manifest.webmanifest">
+<link rel="manifest" href="/yardimci/manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <style>
@@ -358,11 +358,20 @@ $('yedekDosya').onchange=async()=>{const f=$('yedekDosya').files[0];if(!f)return
   catch(e){alert('Bu dosya bir Bitig yedeği değil ya da bozuk.');}
   $('yedekDosya').value='';};
 
-ac().then(listele).catch(()=>{$('liste').innerHTML='<div class="uyari">Bu tarayıcıda anılar saklanamıyor (gizli sekme olabilir).</div>';});
+async function paylasimAl(){
+  try{const q=new URLSearchParams(location.search);if(!q.has('paylasim')||!('caches' in window))return;history.replaceState(null,'',location.pathname);
+    const c=await caches.open('kulkak-paylasim');const r=await c.match('ses');if(!r)return;const n=await c.match('ses-ad');
+    const blob=await r.blob();const ad=n?await n.text():'Paylaşılan ses kaydı';await c.delete('ses');await c.delete('ses-ad');
+    let s=0;try{const AC=window.AudioContext||window.webkitAudioContext;const x=new AC();const ab=await x.decodeAudioData(await blob.arrayBuffer());s=ab.duration;x.close();}catch(e){}
+    const o={id:'a'+Date.now().toString(36),tarih:Date.now(),kat:'Paylaşılan',soru:'',baslik:ad.replace(/\.[a-z0-9]+$/i,'')||'Paylaşılan ses kaydı',sure:s,ses:blob,tur:blob.type||'audio/ogg',metin:''};
+    await koy(o);await listele();aniAc(o.id,true);
+  }catch(e){}
+}
+ac().then(listele).then(paylasimAl).catch(()=>{$('liste').innerHTML='<div class="uyari">Bu tarayıcıda anılar saklanamıyor (gizli sekme olabilir).</div>';});
 try{if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});}catch(e){}
 window.__bitig={hepsi,koy,sil,soruSec,kitapYap,aniAc};
 }
 </script>
-<script src="../yardimci/geri.js"></script>
+<script src="../yardimci/geri.js?v=2"></script>
 </body>
 </html>

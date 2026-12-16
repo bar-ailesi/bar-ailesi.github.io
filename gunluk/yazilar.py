@@ -7,6 +7,20 @@ BURA = os.path.dirname(os.path.abspath(__file__))
 
 YAZILAR = [
   {
+    "ad": "bar-yardimci-tek-uygulama",
+    "tarih": "2026-12-16", "tarih_yazi": "16 Aralık 2026",
+    "baslik": "Bar Yardımcı artık tek uygulama: Paylaş → Bar Yardımcı",
+    "ozet": "Okuyucu, Kulkak, Körüg ve Bitig, Bar Yardımcı'nın bölümleri oldu: ortak şerit, ortak menü, tek simge ve her şeyi karşılayan tek bir Paylaş girişi.",
+    "govde": """
+<p>Büyüklerimiz için yaptığımız araçları tek uygulamada topladık. <a href="/yardimci/">Bar Yardımcı</a>'yı telefona bir kez kurmak yetiyor: Okuyucu, Büyüteç, canlı altyazı, sesli mesaj çevirisi, sahte mesaj kontrolü ve anı defteri aynı simgeden açılıyor, internetsiz çalışıyor.</p>
+<h2>Her araçta aynı şerit</h2>
+<p>Hangi araçta olursan ol, en üstte aynı şerit var: <b>← Bar Yardımcı</b> ana ekrana döndürüyor, <b>☰ Araçlar</b> bütün araçları büyük kutucuklarla açıyor. Büyük yazı ayarı da araçlarda ortak.</p>
+<h2>Paylaş → Bar Yardımcı</h2>
+<p>En sevdiğimiz yenilik bu: WhatsApp'ta gelen bir sesli mesajı, bir faturanın fotoğrafını ya da şüpheli bir mesajı Paylaş menüsünden Bar Yardımcı'ya gönder. Bar Yardımcı ne yapmak istediğini soruyor: sesli mesajı <b>yazıya çevir</b> ya da <b>anı defterine ekle</b> (sevdiğin birinin sesini sakla); resmi <b>sesli oku</b> ya da <b>sahte mi diye bak</b>; mesajı <b>dolandırıcılığa karşı kontrol et</b>.</p>
+<p>Bütün bilgiler yine yalnızca telefonda kalıyor.</p>
+"""
+  },
+  {
     "ad": "bitig-ani-defteri",
     "tarih": "2026-12-16", "tarih_yazi": "16 Aralık 2026",
     "baslik": "Bitig: büyüklerimizin anıları kendi sesleriyle",

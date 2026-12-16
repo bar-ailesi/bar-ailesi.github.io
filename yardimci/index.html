@@ -412,7 +412,8 @@ $('kurBtn').onclick=()=>{if(kurulum){kurulum.prompt();kurulum=null;$('kurBtn').c
 
 uygula();
 git(location.hash.slice(1)||'ana',true);
-try{if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});}catch(e){}
+// Tek uygulama: bütün araçların internetsiz çalışması için önbelleklerini de kur
+try{if('serviceWorker' in navigator&&location.protocol==='https:')['/yardimci/sw.js','/okuyucu/sw.js','/kulkak/sw.js','/korug/sw.js','/bitig/sw.js'].forEach(u=>navigator.serviceWorker.register(u).catch(()=>{}));}catch(e){}
 }
 </script>
 </body>

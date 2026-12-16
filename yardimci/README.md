@@ -15,13 +15,23 @@ Adres: https://bar-ailesi.github.io/yardimci/
 | 👂 **Altyazı** | Konuşulanı ekrana büyük harflerle yazar. ([Kulkak](../kulkak/)) |
 | 🎧 **Sesli mesaj** | WhatsApp sesli mesajını yazıya çevirir. ([Kulkak](../kulkak/ses.html)) |
 | 🛡️ **Sahte mi?** | Gelen mesaj dolandırıcılık mı, kontrol eder. ([Körüg](../korug/)) |
+| 📔 **Anı defteri** | Anılarını kendi sesinle anlat; yazıya çevirir, anı kitabı yapar. ([Bitig](../bitig/)) |
 | 🚑 **Acil durum** | 112'yi ara, konumunu yakınına WhatsApp'tan gönder; kan grubu, rahatsızlıklar, ilaçlar, alerjiler ve yakın telefonu olan acil durum kartı. |
 
 Yazıyı A+ / A− ile büyütüp küçültebilir, açık ya da koyu ekran seçebilirsin. **Ayarlar**'dan selamlaşma adını ve "iyiyim" mesajını değiştirebilir, telefon değişirse diye **yedek** alabilirsin.
 
+## Tek uygulama
+
+Okuyucu, Kulkak, Körüg ve Bitig, Bar Yardımcı'nın bölümleridir. Hepsinin en üstünde aynı şerit durur: **← Bar Yardımcı** ana ekrana döner, **☰ Araçlar** bütün araçları açar; **Büyük yazı** ayarı araçlarda ortaktır. Telefona bir kez kurulur, tek simgeden açılır ve internetsiz çalışır.
+
+**Paylaş → Bar Yardımcı:** WhatsApp'taki sesli mesajı, bir resmi ya da şüpheli bir mesajı Paylaş menüsünden Bar Yardımcı'ya gönder; ne yapmak istediğini sorar:
+- Ses kaydı → *Yazıya çevir* ya da *Anı defterine ekle*
+- Resim → *Sesli oku* ya da *Sahte mi?* (ekran görüntüsü ve QR kontrolü)
+- Mesaj metni → *Sahte mi?*
+
 ## Kurulum
 
-Kurulumu bir kez çocuğun ya da torunun yapsın: Android'de Chrome ile adresi aç, menüden **Yükle / Ana ekrana ekle** de. Kişileri, ilaçları ve acil kartını doldur. Ana ekranda "Yardımcı" simgesi çıkar; simgeye uzun basınca **İyiyim de**, **İlaçlarım** ve **Acil durum** kısayolları da görünür.
+Kurulumu bir kez çocuğun ya da torunun yapsın: Android'de Chrome ile adresi aç, menüden **Yükle / Ana ekrana ekle** de. Kişileri, ilaçları ve acil kartını doldur. Ana ekranda "Yardımcı" simgesi çıkar; simgeye uzun basınca **Okuyucu**, **Sesli mesaj**, **İlaçlarım** ve **Acil durum** kısayolları da görünür.
 
 ## Gizlilik
 
