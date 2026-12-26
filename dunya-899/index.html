@@ -100,6 +100,13 @@ button:focus-visible,input:focus-visible{outline:1px solid var(--gold);outline-o
 .wl.bar{font-family:var(--mono);font-size:.82rem;letter-spacing:.32em;color:var(--bar);text-shadow:0 0 14px rgba(60,200,255,.8),0 0 3px rgba(0,0,0,.9)}
 .wl.big{font-family:var(--display);font-size:clamp(1rem,3.6vw,1.5rem);letter-spacing:.08em;text-transform:none;color:var(--gold)}
 
+#card{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 24px;z-index:5;pointer-events:none;opacity:0;transition:opacity 1.1s ease}
+#card.on{opacity:1}
+#card .cn{font-family:var(--mono);font-size:.72rem;letter-spacing:.42em;text-transform:uppercase;color:var(--gold);margin-bottom:18px;transform:translateY(8px);transition:transform 2.4s ease}
+#card .ct{font-family:var(--display);font-size:clamp(2.2rem,8vw,4.6rem);line-height:1.02;letter-spacing:-.01em;transform:scale(1.04);transition:transform 3.2s ease}
+#card .ce{font-family:var(--display);font-style:italic;font-size:clamp(1rem,3.4vw,1.3rem);color:var(--dim);margin-top:22px;max-width:28em;opacity:0;transition:opacity 1.4s ease .8s}
+#card.on .cn{transform:none}#card.on .ct{transform:none}#card.on .ce{opacity:1}
+#card .rule{width:40px;height:1px;background:var(--gold);opacity:.7;margin:22px auto 0}
 #fade{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity .6s ease;z-index:4}
 #fade.on{opacity:1}
 
@@ -146,6 +153,7 @@ button:focus-visible,input:focus-visible{outline:1px solid var(--gold);outline-o
 </div>
 
 <div id="fade"></div>
+<div id="card" aria-live="polite"><div class="cn"></div><div class="ct"></div><div class="rule"></div><div class="ce"></div></div>
 
 <div id="loader">
   <div class="date"><a href="/" style="color:inherit;text-decoration:none">Bar Ailesi</a> &middot; Panda Evreni &middot; 899. asır</div>
@@ -261,6 +269,7 @@ const LOOKS = {
   land:    { top: 0x02040c, hor: 0x141a33, bot: 0x05070c, sun: [.5, .42, -.75], sunCol: 0x8ea6ff, sunSize: .9, stars: .9, fog: [0x0b1022, .0021], hemi: [0x5068b0, 0x0a0c10, .5], dir: [0xa8b8ff, .75], exp: 1.18 }
 };
 const _c = new T.Color();
+let CURLOOK = 'space';
 function applyLook(name) {
   const L = LOOKS[name];
   skyU.uTop.value.set(L.top); skyU.uHor.value.set(L.hor); skyU.uBot.value.set(L.bot);
@@ -270,6 +279,7 @@ function applyLook(name) {
   hemi.color.set(L.hemi[0]); hemi.groundColor.set(L.hemi[1]); hemi.intensity = L.hemi[2];
   sun.color.set(L.dir[0]); sun.intensity = L.dir[1]; sun.position.copy(skyU.uSun.value).multiplyScalar(500); sun.target.position.set(0, 0, 0);
   renderer.toneMappingExposure = L.exp;
+  CURLOOK = name; POST.grade(name);
 }
 
 /* ================= dalgalar ve su ================= */
@@ -334,6 +344,12 @@ const PMAT = {
   e: new T.MeshStandardMaterial({ color: 0xffffff, roughness: .3, emissive: 0x333333 }), stick: new T.MeshStandardMaterial({ color: 0x6b4a2a, roughness: .9 })
 };
 const scarfMats = {};
+const SHADOW = (() => {
+  const c = document.createElement('canvas'); c.width = c.height = 64; const x = c.getContext('2d'), g = x.createRadialGradient(32, 32, 0, 32, 32, 32);
+  g.addColorStop(0, 'rgba(0,0,0,.75)'); g.addColorStop(.55, 'rgba(0,0,0,.35)'); g.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = g; x.fillRect(0, 0, 64, 64);
+  return { geo: new T.PlaneGeometry(1, 1).rotateX(-PI / 2), mat: new T.MeshBasicMaterial({ map: new T.CanvasTexture(c), transparent: true, depthWrite: false, toneMapped: false, polygonOffset: true, polygonOffsetFactor: -2 }) };
+})();
+function blobShadow(parent, sx, sz, y) { const m = new T.Mesh(SHADOW.geo, SHADOW.mat); m.scale.set(sx, 1, sz); m.position.y = y == null ? .08 : y; m.renderOrder = 2; parent.add(m); return m; }
 function blob(g, m, x, y, z, sx, sy, sz, rz) { const o = new T.Mesh(PG.sph, m); o.position.set(x, y, z); o.scale.set(sx, sy, sz); if (rz) o.rotation.z = rz; g.add(o); return o; }
 function panda(o) {
   o = o || {}; const g = new T.Group(), s = o.sit, by = s ? 1.15 : 1.55, W = o.old ? PMAT.wo : PMAT.w;
@@ -351,6 +367,7 @@ function panda(o) {
   blob(g, PMAT.b, 0, hy - .25, .78, .13, .09, .08);
   if (o.scarf != null) { const m = scarfMats[o.scarf] || (scarfMats[o.scarf] = new T.MeshStandardMaterial({ color: o.scarf, roughness: .8 })); blob(g, m, 0, by + 1.0, 0, .82, .16, .78); }
   if (o.stick) { const st = new T.Mesh(PG.cyl, PMAT.stick); st.scale.set(1, o.stickLen || 3.2, 1); st.position.set(1.05, ay + .2, .6); st.rotation.x = o.stickTilt == null ? .5 : o.stickTilt; g.add(st); g.userData.stick = st; }
+  blobShadow(g, s ? 3.2 : 2.8, s ? 3.4 : 2.4);
   g.scale.setScalar(o.s || 1); return g;
 }
 
@@ -404,6 +421,92 @@ function tickHolo(h, t, k) {
 const arrowGeo = new T.ConeGeometry(.55, 1.6, 4);
 const arrowMat = new T.MeshStandardMaterial({ color: 0x17181c, roughness: .25, metalness: .45, emissive: 0x0b0b0b });
 function arrowhead() { const g = new T.Group(); const m = new T.Mesh(arrowGeo, arrowMat); m.scale.set(1, 1, .32); m.rotation.z = PI / 2; g.add(m); const gl = spr(TX.dot, 0xffd9a0, 2.4, .7); gl.position.y = .3; g.add(gl); g.userData.gl = gl; return g; }
+
+/* ================= toz ve kar ================= */
+const MOTES = (() => {
+  const N = MOBILE ? 240 : 420, pos = new Float32Array(N * 3), sp = [];
+  for (let i = 0; i < N; i++) { pos[i * 3] = (Math.random() - .5) * 60; pos[i * 3 + 1] = (Math.random() - .5) * 36; pos[i * 3 + 2] = -4 - Math.random() * 56; sp.push(.4 + Math.random()); }
+  const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(pos, 3));
+  const m = new T.PointsMaterial({ map: TX.dot, color: 0xffffff, size: .32, transparent: true, opacity: .35, depthWrite: false, blending: T.AdditiveBlending, fog: false });
+  const pts = new T.Points(g, m); pts.frustumCulled = false; pts.renderOrder = 30; camera.add(pts);
+  const COL = { under: [0xbff7ee, .45], surface: [0xffd8b0, .22], land: [0xffe2b0, .25], sky: [0xffffff, .18], mount: [0xffffff, .75], grey: [0xd8dde0, .3], dawn: [0xffd2b8, .25], dusk: [0xffc890, .3] };
+  return {
+    tick(dt, t, look) {
+      const c = COL[look]; pts.visible = !!c; if (!c) return;
+      m.color.set(c[0]); m.opacity = c[1]; const snow = look === 'mount'; m.size = snow ? .45 : .3;
+      const a = g.attributes.position;
+      for (let i = 0; i < N; i++) {
+        let y = a.getY(i) + (snow ? -3.2 * sp[i] : .25 * sp[i] * Math.sin(t * .3 + i)) * dt, x = a.getX(i) + Math.sin(t * .4 + i * .7) * (snow ? .9 : .2) * dt;
+        if (y < -18) y = 18; if (y > 18) y = -18; if (x > 30) x = -30; if (x < -30) x = 30;
+        a.setY(i, y); a.setX(i, x);
+      }
+      a.needsUpdate = true;
+    }
+  };
+})();
+
+/* ================= sinema son işlemesi ================= */
+const GRADE = {
+  space: [.95, 1, 1.08, 1.06, 1.08, 1.0], under: [.9, 1.05, 1.04, 1.02, 1.06, .7], surface: [1.07, .98, .9, 1.1, 1.07, .65],
+  land: [.92, .96, 1.1, 1.02, 1.1, .95], dawn: [1.08, .96, .94, 1.05, 1.05, .6], grey: [.98, 1, 1.03, .58, 1.03, .3],
+  sky: [1.05, 1, .95, 1.03, 1.04, .4], mount: [.96, 1, 1.05, .95, 1.1, .3], dusk: [1.1, .97, .85, 1.12, 1.08, .45]
+};
+const POST = (() => {
+  const W2 = renderer.capabilities.isWebGL2, opt = { minFilter: T.LinearFilter, magFilter: T.LinearFilter, format: T.RGBAFormat };
+  const main = (W2 && T.WebGLMultisampleRenderTarget) ? new T.WebGLMultisampleRenderTarget(2, 2, opt) : new T.WebGLRenderTarget(2, 2, opt);
+  if (main.samples !== undefined) main.samples = MOBILE ? 2 : 4;
+  main.texture.encoding = T.sRGBEncoding;
+  const sm = () => new T.WebGLRenderTarget(2, 2, Object.assign({ depthBuffer: false }, opt));
+  const h1 = sm(), h2 = sm(), q1 = sm(), q2 = sm();
+  const fsS = new T.Scene(), fsC = new T.OrthographicCamera(-1, 1, 1, -1, 0, 1), quad = new T.Mesh(new T.PlaneGeometry(2, 2), null);
+  quad.frustumCulled = false; fsS.add(quad);
+  const VS = `varying vec2 vU; void main(){ vU=uv; gl_Position=vec4(position.xy,0.,1.); }`;
+  const M = (fs, u) => new T.ShaderMaterial({ vertexShader: VS, fragmentShader: fs, uniforms: u, depthTest: false, depthWrite: false, toneMapped: false });
+  const bright = M(`varying vec2 vU; uniform sampler2D t; uniform float thr; void main(){ vec3 c=texture2D(t,vU).rgb; float l=max(c.r,max(c.g,c.b)); gl_FragColor=vec4(c*smoothstep(thr,thr+.28,l),1.); }`, { t: { value: null }, thr: { value: .7 } });
+  const blur = M(`varying vec2 vU; uniform sampler2D t; uniform vec2 d; void main(){ vec3 c=texture2D(t,vU).rgb*.227; c+=(texture2D(t,vU+d*1.385).rgb+texture2D(t,vU-d*1.385).rgb)*.316; c+=(texture2D(t,vU+d*3.23).rgb+texture2D(t,vU-d*3.23).rgb)*.07; gl_FragColor=vec4(c,1.); }`, { t: { value: null }, d: { value: new T.Vector2() } });
+  const comp = M(`varying vec2 vU; uniform sampler2D tS,tB1,tB2; uniform float uBloom,uSat,uCon,uBars,uT,uVig,uGrain,uCA; uniform vec3 uTint; uniform vec2 uRes;
+    float h(vec2 p){ return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453); }
+    void main(){
+      vec2 q=vU-.5; float r2=dot(q,q); vec2 off=q*uCA*r2;
+      vec3 c=vec3(texture2D(tS,vU+off).r,texture2D(tS,vU).g,texture2D(tS,vU-off).b);
+      c+=(texture2D(tB1,vU).rgb*.55+texture2D(tB2,vU).rgb*.95)*uBloom;
+      c*=uTint;
+      float l=dot(c,vec3(.299,.587,.114)); c=mix(vec3(l),c,uSat); c=(c-.5)*uCon+.5;
+      c+=vec3(-.012,-.002,.02)*(1.-l)+vec3(.016,.006,-.012)*l;
+      c*=1.-uVig*smoothstep(.12,.7,r2*2.1);
+      c+=(h(floor(vU*uRes)+fract(uT*7.13)*97.)-.5)*uGrain;
+      float e=1.5/uRes.y; c*=smoothstep(uBars-e,uBars+e,vU.y)*smoothstep(uBars-e,uBars+e,1.-vU.y);
+      gl_FragColor=vec4(clamp(c,0.,1.),1.);
+    }`, {
+    tS: { value: null }, tB1: { value: null }, tB2: { value: null }, uBloom: { value: .7 }, uSat: { value: 1 }, uCon: { value: 1 }, uBars: { value: 0 }, uT: TIME,
+    uVig: { value: .42 }, uGrain: { value: .045 }, uCA: { value: .012 }, uTint: { value: new T.Vector3(1, 1, 1) }, uRes: { value: new T.Vector2(2, 2) }
+  });
+  let W = 2, H = 2, barsT = 0, bars = 0;
+  const cur = { tint: new T.Vector3(1, 1, 1), sat: 1, con: 1, bloom: .7 }, tgt = { tint: new T.Vector3(1, 1, 1), sat: 1, con: 1, bloom: .7 };
+  const pass = (m, rt) => { quad.material = m; renderer.setRenderTarget(rt); renderer.render(fsS, fsC); };
+  return {
+    resize() {
+      const pr = renderer.getPixelRatio(); W = Math.max(4, Math.floor(innerWidth * pr)); H = Math.max(4, Math.floor(innerHeight * pr));
+      main.setSize(W, H); h1.setSize(W >> 1, H >> 1); h2.setSize(W >> 1, H >> 1); q1.setSize(W >> 2, H >> 2); q2.setSize(W >> 2, H >> 2); comp.uniforms.uRes.value.set(W, H);
+    },
+    grade(name, snap) { const g = GRADE[name] || GRADE.space; tgt.tint.set(g[0], g[1], g[2]); tgt.sat = g[3]; tgt.con = g[4]; tgt.bloom = g[5]; if (snap) { cur.tint.copy(tgt.tint); cur.sat = tgt.sat; cur.con = tgt.con; cur.bloom = tgt.bloom; } },
+    bars(v) { barsT = v; },
+    render(dt) {
+      const k = Math.min(1, dt * 1.4); cur.tint.lerp(tgt.tint, k); cur.sat += (tgt.sat - cur.sat) * k; cur.con += (tgt.con - cur.con) * k; cur.bloom += (tgt.bloom - cur.bloom) * k;
+      const asp = W / H, full = asp > 1.15 ? Math.max(.03, (1 - asp / 2.35) / 2 * .85) : .035;
+      bars += (barsT * full - bars) * Math.min(1, dt * 1.2);
+      renderer.setRenderTarget(main); renderer.clear(); renderer.render(scene, camera);
+      bright.uniforms.t.value = main.texture; pass(bright, h1);
+      blur.uniforms.t.value = h1.texture; blur.uniforms.d.value.set(1 / (W >> 1), 0); pass(blur, h2);
+      blur.uniforms.t.value = h2.texture; blur.uniforms.d.value.set(0, 1 / (H >> 1)); pass(blur, h1);
+      blur.uniforms.t.value = h1.texture; blur.uniforms.d.value.set(2 / (W >> 2), 0); pass(blur, q1);
+      blur.uniforms.t.value = q1.texture; blur.uniforms.d.value.set(0, 2 / (H >> 2)); pass(blur, q2);
+      const u = comp.uniforms; u.tS.value = main.texture; u.tB1.value = h1.texture; u.tB2.value = q2.texture;
+      u.uTint.value.copy(cur.tint); u.uSat.value = cur.sat; u.uCon.value = cur.con; u.uBloom.value = cur.bloom; u.uBars.value = bars;
+      pass(comp, null);
+    }
+  };
+})();
 
 /* ================= setler ================= */
 const SETS = {}; for (const k of ['space', 'under', 'surface', 'land', 'sky', 'mount']) { SETS[k] = new T.Group(); SETS[k].visible = false; scene.add(SETS[k]); }
@@ -891,6 +994,7 @@ function ironHorse() {
   MT.legs = [];
   for (const [x, z] of [[.8, -2.3], [-.8, -2.3], [.8, 2.3], [-.8, 2.3]]) { const p = new T.Group(); p.position.set(x, 3.6, z); const l = new T.Mesh(PG.cyl, met); l.scale.set(2.6, 3.6, 2.6); l.position.y = -1.8; p.add(l); const j = new T.Mesh(PG.sph, MT.eyeM); j.scale.setScalar(.38); p.add(j); g.add(p); MT.legs.push(p); }
   const tail = bx(.35, .35, 2.4, 0, 5.2, 3.6, -.7);
+  blobShadow(g, 5, 9, .1);
   const rider = panda({ s: .75 }); rider.position.set(0, 5.8, .3); rider.rotation.y = PI; rider.visible = false; g.add(rider); MT.rider = rider;
   return g;
 }
@@ -1019,6 +1123,20 @@ const SC = [
   { set: 'mount', mt: 'end', look: 'dusk', thanks: 1, end: 1, clock: 899, loc: 'Dünya 899', line: 'Sır artık üç kişilik.', small: 'Çınar: “İki kişi taşıyınca hafifler, üç kişi taşıyınca kök salar.” Panda Evreni devam ediyor.', shot: { f: [Tm.x + 15, Tm.y + 6, Tm.z + 29], fl: [Tm.x - 2, Tm.y + 10, Tm.z], t: [Tm.x + 70, Tm.y + 45, Tm.z + 120], tl: [Tm.x - 4, Tm.y + 12, Tm.z - 10], d: 22 } }
 ];
 
+const CH = {
+  0: ['Önsöz', 'Dünya 899', 'Barış hep vardı. Ya da pandalar öyle sanıyordu.'],
+  1: ['1. Bölüm', 'Ok Ucu', 'Bazı taşlar toprağın altında bile konuşur.'],
+  2: ['2. Bölüm', 'İki Kişilik Sır', 'Bir sır paylaşılınca hafifler.'],
+  3: ['3. Bölüm', 'Bambu Gelmeyen Asır', 'Unutulan bir korku, açlıkla geri döner.'],
+  4: ['4. Bölüm', 'Çağrı', 'Hiçbir sır tek başına kalmak istemez.'],
+  5: ['5. Bölüm', 'Deniz', 'Gemi beni değil, seni tanımak ister.'],
+  6: ['6. Bölüm', 'Hava', 'Isıttıkça yükselirsin.'],
+  7: ['7. Bölüm', 'Kara', 'Barış görünmez, ama hepimiz onun içindeyiz.'],
+  8: ['8. Bölüm', 'Çınar', 'İki kişi taşıyınca hafifler, üç kişi taşıyınca kök salar.']
+};
+{ let pc = 0; SC.forEach(sc => { const m = /^(\d+)\. bölüm/.exec(sc.loc); if (m) pc = +m[1]; sc.ch = pc; }); }
+function showCard(n, on) { const c = CH[n], el = $('#card'); if (on && c) { el.querySelector('.cn').textContent = c[0]; el.querySelector('.ct').textContent = c[1]; el.querySelector('.ce').textContent = c[2]; } el.classList.toggle('on', !!on); }
+
 /* ================= durum ================= */
 const state = { glow: 0, walk: 0, walkV: 0, walkTouched: false, gateV: 0, horseV: 0, heat: 0, heatV: 0, heatTouched: false, solved: {}, awake: 0, plant: 0, plantV: 0, plantTouched: false, bury: 0, buryV: 0, buryTouched: false, grow: 0, growTouched: false, peace: 0, peaceV: 0, peaceTouched: false, age: 1, ageTouched: false };
 let cur = -1, sceneT = 0, started = false, busy = false;
@@ -1052,6 +1170,16 @@ const AU = (() => {
     if (!ctx || muted) return; const t = ctx.currentTime;
     [1, 2.76, 5.4].forEach((m, i) => { const o = ctx.createOscillator(), g = ctx.createGain(); o.type = 'sine'; o.frequency.value = f * m; g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(v / (i + 1.5), t + .008); g.gain.exponentialRampToValueAtTime(.0001, t + 3.2 / (i + 1)); o.connect(g); g.connect(master); g.connect(verb); o.start(t); o.stop(t + 3.5); });
   }
+  function motif(v) {
+    if (!ctx || muted) return; const t0 = ctx.currentTime + .05;
+    [[293.66, 0], [440, .42], [369.99, .84], [329.63, 1.26], [293.66, 1.9]].forEach(([f, d], i) => {
+      const o = ctx.createOscillator(), o2 = ctx.createOscillator(), g = ctx.createGain(); o.type = 'triangle'; o2.type = 'sine'; o.frequency.value = f; o2.frequency.value = f * 2.001;
+      const t = t0 + d, len = i === 4 ? 3.6 : 1.6, vv = (v || .07) * (i === 4 ? 1.2 : 1);
+      g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(vv, t + .04); g.gain.exponentialRampToValueAtTime(.0001, t + len);
+      const g2 = ctx.createGain(); g2.gain.value = .35; o.connect(g); o2.connect(g2); g2.connect(g); g.connect(master); g.connect(verb);
+      o.start(t); o2.start(t); o.stop(t + len + .1); o2.stop(t + len + .1);
+    });
+  }
   function drum(v) {
     const t = ctx.currentTime, o = ctx.createOscillator(), g = ctx.createGain();
     o.frequency.setValueAtTime(120, t); o.frequency.exponentialRampToValueAtTime(42, t + .25);
@@ -1078,7 +1206,7 @@ const AU = (() => {
     for (const k in L) L[k].g.gain.setTargetAtTime(muted ? 0 : (tgt[k] || 0), ctx.currentTime, .3);
     return muted;
   }
-  return { init, bell, mood, toggle };
+  return { init, bell, mood, toggle, motif };
 })();
 
 /* ================= HUD ================= */
@@ -1107,7 +1235,7 @@ function setRiddle(s) {
     b.addEventListener('click', e => {
       e.stopPropagation(); if (state.solved[rd.id]) return;
       const o = b.textContent;
-      if (o === rd.ok) { state.solved[rd.id] = true; b.classList.add('ok'); [...ops.children].forEach(x => { if (x !== b) x.classList.add('no'); }); fb.textContent = rd.good; AU.bell(587.33, .16); setTimeout(() => AU.bell(880, .12), 220); hintEl.textContent = 'Devam için dokun'; hintEl.classList.add('on'); }
+      if (o === rd.ok) { state.solved[rd.id] = true; b.classList.add('ok'); [...ops.children].forEach(x => { if (x !== b) x.classList.add('no'); }); fb.textContent = rd.good; AU.motif(.08); hintEl.textContent = 'Devam için dokun'; hintEl.classList.add('on'); }
       else { b.classList.add('no'); fb.textContent = (rd.no && rd.no[o]) || rd.def; AU.bell(146.83, .08); }
     });
   });
@@ -1143,14 +1271,17 @@ function go(i) {
   if (busy || i === cur || i < 0 || i >= SC.length) return;
   const s = SC[i];
   const key = x => x.set + (x.house ? 'h' : '') + (x.look || '');
-  if (s.set !== curSet || cur < 0 || key(s) !== key(SC[cur])) {
+  const chg = cur >= 0 && i > cur && s.ch !== SC[cur].ch;
+  if (chg || s.set !== curSet || cur < 0 || key(s) !== key(SC[cur])) {
     busy = true; $('#fade').classList.add('on');
+    if (chg) { lineEl.classList.add('out'); smallEl.classList.add('out'); setTimeout(() => { showCard(s.ch, true); AU.motif(); }, 450); }
     setTimeout(() => {
-      showSet(s.set, s.look);
+      if (chg) showCard(s.ch, false);
+      showSet(s.set, s.look); POST.grade(s.look || s.set, true);
       if (s.set === 'land' && s.peace === 1) state.peaceV = 1;
       enter(i, true); placeCamera(0);
-      setTimeout(() => { $('#fade').classList.remove('on'); busy = false; }, 120);
-    }, 650);
+      setTimeout(() => { $('#fade').classList.remove('on'); busy = false; }, chg ? 700 : 120);
+    }, chg ? 3900 : 650);
   } else enter(i, false);
 }
 const next = () => { if (!started) return; const s = SC[cur]; if (s && s.riddle && !state.solved[s.riddle.id]) { $('#rfb').textContent = 'Önce bilmeceyi çöz.'; return; } cur === SC.length - 1 ? go(0) : go(cur + 1); };
@@ -1222,9 +1353,9 @@ function tickLabels() {
 const _tp = new T.Vector3(), _tl = new T.Vector3(), _r = new T.Vector3(), _u = new T.Vector3();
 function placeCamera(dt) {
   let sh;
-  if (!started) sh = { f: [Math.cos(TIME.value * .03) * 420, 90, Math.sin(TIME.value * .03) * 420 + 120], fl: [-60, 0, 0], d: 1 };
+  if (!started || cur < 0) sh = { f: [Math.cos(TIME.value * .03) * 420, 90, Math.sin(TIME.value * .03) * 420 + 120], fl: [-60, 0, 0], d: 1 };
   else sh = SC[cur].shot;
-  const k = started ? ease(sceneT / sh.d) : 0;
+  const k = started && cur >= 0 ? ease(sceneT / sh.d) : 0;
   const to = sh.t || sh.f, tl = sh.tl || sh.fl;
   _tp.set(lerp(sh.f[0], to[0], k), lerp(sh.f[1], to[1], k), lerp(sh.f[2], to[2], k));
   _tl.set(lerp(sh.fl[0], tl[0], k), lerp(sh.fl[1], tl[1], k), lerp(sh.fl[2], tl[2], k));
@@ -1240,6 +1371,7 @@ function placeCamera(dt) {
   if (curSet === 'surface') _tp.y = Math.max(_tp.y, waveH(_tp.x, _tp.z, 1) + 3);
   if (curSet === 'mount') _tp.y = Math.max(_tp.y, mh(_tp.x, _tp.z) + 3);
   camera.position.copy(_tp); camS.look.copy(_tl); camera.lookAt(_tl);
+  if (!REDUCED) camera.rotateZ(Math.sin(t * .21) * .006 + Math.sin(t * .53) * .002);
 }
 
 /* ================= döngü ================= */
@@ -1274,22 +1406,27 @@ function frame(now) {
   sky.position.copy(camera.position); stars.position.copy(camera.position);
   tickLabels();
   audT += dt; if (started && s && audT > .12) { audT = 0; AU.mood(s, state.peaceV, 1 - smooth(.15, .7, state.peaceV)); }
-  renderer.render(scene, camera);
+  MOTES.tick(dt, TIME.value, curSet === 'space' ? null : CURLOOK);
+  POST.render(dt);
 }
 
 function resize() {
   renderer.setSize(innerWidth, innerHeight, false);
   camera.aspect = innerWidth / innerHeight; camera.fov = camera.aspect < 1 ? 58 : 45; camera.updateProjectionMatrix();
+  POST.resize();
 }
 addEventListener('resize', resize);
 
 /* ================= yükleme ================= */
 function begin() {
   if (started) return;
-  started = true; AU.init();
-  $('#loader').classList.add('gone'); $('#hud').classList.add('on');
-  camS.look.set(-60, 0, 0);
-  enter(0, false);
+  started = true; AU.init(); busy = true;
+  $('#fade').classList.add('on'); $('#loader').classList.add('gone');
+  setTimeout(() => { showCard(0, true); AU.motif(); }, 500);
+  setTimeout(() => {
+    showCard(0, false); POST.bars(1); camS.look.set(-60, 0, 0); enter(0, true); placeCamera(0);
+    setTimeout(() => { $('#fade').classList.remove('on'); $('#hud').classList.add('on'); busy = false; }, 800);
+  }, 4300);
 }
 $('#begin').addEventListener('click', e => { e.stopPropagation(); begin(); });
 
