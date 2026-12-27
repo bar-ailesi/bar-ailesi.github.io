@@ -7,6 +7,21 @@ BURA = os.path.dirname(os.path.abspath(__file__))
 
 YAZILAR = [
   {
+    "ad": "dunya-899-panda-evreni",
+    "tarih": "2026-12-27", "tarih_yazi": "27 Aralık 2026",
+    "baslik": "Dünya 899: Bar'ın sırrını taşıyan panda",
+    "ozet": "Pandaların yaşadığı bir dünyada geçen 8 bölümlük etkileşimli 3D film artık sinematik: bölüm kartları, Bar'ın ezgisi, Türkçe anlatıcı ve jenerik.",
+    "govde": """
+<p>Bar'ın evreninde bir dünya var: insanların değil pandaların yaşadığı <b>Dünya 899</b>. Orada bambu tuzlu suyun dibinde büyür, kırılıp yüzeye çıkar ve pandalar onu sallarla toplar. Bir zamanlar dört kabile birbirine taş atıyordu. Bar onları tek bir ateşin başında barıştırdı ve 899 asır boyunca bunu kimseye söylemedi.</p>
+<p>Ta ki küçük bir panda, <b>Bulut</b>, vadide eski bir ok ucu bulana kadar.</p>
+<h2>Sekiz bölüm, beş bilmece</h2>
+<p><a href="/dunya-899/">Filmde</a> Bulut sırrı öğreniyor, bambunun gelmediği bir asırda kabileleri yeniden aynı ateşin başına topluyor, sonra sırrı bilen tek diğer panda olan yaşlı <b>Çınar</b>'ı bulmak için dünyanın öteki ucuna yola çıkıyor: gemiyle, balonla, yayan ve demir bir atla. Her aracın başında bir bilmece var ve doğru cevabı bulmadan yolculuk devam etmiyor.</p>
+<h2>Artık bir film gibi</h2>
+<p>Her bölüm siyah bir kartla ve tek bir cümleyle açılıyor: "Bazı taşlar toprağın altında bile konuşur." Bölüm kartlarında ve her çözülen bilmecede Bar'ın beş notalık ezgisi çalıyor. Sinema bantları, mekâna göre renk tonu, ışık parlaması ve dağ geçidinde yağan kar eklendi. İstersen sağ üstteki <b>Anlatıcı</b> düğmesiyle her sahneyi sesli dinleyebilirsin. Filmin sonunda küçük bir jenerik seni bekliyor.</p>
+<p>Tarayıcıda çalışıyor, kurulum gerekmiyor. Yaklaşık 20 dakika, sesli.</p>
+"""
+  },
+  {
     "ad": "bar-yardimci-tek-uygulama",
     "tarih": "2026-12-16", "tarih_yazi": "16 Aralık 2026",
     "baslik": "Bar Yardımcı artık tek uygulama: Paylaş → Bar Yardımcı",

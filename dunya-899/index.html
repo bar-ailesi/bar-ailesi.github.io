@@ -51,6 +51,10 @@ button:focus-visible,input:focus-visible{outline:1px solid var(--gold);outline-o
 
 #mute{position:absolute;top:calc(env(safe-area-inset-top,0px) + 8px);right:max(10px,env(safe-area-inset-right,0px));width:44px;height:44px;pointer-events:auto;display:grid;place-items:center;opacity:.65}
 #mute:hover{opacity:1}
+#narr{position:absolute;top:calc(env(safe-area-inset-top,0px) + 14px);right:max(58px,calc(env(safe-area-inset-right,0px) + 58px));height:32px;padding:0 12px;border:1px solid var(--rule);border-radius:16px;pointer-events:auto;font-size:.58rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);background:rgba(3,5,8,.35);transition:color .3s,border-color .3s}
+#narr.on{color:var(--gold);border-color:var(--gold)}
+#toast{position:absolute;top:calc(env(safe-area-inset-top,0px) + 56px);right:max(14px,env(safe-area-inset-right,0px));font-size:.75rem;color:var(--bone);background:rgba(3,5,8,.75);padding:8px 12px;border-radius:8px;opacity:0;transition:opacity .5s;max-width:18rem}
+#toast.on{opacity:1}
 #mute i{display:flex;gap:3px;align-items:center;height:14px}
 #mute i b{display:block;width:1.5px;height:100%;background:var(--bone);animation:bar 1.3s ease-in-out infinite}
 #mute i b:nth-child(2){animation-delay:-.4s}#mute i b:nth-child(3){animation-delay:-.8s}#mute i b:nth-child(4){animation-delay:-.2s}
@@ -136,6 +140,8 @@ button:focus-visible,input:focus-visible{outline:1px solid var(--gold);outline-o
 <div id="hud">
   <div id="clock"><div id="time"><span id="num">1</span><span id="unit">ASIR</span></div><div id="loc"></div></div>
   <button id="mute" type="button" aria-label="Sesi aç ya da kapat"><i><b></b><b></b><b></b><b></b></i></button>
+  <button id="narr" type="button" aria-pressed="false" aria-label="Anlatıcıyı aç ya da kapat">Anlatıcı</button>
+  <div id="toast" role="status"></div>
   <div id="labels"></div>
   <div id="cap">
     <p id="line" aria-live="polite"></p>
@@ -264,7 +270,7 @@ const LOOKS = {
   dawn:    { top: 0x1f2f5e, hor: 0xe39a72, bot: 0x0d0f14, sun: [-.6, .08, -.8], sunCol: 0xffb27a, sunSize: 1.2, stars: .12, fog: [0x7a6068, .0018], hemi: [0xffc8a8, 0x1a1c24, .75], dir: [0xffb07a, 1.4], exp: 1.1 },
   grey:    { top: 0x4b5661, hor: 0x8d969b, bot: 0x2a3036, sun: [-.9, .4, -.6], sunCol: 0x333333, sunSize: 0, stars: 0, fog: [0x7d868b, .0024], hemi: [0xb8c2c8, 0x303840, .9], dir: [0xc8d0d4, .5], exp: 1 },
   sky:     { top: 0x2b5d9e, hor: 0xf2c9a0, bot: 0xe6e2dc, sun: [.75, .1, -.65], sunCol: 0xffc890, sunSize: 1.5, stars: 0, fog: [0xe9d2be, .0009], hemi: [0xfff0e0, 0x8a95a8, 1.0], dir: [0xffd0a0, 2.0], exp: 1 },
-  mount:   { top: 0x2f5f9e, hor: 0xb9cde0, bot: 0x6a7684, sun: [.5, .45, .4], sunCol: 0xfff2dc, sunSize: 1.1, stars: 0, fog: [0x9fb4c8, .0009], hemi: [0xcfdcf0, 0x3a3428, .55], dir: [0xfff0dc, 1.35], exp: .92 },
+  mount:   { top: 0x2f5f9e, hor: 0xb9cde0, bot: 0x6a7684, sun: [.5, .45, .4], sunCol: 0xfff2dc, sunSize: 1.1, stars: 0, fog: [0x9fb4c8, .0006], hemi: [0xcfdcf0, 0x3a3428, .55], dir: [0xfff0dc, 1.35], exp: .92 },
   dusk:    { top: 0x2a2f5e, hor: 0xf0a070, bot: 0x3a3040, sun: [-.3, .09, -.9], sunCol: 0xffa060, sunSize: 1.5, stars: .1, fog: [0xa88070, .0011], hemi: [0xffc8a0, 0x2a2430, .55], dir: [0xffa070, 1.4], exp: 1 },
   land:    { top: 0x02040c, hor: 0x141a33, bot: 0x05070c, sun: [.5, .42, -.75], sunCol: 0x8ea6ff, sunSize: .9, stars: .9, fog: [0x0b1022, .0021], hemi: [0x5068b0, 0x0a0c10, .5], dir: [0xa8b8ff, .75], exp: 1.18 }
 };
@@ -449,7 +455,7 @@ const MOTES = (() => {
 const GRADE = {
   space: [.95, 1, 1.08, 1.06, 1.08, 1.0], under: [.9, 1.05, 1.04, 1.02, 1.06, .7], surface: [1.07, .98, .9, 1.1, 1.07, .65],
   land: [.92, .96, 1.1, 1.02, 1.1, .95], dawn: [1.08, .96, .94, 1.05, 1.05, .6], grey: [.98, 1, 1.03, .58, 1.03, .3],
-  sky: [1.05, 1, .95, 1.03, 1.04, .4], mount: [.96, 1, 1.05, .95, 1.1, .3], dusk: [1.1, .97, .85, 1.12, 1.08, .45]
+  sky: [1.05, 1, .95, 1.03, 1.04, .4], mount: [.95, 1, 1.06, 1.05, 1.18, .3], dusk: [1.1, .97, .85, 1.12, 1.08, .45]
 };
 const POST = (() => {
   const W2 = renderer.capabilities.isWebGL2, opt = { minFilter: T.LinearFilter, magFilter: T.LinearFilter, format: T.RGBAFormat };
@@ -675,15 +681,22 @@ function buildSurface() {
 function buildShip(G) {
   const g = new T.Group(); g.visible = false; G.add(g); SU.ship = g;
   const hullM = new T.MeshStandardMaterial({ color: 0x4a3322, roughness: .8 }), deckM = new T.MeshStandardMaterial({ color: 0x9a7448, roughness: .8 });
-  const hull = new T.Mesh(PG.sph, hullM); hull.scale.set(4.2, 3, 12); hull.position.y = .3; g.add(hull);
-  const deck = new T.Mesh(new T.BoxGeometry(7, .4, 19), deckM); deck.position.y = 1.5; g.add(deck);
+  const hg = new T.PlaneGeometry(1, 1, 28, 12), hp = hg.attributes.position;
+  for (let i = 0; i < hp.count; i++) {
+    const u = hp.getX(i) + .5, a = hp.getY(i) * PI, w = 4.1 * Math.pow(Math.sin(PI * Math.min(1, u * 1.08)), .55) * (u > .93 ? 1 - (u - .93) * 6 : 1) + .15, d = 3.4 * Math.pow(Math.sin(PI * u), .35) + .2;
+    const sheer = .9 * Math.pow(2 * u - 1, 2);
+    hp.setXYZ(i, w * Math.sin(a), 1.4 + sheer - d * Math.cos(a) * (Math.cos(a) > 0 ? 1 : 0), (u - .5) * 24);
+  }
+  hg.computeVertexNormals();
+  const hull = new T.Mesh(hg, new T.MeshStandardMaterial({ color: 0x4a3322, roughness: .75, side: T.DoubleSide })); g.add(hull);
+  const deck = new T.Mesh(new T.BoxGeometry(6, .4, 15), deckM); deck.position.y = 1.5; g.add(deck);
   const cab = new T.Mesh(new T.BoxGeometry(5, 3, 4.5), hullM); cab.position.set(0, 3.2, 6.5); g.add(cab);
   const mast = new T.Mesh(PG.cyl, deckM); mast.scale.set(2.4, 20, 2.4); mast.position.set(0, 11, -1.5); g.add(mast);
   const yard = new T.Mesh(PG.cyl, deckM); yard.scale.set(1.6, 11, 1.6); yard.rotation.z = PI / 2; yard.position.set(0, 18.5, -1.5); g.add(yard);
   const sg = new T.PlaneGeometry(10, 9, 12, 10), sp = sg.attributes.position;
   for (let i = 0; i < sp.count; i++) { const x = sp.getX(i), y = sp.getY(i); sp.setZ(i, -1.6 * (1 - (x / 5) ** 2) * (1 - ((y) / 4.5) ** 2 * .5)); }
   sg.computeVertexNormals();
-  SU.sailM = new T.MeshStandardMaterial({ color: 0xe8dcc2, roughness: .9, side: T.DoubleSide, emissive: 0x000000 });
+  SU.sailM = new T.MeshStandardMaterial({ color: 0xb8ab90, roughness: .95, side: T.DoubleSide, emissive: 0x000000 });
   const sail = new T.Mesh(sg, SU.sailM); sail.position.set(0, 13.6, -1.8); g.add(sail);
   SU.runeM = new T.MeshBasicMaterial({ color: 0x0c2a33, toneMapped: false });
   for (const sd of [1, -1]) for (let k = 0; k < 5; k++) { const r = new T.Mesh(new T.BoxGeometry(.1, .25, 2.2), SU.runeM); r.position.set(sd * 3.6, 1.6 - (k % 2) * .5, -8 + k * 3.6); g.add(r); }
@@ -1170,6 +1183,7 @@ const AU = (() => {
     if (!ctx || muted) return; const t = ctx.currentTime;
     [1, 2.76, 5.4].forEach((m, i) => { const o = ctx.createOscillator(), g = ctx.createGain(); o.type = 'sine'; o.frequency.value = f * m; g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(v / (i + 1.5), t + .008); g.gain.exponentialRampToValueAtTime(.0001, t + 3.2 / (i + 1)); o.connect(g); g.connect(master); g.connect(verb); o.start(t); o.stop(t + 3.5); });
   }
+  function duck(d) { if (!ctx) return; master.gain.setTargetAtTime((d ? .45 : 1) * .85, ctx.currentTime, .4); }
   function motif(v) {
     if (!ctx || muted) return; const t0 = ctx.currentTime + .05;
     [[293.66, 0], [440, .42], [369.99, .84], [329.63, 1.26], [293.66, 1.9]].forEach(([f, d], i) => {
@@ -1206,7 +1220,29 @@ const AU = (() => {
     for (const k in L) L[k].g.gain.setTargetAtTime(muted ? 0 : (tgt[k] || 0), ctx.currentTime, .3);
     return muted;
   }
-  return { init, bell, mood, toggle, motif };
+  return { init, bell, mood, toggle, motif, duck };
+})();
+
+/* ================= anlatıcı ================= */
+const NARR = (() => {
+  const ok = 'speechSynthesis' in window; let on = false, voice = null;
+  const pick = () => { if (!ok) return; const vs = speechSynthesis.getVoices(); voice = vs.find(v => /^tr/i.test(v.lang) && /female|kadın|yelda|seda|filiz/i.test(v.name)) || vs.find(v => /^tr/i.test(v.lang)) || null; };
+  if (ok) { pick(); speechSynthesis.onvoiceschanged = pick; }
+  const toast = t => { const el = $('#toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(() => el.classList.remove('on'), 3200); };
+  function stop() { if (ok) speechSynthesis.cancel(); AU.duck(false); }
+  function say(s) {
+    if (!on || !ok || !s) return; stop();
+    const txt = (s.line + ' ' + s.small).replace(/[“”"]/g, '').replace(/Kaydır:/g, '').replace(/\s+/g, ' ');
+    const u = new SpeechSynthesisUtterance(txt); u.lang = 'tr-TR'; if (voice) u.voice = voice; u.rate = .93; u.pitch = 1;
+    u.onstart = () => AU.duck(true); u.onend = u.onerror = () => AU.duck(false);
+    speechSynthesis.speak(u);
+  }
+  function toggle() {
+    if (!ok) { toast('Bu tarayıcı sesli okumayı desteklemiyor.'); return; }
+    on = !on; const b = $('#narr'); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on);
+    if (on) { pick(); if (!voice) toast('Bu cihazda Türkçe ses bulunamadı, okuma farklı bir sesle olabilir.'); if (cur >= 0) say(SC[cur]); } else stop();
+  }
+  return { say, stop, toggle, get on() { return on; } };
 })();
 
 /* ================= HUD ================= */
@@ -1256,6 +1292,7 @@ function enter(i, snap) {
   if (i === 4) state.peaceV = 0;
   $('#cGrow').classList.toggle('on', s.ctl === 'grow'); $('#cPeace').classList.toggle('on', s.ctl === 'peace'); $('#cAge').classList.toggle('on', s.ctl === 'age'); $('#cBury').classList.toggle('on', s.ctl === 'bury'); $('#cPlant').classList.toggle('on', s.ctl === 'plant'); $('#cHeat').classList.toggle('on', s.ctl === 'heat'); $('#cWalk').classList.toggle('on', s.ctl === 'walk');
   setCaption(s);
+  NARR.stop(); setTimeout(() => { if (cur === i) NARR.say(s); }, 1100);
   if (s.sail) state.solved.gemi = true;
   setRiddle(s);
   locEl.textContent = s.loc; clockEl.classList.toggle('live', s.clock === 'age');
@@ -1284,7 +1321,20 @@ function go(i) {
     }, chg ? 3900 : 650);
   } else enter(i, false);
 }
-const next = () => { if (!started) return; const s = SC[cur]; if (s && s.riddle && !state.solved[s.riddle.id]) { $('#rfb').textContent = 'Önce bilmeceyi çöz.'; return; } cur === SC.length - 1 ? go(0) : go(cur + 1); };
+function credits() {
+  if (busy) return; busy = true; NARR.stop();
+  lineEl.classList.add('out'); smallEl.classList.add('out'); $('#fade').classList.add('on');
+  const el = $('#card');
+  setTimeout(() => {
+    el.querySelector('.cn').textContent = 'Panda Evreni';
+    el.querySelector('.ct').textContent = 'Son';
+    el.querySelector('.ce').innerHTML = 'Bulut · Çınar · Bar<br><span style="font-style:normal;font-family:var(--mono);font-size:.7em;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)">Bir Bar Ailesi hikâyesi</span>';
+    el.classList.add('on'); AU.motif(.09);
+  }, 600);
+  setTimeout(() => { el.classList.remove('on'); }, 7600);
+  setTimeout(() => { busy = false; $('#fade').classList.remove('on'); cur = -1; go(0); }, 8800);
+}
+const next = () => { if (!started) return; const s = SC[cur]; if (s && s.riddle && !state.solved[s.riddle.id]) { $('#rfb').textContent = 'Önce bilmeceyi çöz.'; return; } cur === SC.length - 1 ? credits() : go(cur + 1); };
 const back = () => { if (!started) return; go(cur - 1); };
 
 /* sürgüler */
@@ -1300,7 +1350,7 @@ rAge.addEventListener('input', () => { state.age = +rAge.value; state.ageTouched
 
 /* dokunma ve klavye */
 let pd = null;
-addEventListener('pointerdown', e => { if (!started || e.target.closest('.ctl,#mute,#nav,#loader,#riddle')) return; pd = { x: e.clientX, y: e.clientY }; });
+addEventListener('pointerdown', e => { if (!started || e.target.closest('.ctl,#mute,#narr,#nav,#loader,#riddle')) return; pd = { x: e.clientX, y: e.clientY }; });
 addEventListener('pointerup', e => {
   if (!pd) return; const dx = e.clientX - pd.x, dy = e.clientY - pd.y; pd = null;
   if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy)) { dx > 0 ? back() : next(); }
@@ -1313,8 +1363,10 @@ addEventListener('keydown', e => {
   if (e.code === 'Space' || e.code === 'ArrowRight' || e.code === 'Enter') { e.preventDefault(); next(); }
   else if (e.code === 'ArrowLeft') { e.preventDefault(); back(); }
   else if (e.code === 'KeyM') $('#mute').click();
+  else if (e.code === 'KeyA') $('#narr').click();
 });
 $('#back').addEventListener('click', e => { e.stopPropagation(); back(); });
+$('#narr').addEventListener('click', e => { e.stopPropagation(); NARR.toggle(); });
 $('#mute').addEventListener('click', e => { e.stopPropagation(); $('#mute').classList.toggle('off', AU.toggle()); });
 
 /* etiketler */
